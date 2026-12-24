@@ -17,7 +17,7 @@ python scripts/init_env.py        # creates .env and its random secrets
 docker compose up -d --build
 ```
 
-The first start downloads a 220 MB embedding model and can take several minutes.
+The first start downloads about 800 MB of search models and can take several minutes.
 
 | Address | What |
 |---|---|

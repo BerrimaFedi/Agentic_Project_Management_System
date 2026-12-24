@@ -45,9 +45,15 @@ def _reranker():  # type: ignore[no-untyped-def]
     return TextCrossEncoder(get_settings().rerank_model)
 
 
+@lru_cache(maxsize=512)
+def _relevance(query: str, texts: tuple[str, ...]) -> list[float]:
+    """Cached: the agents ask the same guideline questions for every epic, and one search takes about 2 s."""
+    return [float(x) for x in _reranker().rerank(query, list(texts))]
+
+
 async def rerank(query: str, texts: list[str]) -> list[float] | None:
     """Relevance of each text for the query, or None when re-ranking is off."""
     s = get_settings()
     if s.embeddings == "hash" or not s.rerank_model:
         return None
-    return await asyncio.to_thread(lambda: [float(x) for x in _reranker().rerank(query, texts)])
+    return await asyncio.to_thread(_relevance, query, tuple(texts))

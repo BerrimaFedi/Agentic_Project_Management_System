@@ -33,7 +33,8 @@ class Settings(BaseSettings):
 
     embeddings: Literal["fastembed", "hash"] = "fastembed"  # "hash" is for tests only
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
-    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"  # empty = no re-ranking
+    # Multilingual. Chosen by measurement: eval/results/retrieval-*.json. Empty = no re-ranking.
+    rerank_model: str = "BAAI/bge-reranker-v2-m3-int8"
     kb_dir: str = "kb"
 
     critic_max_iterations: int = 2
