@@ -31,7 +31,11 @@ The first start downloads about 800 MB of search models and can take several min
 2. Press **Analyse specification**. The Analyst extracts requirements and the Critic reviews them.
 3. Answer the questions in the chat (`Q1: ...`), or write `skip`.
 4. Press **Generate backlog**, then review, edit, approve or reject items in the **Backlog** tab.
-5. Press **Prepare tickets**, read the preview, and approve it. Only then are issues created.
+5. Press **Prepare tickets**, read the preview, and approve it. Only then are issues created or updated.
+
+In the chat you can also write, for example, `split story 4`, `merge 2 and 3`, `what does the specification say about
+refunds?` or `remember that we use two-week sprints`. The side panel lets you add your own
+guidelines, change the ticket fields and delete memories. The **Usage** tab shows tokens, latency and errors.
 
 A run that stops (restart, quota, network) keeps its progress: press **Continue**.
 
@@ -77,7 +81,7 @@ app/prompts/     versioned prompts
 app/web/         interface
 kb/              Scrum guidelines and their licences
 eval/            evaluation specifications, references and scripts
-docs/            brief, plan and report
+docs/            brief, plan, architecture, report and defence documents
 ```
 
 ## Security
