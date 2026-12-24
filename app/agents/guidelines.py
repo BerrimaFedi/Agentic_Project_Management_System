@@ -1,5 +1,6 @@
 """Retrieve Scrum guidelines for an agent and turn its references back into names (RAG-2)."""
-from app.rag.index import Hit, search
+from app.context import get_context
+from app.rag.index import Hit, search_guidelines
 
 
 def _name(hit: Hit) -> str:
@@ -19,6 +20,6 @@ class Guidelines:
 async def retrieve_guidelines(*queries: str, per_query: int = 2) -> Guidelines:
     hits: dict[int, Hit] = {}
     for query in queries:
-        for hit in await search(query, None, per_query):
+        for hit in await search_guidelines(query, get_context().project_id, per_query):
             hits.setdefault(hit.id, hit)
     return Guidelines(list(hits.values()))

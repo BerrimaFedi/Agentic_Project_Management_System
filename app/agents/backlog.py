@@ -1,8 +1,19 @@
 """Backlog Generator (BKL-1 to BKL-4)."""
 import re
+from collections.abc import Sequence
 
-from app.agents.guidelines import retrieve_guidelines
-from app.agents.schemas import Analysis, EpicOut, Item, ItemData, PlanOut, Requirement, SpikeOut, StoriesOut
+from app.agents.guidelines import Guidelines, retrieve_guidelines
+from app.agents.schemas import (
+    Analysis,
+    EpicOut,
+    Item,
+    ItemData,
+    PlanOut,
+    Requirement,
+    SpikeOut,
+    StoriesOut,
+    StoryOut,
+)
 from app.llm import structured
 from app.prompts import prompt
 from app.security import fence
@@ -66,11 +77,11 @@ def _strip(text: str, *prefixes: str) -> str:
     return text.rstrip(" .")
 
 
-def check_stories(out: StoriesOut, allowed: set[str], must_cover: set[str]) -> list[str]:
-    errors = [e for s in out.stories for e in _unknown(s.requirement_ids, allowed, s.title)]
-    errors += [f"story '{s.title}' needs a criterion with negative=true" for s in out.stories
+def check_stories(stories: Sequence[StoryOut], allowed: set[str], must_cover: set[str]) -> list[str]:
+    errors = [e for s in stories for e in _unknown(s.requirement_ids, allowed, s.title)]
+    errors += [f"story '{s.title}' needs a criterion with negative=true" for s in stories
                if s.needs_negative_case and not any(c.negative for c in s.acceptance_criteria)]
-    covered = {i for s in out.stories for i in s.requirement_ids}
+    covered = {i for s in stories for i in s.requirement_ids}
     return errors + [f"{i} is not covered by any story" for i in sorted(must_cover - covered)]
 
 
@@ -80,25 +91,32 @@ async def stories(epic: Item, first_number: int, analysis: Analysis, answers: li
     wanted = [r for r in analysis.requirements if r.id in epic.data.requirement_ids]
     allowed = {r.id for r in wanted}
     guide = await retrieve_guidelines("user story format persona goal benefit", "acceptance criteria Given When Then",
-                                      "negative cases", "small and testable story", per_query=1)
+                                      "negative cases", "story points reference sizes", "MoSCoW priority", per_query=1)
     out = await structured(
         "backlog", StoriesOut, prompt("stories", language),
         f"Guidelines:\n{guide.text}\n\n" + fence(
             f"{_context(analysis, answers, facts)}\n\nEpic: {epic.data.title}\n{epic.data.description}\n\n"
             f"Requirements of the epic:\n{_requirements_text(wanted)}"),
-        check=lambda o: check_stories(o, allowed, {r.id for r in wanted if r.kind == "functional"}))
-    sections = {r.id: r.section for r in wanted}
+        check=lambda o: check_stories(o.stories, allowed, {r.id for r in wanted if r.kind == "functional"}))
     items: list[Item] = []
-    for number, s in enumerate(out.stories, first_number):
-        key = f"S{number}"
-        ids = list(dict.fromkeys(s.requirement_ids))
-        origin = ItemData(title=s.title[:250], requirement_ids=ids,
-                          sections=list(dict.fromkeys(sections[i] for i in ids)))
-        items.append(Item(key=key, parent_key=epic.key, type="story", data=origin.model_copy(update={
-            "persona": _strip(s.persona, "as an", "as a", "an", "a"), "goal": _strip(s.goal, "i want"),
-            "benefit": _strip(s.benefit, "so that"), "acceptance_criteria": s.acceptance_criteria,
-            "guidelines": guide.resolve(s.guidelines)})))
-        items += [Item(key=f"{key}.{i}", parent_key=key, type="subtask",
-                       data=origin.model_copy(update={"title": t[:250]}))
-                  for i, t in enumerate(s.subtasks, 1) if t.strip()]
+    for number, story in enumerate(out.stories, first_number):
+        items += to_items(story, f"S{number}", epic.key, analysis, guide, language)
     return items
+
+
+def to_items(story: StoryOut, key: str, parent_key: str | None, analysis: Analysis, guide: Guidelines,
+             language: str) -> list[Item]:
+    """The story and its sub-tasks, with the sections found through the requirements."""
+    sections = {r.id: r.section for r in analysis.requirements}
+    ids = list(dict.fromkeys(story.requirement_ids))
+    origin = ItemData(title=story.title[:250], requirement_ids=ids, language="fr" if language == "French" else "en",
+                      sections=list(dict.fromkeys(sections[i] for i in ids if i in sections)))
+    item = Item(key=key, parent_key=parent_key, type="story", data=origin.model_copy(update={
+        "persona": _strip(story.persona, "as an", "as a", "an", "a", "en tant que", "un", "une"),
+        "goal": _strip(story.goal, "i want", "je veux"), "benefit": _strip(story.benefit, "so that", "afin de"),
+        "acceptance_criteria": story.acceptance_criteria, "guidelines": guide.resolve(story.guidelines),
+        "points": story.points, "points_reason": story.points_reason,
+        "priority": story.priority, "priority_reason": story.priority_reason}))
+    return [item] + [Item(key=f"{key}.{i}", parent_key=key, type="subtask",
+                          data=origin.model_copy(update={"title": t[:250]}))
+                     for i, t in enumerate(story.subtasks, 1) if t.strip()]

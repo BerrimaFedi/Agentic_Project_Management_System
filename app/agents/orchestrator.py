@@ -4,16 +4,25 @@ from collections.abc import Awaitable, Callable, Sequence
 from functools import partial
 from typing import Annotated, Any, Literal, NotRequired
 
-from deepagents import DeepAgentState, create_deep_agent
+from deepagents import (
+    DeepAgentState,
+    GeneralPurposeSubagentProfile,
+    HarnessProfile,
+    create_deep_agent,
+    register_harness_profile,
+)
 from langchain.agents.middleware import AgentMiddleware, ModelRequest, ModelResponse
 from langchain_core.messages import AIMessage, BaseMessage, ToolMessage
 from langchain_core.tools import InjectedToolCallId, tool
 from langgraph.types import Command
 
 from app import db, memory, projects
+from app.agents import editing
+from app.agents.expert import SOURCES, SPEC_EXPERT
+from app.agents.schemas import SummaryOut
 from app.context import get_context
 from app.interactions import record
-from app.llm import QuotaExhausted, estimate_tokens, guarded, model_factory, models_for, record_call
+from app.llm import QuotaExhausted, estimate_tokens, guarded, model_factory, models_for, record_call, structured
 from app.prompts import prompt
 from app.security import fence
 
@@ -68,9 +77,37 @@ async def remember(scope: Literal["user", "project"], text: str) -> str:
     return "Saved."
 
 
-TOOLS = [start_analysis, generate_backlog, request_publication, project_status, remember]
+@tool
+async def change_stories(change: Literal["split", "merge", "rewrite"], keys: list[str], instruction: str) -> str:
+    """Split one story, merge several, or rewrite one as the user wishes. keys are like S4."""
+    try:
+        return await editing.change_stories(change, keys, instruction)
+    except editing.EditError as exc:
+        return f"Not done: {exc}"
+
+
+TOOLS = [change_stories, start_analysis, generate_backlog, request_publication, project_status, remember]
 # Deep Agents also adds file tools. They are useless here and cost about 2,000 tokens per call.
-_ALLOWED = {t.name for t in TOOLS} | {"write_todos"}
+_ALLOWED = {t.name for t in TOOLS} | {"write_todos", "task"}
+# The built-in general sub-agent would bypass our pacing and records: only our own expert is offered.
+for _provider in ("groq", "ollama", "openai", "anthropic"):
+    register_harness_profile(_provider, HarnessProfile(
+        general_purpose_subagent=GeneralPurposeSubagentProfile(enabled=False)))
+
+KEEP_MESSAGES = 6
+SUMMARY_TOKENS = 2000
+
+
+def needs_summary(messages: Sequence[BaseMessage]) -> bool:
+    return len(messages) > KEEP_MESSAGES and sum(estimate_tokens(str(m.text)) for m in messages) > SUMMARY_TOKENS
+
+
+async def summarise(previous: str, messages: Sequence[BaseMessage]) -> str:
+    """Condense old messages so that prompts stay within the model's limit (MEM-4)."""
+    text = "\n".join(f"{'User' if m.type == 'human' else 'Assistant'}: {str(m.text)[:1500]}" for m in messages)
+    out = await structured("critic", SummaryOut, prompt("summary"),
+                           f"Earlier summary:\n{fence(previous or 'none')}\n\nMessages:\n{fence(text[-12000:])}")
+    return out.summary
 
 
 class Guard(AgentMiddleware[Any, Any, Any]):
@@ -101,16 +138,23 @@ class Guard(AgentMiddleware[Any, Any, Any]):
         return result
 
 
-async def chat(history: Sequence[BaseMessage]) -> tuple[str, str | None]:
+async def chat(history: Sequence[BaseMessage], summary: str = "") -> tuple[str, str | None]:
     """One orchestrator turn: its answer and the step it delegated to, if any."""
     facts = await memory.recall()
     system = prompt("orchestrator")
     if facts:
         system += "\n\nWhat you remember about this user and project:\n" + "\n".join(f"- {f}" for f in facts)
+    if summary:
+        system += f"\n\nSummary of the earlier conversation:\n{fence(summary)}"
     agent = create_deep_agent(model=model_factory(models_for("orchestrator")[0]), tools=TOOLS, system_prompt=system,
-                              middleware=[Guard()], state_schema=OrchestratorState)
-    turn: Any = {"messages": list(history[-12:])}
+                              middleware=[Guard()], subagents=[SPEC_EXPERT], state_schema=OrchestratorState)
+    turn: Any = {"messages": list(history)}
     result = await agent.ainvoke(turn)
     last = result["messages"][-1]
     text = str(last.text) if isinstance(last, AIMessage) else ""
+    # The orchestrator may rephrase the expert's answer, but the citations always reach the user.
+    cited = [str(m.text).split(SOURCES, 1)[1] for m in result["messages"]
+             if isinstance(m, ToolMessage) and SOURCES in str(m.text)]
+    if cited and SOURCES not in text:
+        text += f"\n\n{SOURCES}{'; '.join(dict.fromkeys(cited))}"
     return text, result.get("next_action")

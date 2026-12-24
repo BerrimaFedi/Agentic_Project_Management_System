@@ -1,6 +1,6 @@
 """TKT-1, TKT-2, MEM-3, LOG-2 and the full scenario."""
 from app import db
-from app.agents.ticketing import build_tickets
+from app.agents.ticketing import Mapping, build_tickets
 from tests.conftest import texts
 
 
@@ -31,7 +31,7 @@ async def test_approved_tickets_are_created_with_parents(client, github):
     issues = github()
     assert [i["title"] for i in issues] == [t["title"] for t in shown]
     assert len(issues) == len([i for i in items if i["type"] != "subtask"])
-    story = next(i for i in issues if i["labels"] == ["user story"])
+    story = next(i for i in issues if "user story" in i["labels"])
     assert issues[story["parent"] - 1]["labels"] == ["epic"]
     assert all(words in story["body"] for words in ("**Given**", "- [ ] Write the API", "Requirements: R-0"))
     assert "https://github.com/demo/sandbox/issues/1" in texts(events)
@@ -70,7 +70,7 @@ async def test_failure_is_reported_and_created_tickets_are_kept(client, github):
     await approve_all(client)
     await client.act("publish")
     text = texts(await client.stream("/approval", {"approved": True}))
-    assert "Publication stopped" in text and "Created before the error" in text
+    assert "Publication stopped" in text and "Done before the error" in text
     created = len(github())
     remaining = (await client.act("publish"))[-1]["pending"]["tickets"]
     assert created and len(remaining) == len([i for i in items if i["type"] != "subtask"]) - created
@@ -81,7 +81,7 @@ async def test_document_text_cannot_ping_people(client):
     for item in items:
         item["status"] = "approved"
         item["data"]["title"] = "Notify @octocat about #12"
-    assert all("@octocat" not in t.title and "#12" not in t.title for t in build_tickets(items))
+    assert all("@octocat" not in t.title and "#12" not in t.title for t in build_tickets(items, [], Mapping()))
 
 
 async def test_memory_is_used_and_private(client, new_client, model):

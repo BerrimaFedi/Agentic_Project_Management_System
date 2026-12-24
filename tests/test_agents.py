@@ -127,10 +127,10 @@ async def test_gives_up_after_the_maximum_attempts(client, model):
 
 def test_story_rules():
     out = StoriesOut.model_validate(fake_model.stories("R-001 [functional]"))
-    assert check_stories(out, {"R-001"}, {"R-001"}) == []
+    assert check_stories(out.stories, {"R-001"}, {"R-001"}) == []
     out.stories[0].acceptance_criteria[1].negative = False
     out.stories[0].requirement_ids = ["R-999"]
-    errors = " ".join(check_stories(out, {"R-001"}, {"R-001"}))
+    errors = " ".join(check_stories(out.stories, {"R-001"}, {"R-001"}))
     assert "negative=true" in errors and "R-999" in errors and "R-001 is not covered" in errors
 
 

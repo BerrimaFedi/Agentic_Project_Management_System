@@ -1,7 +1,7 @@
 """The graph behind every thread. Each node is checkpointed, so a thread survives a restart (MEM-2).
 
 chat ─┬─> extract (one node run per part) -> critic <-> refine -> save_analysis -> clarify* -> answers
-      ├─> plan -> stories (one node run per epic) -> save_backlog
+      ├─> plan -> stories (one node run per epic) -> quality_gate <-> rewrite (once) -> save_backlog
       └─> preview -> approval* -> publish
 * waits for the user (LangGraph interrupt)
 """
@@ -16,7 +16,7 @@ from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import interrupt
 
 from app import memory, projects
-from app.agents import analyst, backlog, orchestrator, ticketing
+from app.agents import analyst, backlog, orchestrator, quality, ticketing
 from app.agents.schemas import Analysis, AnswersOut, Item, Problem
 from app.config import get_settings
 from app.context import get_context
@@ -40,9 +40,12 @@ class State(TypedDict, total=False):
     problems: list[dict[str, Any]]
     items: list[dict[str, Any]]
     epic: int
+    rewritten: bool
     tickets: list[dict[str, Any]]
     approved: bool
     reply: str
+    summary: str
+    summarised: int
 
 
 def _project() -> str:
@@ -63,10 +66,16 @@ async def say(text: str) -> dict[str, Any]:
 
 
 async def chat(state: State) -> dict[str, Any]:
-    text, action = await orchestrator.chat(state["messages"])
+    messages, summary, done = state["messages"], state.get("summary", ""), state.get("summarised", 0)
+    if orchestrator.needs_summary(messages[done:]):
+        # Old messages stay in the state and in the interface; only the prompt gets shorter (MEM-4).
+        end = len(messages) - orchestrator.KEEP_MESSAGES
+        summary, done = await orchestrator.summarise(summary, messages[done:end]), end
+    text, action = await orchestrator.chat(messages[done:], summary)
+    memo = {"summary": summary, "summarised": done}
     if action:
-        return {"action": action}
-    return {"action": "", **await say(text or "I have nothing to add.")}
+        return {"action": action, **memo}
+    return {"action": "", **memo, **await say(text or "I have nothing to add.")}
 
 
 # --- Analysis ---------------------------------------------------------------------------------------------
@@ -79,7 +88,7 @@ async def extract(state: State) -> dict[str, Any]:
     parts = len(analyst.batches(analyst.refs_of(chunks)))
     progress(f"Analyst: reading part {part + 1} of {parts}")
     current = Analysis.model_validate(state["analysis"]) if part else Analysis()
-    result = await analyst.extract(chunks, part, current, "English")
+    result = await analyst.extract(chunks, part, current, await projects.language(_project()))
     return {"action": "extracting", "analysis": result.model_dump(), "part": part + 1, "parts": parts, "problems": []}
 
 
@@ -93,7 +102,8 @@ async def critic(state: State) -> dict[str, Any]:
     analysis = Analysis.model_validate(state["analysis"])
     analysis.iterations += 1
     progress(f"Critic: review {analysis.iterations} of at most {get_settings().critic_max_iterations}")
-    analysis.checklist, problems = await analyst.critique(await project_chunks(_project()), analysis, "English")
+    analysis.checklist, problems = await analyst.critique(
+        await project_chunks(_project()), analysis, await projects.language(_project()))
     await record("output", type="critique", iteration=analysis.iterations, problems=[p.model_dump() for p in problems],
                  checklist=[c.model_dump() for c in analysis.checklist])
     return {"analysis": analysis.model_dump(), "problems": [p.model_dump() for p in problems]}
@@ -108,7 +118,7 @@ async def refine(state: State) -> dict[str, Any]:
     problems = [Problem.model_validate(p) for p in state["problems"]]
     progress(f"Analyst: correcting {len(problems)} remark(s) from the Critic")
     result = await analyst.refine(await project_chunks(_project()), Analysis.model_validate(state["analysis"]),
-                                  problems, "English")
+                                  problems, await projects.language(_project()))
     return {"analysis": result.model_dump()}
 
 
@@ -175,8 +185,8 @@ async def plan(state: State) -> dict[str, Any]:
         return {"action": "stop", **await say(
             "This backlog already has published tickets. Edit its items instead, or start a new project.")}
     progress("Backlog Generator: planning epics, enablers and spikes")
-    items = await backlog.plan(analysis, given, still_open, facts, "English")
-    return {"items": [i.model_dump() for i in items], "epic": 0}
+    items = await backlog.plan(analysis, given, still_open, facts, await projects.language(_project()))
+    return {"items": [i.model_dump() for i in items], "epic": 0, "rewritten": False}
 
 
 def _epics(state: State) -> list[Item]:
@@ -189,8 +199,49 @@ async def stories(state: State) -> dict[str, Any]:
     analysis, given, _, facts = await _generation_context()
     assert analysis
     first = 1 + sum(i["type"] == "story" for i in state["items"])
-    new = await backlog.stories(epics[index], first, analysis, given, facts, "English")
+    new = await backlog.stories(epics[index], first, analysis, given, facts, await projects.language(_project()))
     return {"items": state["items"] + [i.model_dump() for i in new], "epic": index + 1}
+
+
+REVIEW_SIZE = 8
+
+
+async def quality_gate(state: State) -> dict[str, Any]:
+    """Check the stories not reviewed yet, a few per call."""
+    items = [Item.model_validate(i) for i in state["items"]]
+    todo = [i for i in items if i.type == "story" and i.data.quality is None]
+    progress(f"Critic: checking {len(todo)} stories against INVEST and the Definition of Ready")
+    result = await quality.review(todo[:REVIEW_SIZE], await projects.language(_project()))
+    for item in todo[:REVIEW_SIZE]:
+        item.data.quality = result[item.key]
+    return {"items": [i.model_dump() for i in items]}
+
+
+def _failing(state: State) -> list[Item]:
+    return [i for i in map(Item.model_validate, state["items"])
+            if i.type == "story" and i.data.quality and i.data.quality.problems]
+
+
+def after_quality(state: State) -> str:
+    if any(i["type"] == "story" and not i["data"]["quality"] for i in state["items"]):
+        return "quality_gate"
+    return "rewrite" if _failing(state) and not state.get("rewritten") else "save_backlog"
+
+
+async def rewrite(state: State) -> dict[str, Any]:
+    """One correction round. What still fails afterwards is flagged for the user."""
+    failing = _failing(state)[:quality.MAX_REWRITES]
+    progress(f"Backlog Generator: rewriting {len(failing)} stories that failed the quality gate")
+    analysis, *_ = await _generation_context()
+    assert analysis
+    fixed = await quality.rewrite(failing, analysis, await projects.language(_project()))
+    items: list[dict[str, Any]] = []
+    for item in state["items"]:
+        if item["key"] in fixed:
+            items += [i.model_dump() for i in fixed[item["key"]]]
+        elif item["parent_key"] not in fixed:
+            items.append(item)
+    return {"items": items, "rewritten": True}
 
 
 async def save_backlog(state: State) -> dict[str, Any]:
@@ -198,18 +249,21 @@ async def save_backlog(state: State) -> dict[str, Any]:
     await projects.replace_backlog(_project(), items)
     await record("output", type="backlog", items=state["items"])
     count = {t: sum(i.type == t for i in items) for t in ("epic", "story", "subtask", "enabler", "spike")}
+    flagged = [i.key for i in _failing(state)]
+    warning = f" Flagged by the quality gate: {', '.join(flagged)}." if flagged else ""
+    points = sum(i.data.points or 0 for i in items)
     return {"items": [], **await say(
-        f"The backlog is ready: {count['epic']} epics, {count['story']} stories, {count['subtask']} sub-tasks,"
-        f" {count['enabler']} enablers and {count['spike']} spikes. Review it in the Backlog tab, approve what you"
-        " want to publish, then ask for the publication.")}
+        f"The backlog is ready ({points} points): {count['epic']} epics, {count['story']} stories,"
+        f" {count['subtask']} sub-tasks, {count['enabler']} enablers and {count['spike']} spikes.{warning}"
+        " Review it in the Backlog tab, approve what you want to publish, then ask for the publication.")}
 
 
 # --- Publication ------------------------------------------------------------------------------------------
 
 async def preview(state: State) -> dict[str, Any]:
-    tickets = ticketing.build_tickets(await projects.backlog(_project()))
+    tickets = await ticketing.pending_tickets(_project(), await projects.backlog(_project()))
     if not tickets:
-        return {"action": "stop", **await say("Nothing to publish. Approve backlog items first.")}
+        return {"action": "stop", **await say("Nothing to publish: no approved item is new or changed.")}
     return {"tickets": ticketing.to_json(tickets), "approved": False}
 
 
@@ -221,21 +275,22 @@ async def approval(state: State) -> dict[str, Any]:
 async def publish(state: State) -> dict[str, Any]:
     """Publishes exactly the tickets that were shown, whatever changed in the backlog since."""
     if not state.get("approved"):
-        return {"tickets": [], **await say("Publication cancelled. No ticket was created.")}
+        return {"tickets": [], **await say("Publication cancelled. No ticket was created or changed.")}
     tickets = [ticketing.Ticket.model_validate(t) for t in state["tickets"]]
     lines: list[str] = []
 
-    def created(ticket: ticketing.Ticket, number: int, url: str) -> None:
-        lines.append(f"- [#{number}]({url}) {ticket.title}")
-        progress(f"Ticketing: {len(lines)} of {len(tickets)} created")
+    def done(ticket: ticketing.Ticket, number: int, url: str) -> None:
+        verb = {"create": "created", "update": "updated", "close": "closed"}[ticket.action]
+        lines.append(f"- [#{number}]({url}) {verb}: {ticket.title}")
+        progress(f"Ticketing: {len(lines)} of {len(tickets)} done")
 
     try:
-        await ticketing.publish(tickets, created)
+        await ticketing.publish(tickets, done)
     except ticketing.PublishError as exc:
         await record("error", step="publish", message=str(exc))
-        done = f"\n\nCreated before the error:\n{chr(10).join(lines)}" if lines else ""
-        return {"tickets": [], "approved": False, **await say(f"Publication stopped: {exc}{done}")}
-    return {"tickets": [], "approved": False, **await say(f"Created {len(lines)} ticket(s):\n" + "\n".join(lines))}
+        before = f"\n\nDone before the error:\n{chr(10).join(lines)}" if lines else ""
+        return {"tickets": [], "approved": False, **await say(f"Publication stopped: {exc}{before}")}
+    return {"tickets": [], "approved": False, **await say(f"Published {len(lines)} ticket(s):\n" + "\n".join(lines))}
 
 
 def route(state: State) -> str:
@@ -244,8 +299,8 @@ def route(state: State) -> str:
 
 def build_graph(checkpointer: BaseCheckpointSaver[Any]) -> CompiledStateGraph[Any, Any, Any, Any]:
     graph = StateGraph(State)
-    for node in (chat, extract, critic, refine, save_analysis, clarify, answers, plan, stories, save_backlog,
-                 preview, approval, publish):
+    for node in (chat, extract, critic, refine, save_analysis, clarify, answers, plan, stories, quality_gate, rewrite,
+                 save_backlog,                 preview, approval, publish):
         graph.add_node(node.__name__, node)
     targets = ["chat", "extract", "plan", "preview", END]
     graph.add_conditional_edges(START, route, targets)
@@ -257,8 +312,10 @@ def build_graph(checkpointer: BaseCheckpointSaver[Any]) -> CompiledStateGraph[An
     graph.add_edge("clarify", "answers")
     graph.add_conditional_edges("answers", lambda s: "clarify" if s["reply"] == "more" else END, ["clarify", END])
     graph.add_conditional_edges("plan", lambda s: END if s["action"] == "stop" else "stories", ["stories", END])
-    graph.add_conditional_edges("stories", lambda s: "stories" if s["epic"] < len(_epics(s)) else "save_backlog",
-                                ["stories", "save_backlog"])
+    graph.add_conditional_edges("stories", lambda s: "stories" if s["epic"] < len(_epics(s)) else "quality_gate",
+                                ["stories", "quality_gate"])
+    graph.add_conditional_edges("quality_gate", after_quality, ["quality_gate", "rewrite", "save_backlog"])
+    graph.add_edge("rewrite", "quality_gate")
     graph.add_edge("save_backlog", END)
     graph.add_conditional_edges("preview", lambda s: END if s["action"] == "stop" else "approval", ["approval", END])
     graph.add_edge("approval", "publish")

@@ -36,3 +36,18 @@ def _embed(texts: list[str]) -> list[list[float]]:
 
 async def embed(texts: list[str]) -> list[list[float]]:
     return await asyncio.to_thread(_embed, texts)
+
+
+@lru_cache
+def _reranker():  # type: ignore[no-untyped-def]
+    from fastembed.rerank.cross_encoder import TextCrossEncoder
+
+    return TextCrossEncoder(get_settings().rerank_model)
+
+
+async def rerank(query: str, texts: list[str]) -> list[float] | None:
+    """Relevance of each text for the query, or None when re-ranking is off."""
+    s = get_settings()
+    if s.embeddings == "hash" or not s.rerank_model:
+        return None
+    return await asyncio.to_thread(lambda: [float(x) for x in _reranker().rerank(query, texts)])

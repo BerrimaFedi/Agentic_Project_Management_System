@@ -20,6 +20,11 @@ class NewThread(BaseModel):
     title: str = Field(default="New conversation", min_length=1, max_length=100)
 
 
+class ThreadChange(BaseModel):
+    title: str | None = Field(default=None, min_length=1, max_length=100)
+    archived: bool | None = None
+
+
 class Message(BaseModel):
     text: str = Field(min_length=1, max_length=8000)
 
@@ -33,10 +38,10 @@ class Approval(BaseModel):
 
 
 @router.get("/threads")
-async def list_threads(user: CurrentUser, project_id: UUID) -> list[db.Row]:
+async def list_threads(user: CurrentUser, project_id: UUID, archived: bool = False) -> list[db.Row]:
     await own_project(user, project_id)
     return await db.fetch("SELECT id::text, title, updated_at FROM threads WHERE user_id = %s AND project_id = %s"
-                          " ORDER BY updated_at DESC", user.id, project_id)
+                          " AND archived = %s ORDER BY updated_at DESC", user.id, project_id, archived)
 
 
 @router.post("/threads", status_code=201)
@@ -46,6 +51,13 @@ async def create_thread(user: CurrentUser, body: NewThread) -> db.Row:
                              " RETURNING id::text, title", user.id, body.project_id, body.title)
     assert row
     return row
+
+
+@router.patch("/threads/{thread_id}", status_code=204)
+async def change_thread(user: CurrentUser, thread_id: UUID, body: ThreadChange) -> None:
+    await own_thread(user, thread_id)
+    await db.execute("UPDATE threads SET title = coalesce(%s, title), archived = coalesce(%s, archived) WHERE id = %s",
+                     body.title, body.archived, thread_id)
 
 
 @router.get("/threads/{thread_id}")

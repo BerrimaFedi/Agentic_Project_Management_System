@@ -116,3 +116,33 @@ CREATE TABLE IF NOT EXISTS llm_calls (
     output_tokens int NOT NULL DEFAULT 0,
     latency_ms int NOT NULL
 );
+
+-- Phase B. Statements are repeatable, so an existing database is upgraded at start.
+ALTER TABLE projects ADD COLUMN IF NOT EXISTS language text NOT NULL DEFAULT 'en';
+ALTER TABLE projects ADD COLUMN IF NOT EXISTS mapping jsonb NOT NULL DEFAULT '{}';
+ALTER TABLE threads ADD COLUMN IF NOT EXISTS archived boolean NOT NULL DEFAULT false;
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS kind text NOT NULL DEFAULT 'spec';
+ALTER TABLE documents ADD COLUMN IF NOT EXISTS language text NOT NULL DEFAULT 'en';
+UPDATE documents SET kind = 'guideline' WHERE project_id IS NULL AND kind = 'spec';
+ALTER TABLE backlog_items ADD COLUMN IF NOT EXISTS published_hash text;
+ALTER TABLE chunks ADD COLUMN IF NOT EXISTS words tsvector
+    GENERATED ALWAYS AS (to_tsvector('simple', section || ' ' || content)) STORED;
+CREATE INDEX IF NOT EXISTS chunks_words ON chunks USING gin (words);
+
+-- Tickets whose item no longer exists (merged stories): the next publication proposes to close them.
+CREATE TABLE IF NOT EXISTS retired_tickets (
+    id bigserial PRIMARY KEY,
+    project_id uuid NOT NULL REFERENCES projects(id),
+    ticket_number int NOT NULL,
+    title text NOT NULL,
+    closed boolean NOT NULL DEFAULT false
+);
+
+CREATE TABLE IF NOT EXISTS runs (
+    trace_id text PRIMARY KEY,
+    created_at timestamptz NOT NULL DEFAULT now(),
+    user_id uuid, session_id text, thread_id uuid, project_id uuid,
+    name text NOT NULL,
+    duration_ms int NOT NULL,
+    error text
+);

@@ -10,7 +10,7 @@ from langgraph.store.postgres.aio import AsyncPostgresStore
 
 from app import auth, db, memory, runs, tracing
 from app.agents.workflow import build_graph
-from app.api import accounts, projects, threads
+from app.api import accounts, insights, projects, threads
 from app.config import get_settings
 from app.logs import log, setup_logging
 from app.rag.index import load_knowledge_base
@@ -60,6 +60,6 @@ async def health() -> dict[str, str]:
     return {"status": "ok"}
 
 
-for module in (accounts, projects, threads):
+for module in (accounts, projects, threads, insights):
     app.include_router(module.router)
 app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

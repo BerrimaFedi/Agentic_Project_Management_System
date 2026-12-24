@@ -29,6 +29,22 @@ def find_injections(text: str) -> list[str]:
     return [s.strip()[:300] for s in sentences if _PATTERNS.search(s)]
 
 
+_NUMBER = re.compile(r"\d+(?:[.,\s]\d{3})*(?:[.,]\d+)?")
+_QUANTITY = re.compile(
+    r"(?:[€$£]\s?(\d[\d.,]*))|(\d[\d.,]*)\s?(?:€|%|EUR|USD|euros?|seconds?|secondes?|minutes?|hours?|heures?|days?|jours?|"
+    r"weeks?|semaines?|months?|mois|MB|Mo|GB|Go)(?!\w)", re.IGNORECASE)
+
+
+def numbers(text: str) -> set[str]:
+    return {re.sub(r"[.,\s]", "", n).lstrip("0") for n in _NUMBER.findall(text)}
+
+
+def invented_quantities(text: str, known: set[str]) -> list[str]:
+    """Amounts, durations and percentages that the client never gave (a model tends to invent such rules)."""
+    found = (m for m in _QUANTITY.finditer(text))
+    return list(dict.fromkeys(m[0].strip() for m in found if not numbers(m[1] or m[2]) <= known))
+
+
 def fence(text: str) -> str:
     marker = f"data-{secrets.token_hex(4)}"
     return f"<{marker}>\n{text}\n</{marker}>"

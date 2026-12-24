@@ -1,6 +1,7 @@
 """Run the graph of a thread in the background and stream its events to the browser."""
 import asyncio
 import json
+import time
 from collections.abc import AsyncIterator
 from dataclasses import replace
 from typing import Any
@@ -10,7 +11,7 @@ from langchain_core.messages import AIMessageChunk
 from langgraph.graph.state import CompiledStateGraph
 from langgraph.types import Command
 
-from app import tracing
+from app import db, tracing
 from app.auth import redis
 from app.context import get_context, set_context
 from app.interactions import record
@@ -81,6 +82,7 @@ async def _events(queue: asyncio.Queue[Event | None]) -> AsyncIterator[str]:
 async def _run(thread_id: str, name: str, graph_input: Any, queue: asyncio.Queue[Event | None]) -> None:
     config: Any = {**_config(thread_id), "callbacks": tracing.callbacks(), "run_name": name}
     trace_id = get_context().trace_id
+    started, error = time.monotonic(), None
     log("run_started", run=name)
     try:
         with tracing.traced_run(name):
@@ -90,6 +92,7 @@ async def _run(thread_id: str, name: str, graph_input: Any, queue: asyncio.Queue
                     queue.put_nowait(event)
         log("run_finished", run=name)
     except Exception as exc:
+        error = type(exc).__name__
         log("run_failed", level=40, run=name, error_type=type(exc).__name__, error=str(exc)[:500])
         await record("error", step=name, error_type=type(exc).__name__, message=str(exc)[:500])
         if isinstance(exc, QuotaExhausted):
@@ -100,9 +103,17 @@ async def _run(thread_id: str, name: str, graph_input: Any, queue: asyncio.Queue
             text = f"Something went wrong (trace {trace_id}). Your progress is saved: press Continue to try again."
         queue.put_nowait({"type": "error", "text": text})
     finally:
+        await _save_run(name, round((time.monotonic() - started) * 1000), error)
         await redis().delete(f"running:{thread_id}")
         queue.put_nowait({"type": "state", "trace_id": trace_id, **await thread_state(thread_id)})
         queue.put_nowait(None)
+
+
+async def _save_run(name: str, duration_ms: int, error: str | None) -> None:
+    ctx = get_context()
+    await db.execute("INSERT INTO runs (trace_id, user_id, session_id, thread_id, project_id, name, duration_ms, error)"
+                     " VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                     ctx.trace_id, ctx.user_id, ctx.session_id, ctx.thread_id, ctx.project_id, name, duration_ms, error)
 
 
 def _translate(mode: str, chunk: Any) -> list[Event]:

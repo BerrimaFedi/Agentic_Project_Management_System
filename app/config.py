@@ -33,6 +33,7 @@ class Settings(BaseSettings):
 
     embeddings: Literal["fastembed", "hash"] = "fastembed"  # "hash" is for tests only
     embedding_model: str = "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2"
+    rerank_model: str = "Xenova/ms-marco-MiniLM-L-6-v2"  # empty = no re-ranking
     kb_dir: str = "kb"
 
     critic_max_iterations: int = 2

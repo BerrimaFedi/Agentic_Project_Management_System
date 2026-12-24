@@ -10,7 +10,7 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Table, TableStyle
 from app.agents.guidelines import retrieve_guidelines
 from app.ingestion.chunker import chunk
 from app.ingestion.parser import Block, ParseError, parse
-from app.rag.index import search
+from app.rag.index import search_specification
 from app.security import fence, find_injections
 from tests.conftest import SPEC
 
@@ -73,7 +73,7 @@ async def test_index_is_separate_per_project(client, new_client):
     assert (await client.upload()).json()["chunks"] == 4
     other = await new_client()
     await other.upload("other.md", b"# Secret\nMembers cancel with a private code.")
-    found = await search("cancel a booking", client.project, limit=10)
+    found = await search_specification("cancel a booking", client.project, limit=10)
     assert found[0].section.endswith("2.2 Cancel")
     assert {h.filename for h in found} == {"spec.md"}
 
