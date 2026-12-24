@@ -1,0 +1,141 @@
+"""Analyst and Critic (ANA-1 to ANA-3)."""
+import re
+
+from app.agents.guidelines import retrieve_guidelines
+from app.agents.schemas import (
+    Analysis,
+    ChecklistItem,
+    CritiqueOut,
+    Issue,
+    IssueOut,
+    Problem,
+    ProfileOut,
+    RefineOut,
+    Requirement,
+    RequirementOut,
+)
+from app.llm import structured
+from app.prompts import prompt
+from app.rag.index import Hit
+from app.security import fence
+
+BATCH_CHARS = 8000  # keeps a call under the 8,000 tokens/minute of the free tier
+
+
+def refs_of(chunks: list[Hit]) -> dict[str, Hit]:
+    return {f"C{i}": c for i, c in enumerate(chunks, 1)}
+
+
+def render(refs: dict[str, Hit]) -> str:
+    return "\n\n".join(f"[{ref}] Section: {c.section}\n{c.content}" for ref, c in refs.items())
+
+
+def batches(refs: dict[str, Hit], size: int = BATCH_CHARS) -> list[dict[str, Hit]]:
+    result: list[dict[str, Hit]] = [{}]
+    used = 0
+    for ref, c in refs.items():
+        length = len(c.content) + len(c.section) + 20
+        if result[-1] and used + length > size:
+            result.append({})
+            used = 0
+        result[-1][ref] = c
+        used += length
+    return result
+
+
+def _clean(ref: str) -> str:
+    match = re.search(r"C\d+", ref)
+    return match[0] if match else ref
+
+
+def _bad_refs(items: list[RequirementOut], issues: list[IssueOut], refs: dict[str, Hit]) -> list[str]:
+    errors = [f"requirement '{r.title}': source '{r.source}' does not exist" for r in items
+              if _clean(r.source) not in refs]
+    return errors + [f"issue '{i.question[:60]}': source '{s}' does not exist" for i in issues for s in i.sources
+                     if _clean(s) not in refs]
+
+
+def _to_issue(key: str, issue: IssueOut, refs: dict[str, Hit]) -> Issue:
+    sections = list(dict.fromkeys(refs[_clean(s)].section for s in issue.sources))
+    return Issue(key=key, kind=issue.kind, problem=issue.problem, question=issue.question, sections=sections)
+
+
+async def extract(chunks: list[Hit], batch_index: int, analysis: Analysis, language: str) -> Analysis:
+    """Add what one part of the specification says to the analysis."""
+    refs = refs_of(chunks)
+    batch = batches(refs)[batch_index]
+    guide = await retrieve_guidelines("ambiguous or missing requirements", "functional and non-functional requirement")
+    out = await structured(
+        "analyst", ProfileOut, prompt("analyst", language),
+        f"Guidelines:\n{guide.text}\n\nSpecification part {batch_index + 1}:\n{fence(render(batch))}",
+        check=lambda o: _bad_refs(o.requirements, o.issues, batch)
+        + ([] if o.requirements or len(batches(refs)) > 1 else ["No requirement was extracted."]))
+    result = analysis.model_copy(deep=True)
+    result.summary = (result.summary + " " + out.summary).strip()
+    result.goals = list(dict.fromkeys(result.goals + out.goals))
+    known = {p.name.lower() for p in result.personas}
+    result.personas += [p for p in out.personas if p.name.lower() not in known]
+    _add(result, out.requirements, out.issues, refs)
+    result.guidelines = list(dict.fromkeys(result.guidelines + list(guide.names.values())))
+    return result
+
+
+def _add(result: Analysis, requirements: list[RequirementOut], issues: list[IssueOut], refs: dict[str, Hit]) -> None:
+    number = max((int(r.id[2:]) for r in result.requirements), default=0)
+    for i, r in enumerate(requirements, number + 1):
+        result.requirements.append(Requirement(id=f"R-{i:03}", kind=r.kind, title=r.title, description=r.description,
+                                               section=refs[_clean(r.source)].section))
+    count = max((int(q.key[1:]) for q in result.issues), default=0)
+    result.issues += [_to_issue(f"Q{i}", q, refs) for i, q in enumerate(issues, count + 1)]
+
+
+def summary_text(analysis: Analysis) -> str:
+    lines = [f"{r.id} [{r.kind}] ({r.section}) {r.title}: {r.description}" for r in analysis.requirements]
+    return "\n".join(lines + [f"{q.key} [{q.kind}] {q.question}" for q in analysis.issues])
+
+
+def _spec_excerpt(refs: dict[str, Hit], analysis: Analysis, budget: int) -> str:
+    """Sections no requirement cites come first: that is where something was probably missed."""
+    cited = {r.section for r in analysis.requirements}
+    ordered = sorted(refs, key=lambda k: refs[k].section in cited)
+    chosen: list[str] = []
+    for ref in ordered:
+        length = len(refs[ref].content) + len(refs[ref].section) + 20
+        if length <= budget:
+            chosen.append(ref)
+            budget -= length
+    return render({ref: refs[ref] for ref in refs if ref in chosen})
+
+
+async def critique(chunks: list[Hit], analysis: Analysis, language: str) -> tuple[list[ChecklistItem], list[Problem]]:
+    refs = refs_of(chunks)
+    text = summary_text(analysis)
+    out = await structured(
+        "critic", CritiqueOut, prompt("critic", language),
+        f"Analysis:\n{fence(text)}\n\nSpecification:\n{fence(_spec_excerpt(refs, analysis, max(3000, 12000 - len(text))))}",
+        check=lambda o: [] if len({c.item for c in o.checklist}) == 6 else ["Answer the 6 checklist items."])
+    return out.checklist, out.problems[:8]
+
+
+async def refine(chunks: list[Hit], analysis: Analysis, problems: list[Problem], language: str) -> Analysis:
+    refs = refs_of(chunks)
+    ids = {r.id for r in analysis.requirements}
+
+    def check(o: RefineOut) -> list[str]:
+        unknown = [i for i in [u.id for u in o.update] + o.remove if i not in ids]
+        return _bad_refs([*o.add, *o.update], o.add_issues, refs) + [f"id '{i}' does not exist" for i in unknown]
+
+    text = summary_text(analysis)
+    remarks = "\n".join(f"- {p.target}: {p.instruction}" for p in problems)
+    out = await structured(
+        "analyst", RefineOut, prompt("analyst_refine", language),
+        f"Critic's remarks:\n{fence(remarks)}\n\nCurrent analysis:\n{fence(text)}\n\n"
+        f"Specification:\n{fence(_spec_excerpt(refs, analysis, max(3000, 11000 - len(text))))}", check=check)
+    result = analysis.model_copy(deep=True)
+    changed = {u.id: u for u in out.update}
+    result.requirements = [
+        Requirement(id=r.id, kind=u.kind, title=u.title, description=u.description, section=refs[_clean(u.source)].section)
+        if (u := changed.get(r.id)) else r
+        for r in result.requirements if r.id not in out.remove]
+    _add(result, out.add, out.add_issues, refs)
+    return result

@@ -1,0 +1,36 @@
+"""Local multilingual embeddings (French and English), run on the CPU with ONNX."""
+import asyncio
+import hashlib
+import math
+import re
+from functools import lru_cache
+
+from app.config import get_settings
+
+SIZE = 384
+
+
+@lru_cache
+def _model():  # type: ignore[no-untyped-def]
+    from fastembed import TextEmbedding
+
+    return TextEmbedding(get_settings().embedding_model)
+
+
+def _hash_embedding(text: str) -> list[float]:
+    """Bag of hashed words. Deterministic and instant: for tests only."""
+    vector = [0.0] * SIZE
+    for word in re.findall(r"\w+", text.lower()):
+        vector[int(hashlib.md5(word.encode()).hexdigest(), 16) % SIZE] += 1.0
+    norm = math.sqrt(sum(v * v for v in vector)) or 1.0
+    return [v / norm for v in vector]
+
+
+def _embed(texts: list[str]) -> list[list[float]]:
+    if get_settings().embeddings == "hash":
+        return [_hash_embedding(t) for t in texts]
+    return [v.tolist() for v in _model().embed(texts)]
+
+
+async def embed(texts: list[str]) -> list[list[float]]:
+    return await asyncio.to_thread(_embed, texts)

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agentic Project Management</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="login" hidden>
+    <form id="login-form">
+      <h1>Agentic Project Management</h1>
+      <p>From a client specification to a Scrum backlog.</p>
+      <label>Username <input name="username" required minlength="3" maxlength="30" autocomplete="username"></label>
+      <label>Password <input name="password" type="password" required minlength="8" autocomplete="current-password"></label>
+      <p class="error" role="alert"></p>
+      <div class="row"><button class="primary" value="login">Log in</button><button value="register">Create account</button></div>
+    </form>
+  </main>
+
+  <div id="app" hidden>
+    <aside>
+      <div class="row spread"><strong id="username"></strong><button id="logout" class="quiet">Log out</button></div>
+      <h2>Project</h2>
+      <select id="project-select" aria-label="Project"></select>
+      <form id="project-form" class="row"><input name="name" placeholder="New project name" required maxlength="100" aria-label="New project name"><button>Add</button></form>
+      <h2>Specification</h2>
+      <ul id="documents"></ul>
+      <label class="button">Upload file<input id="upload" type="file" accept=".pdf,.docx,.md,.markdown"></label>
+      <div class="row spread"><h2>Conversations</h2><button id="new-thread" class="quiet">New</button></div>
+      <ul id="threads"></ul>
+    </aside>
+
+    <section id="workspace">
+      <nav role="tablist">
+        <button role="tab" data-tab="chat">Chat</button>
+        <button role="tab" data-tab="requirements">Requirements</button>
+        <button role="tab" data-tab="backlog">Backlog</button>
+      </nav>
+      <p id="notice" role="alert" hidden></p>
+
+      <div id="chat" class="tab">
+        <div id="messages" aria-live="polite"></div>
+        <div id="progress" hidden></div>
+        <div id="pending"></div>
+        <div class="row" id="actions">
+          <button data-action="analyse">Analyse specification</button>
+          <button data-action="generate">Generate backlog</button>
+          <button data-action="publish">Prepare tickets</button>
+          <button data-action="continue" class="primary" hidden>Continue</button>
+        </div>
+        <form id="message-form" class="row">
+          <textarea name="text" rows="2" placeholder="Write a message" required maxlength="8000" aria-label="Message"></textarea>
+          <button class="primary">Send</button>
+        </form>
+      </div>
+      <div id="requirements" class="tab" hidden></div>
+      <div id="backlog" class="tab" hidden></div>
+    </section>
+  </div>
+  <dialog id="dialog"></dialog>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,143 @@
+"""ANA-1 to ANA-4, BKL-1 to BKL-4, UI-2."""
+import pytest
+
+from app import db, llm
+from app.agents.backlog import check_stories
+from app.agents.schemas import CritiqueOut, StoriesOut
+from app.agents.workflow import split_answers
+from tests import fake_model
+from tests.conftest import texts
+
+
+async def test_analysis_has_ids_and_sections(client):
+    await client.upload()
+    events = await client.act("analyse")
+    result = await client.get(f"/projects/{client.project}/analysis")
+    requirements = result["analysis"]["requirements"]
+    assert [r["id"] for r in requirements] == ["R-001", "R-002", "R-003", "R-004"]
+    assert requirements[1]["section"].endswith("2.1 Create a booking")
+    assert [q["key"] for q in result["clarifications"]] == ["Q1", "Q2"]
+    assert result["analysis"]["guidelines"]
+    assert events[-1]["pending"]["type"] == "clarification"
+    assert "Analyst: reading part 1 of 1" in texts(events, "progress")
+
+
+async def test_critic_loop_stops_at_the_limit(client, model):
+    await client.upload()
+    await client.act("analyse")  # the fake critic always finds a problem
+    calls = [kind for kind, _ in model.calls]
+    assert (calls.count("CritiqueOut"), calls.count("RefineOut")) == (2, 1)
+    analysis = (await client.get(f"/projects/{client.project}/analysis"))["analysis"]
+    assert analysis["requirements"][0]["title"] == "Refined need" and analysis["iterations"] == 2
+
+
+async def test_critic_loop_stops_when_satisfied(client, model):
+    model.script["CritiqueOut"] = {**fake_model.critique(""), "problems": []}
+    await client.upload()
+    await client.act("analyse")
+    assert [k for k, _ in model.calls].count("RefineOut") == 0
+
+
+async def test_answers_are_used_in_the_backlog(client, model):
+    await client.upload()
+    await client.act("analyse")
+    events = await client.say("Q1: at most three per week")
+    assert "Still open: Q2" in texts(events) and events[-1]["pending"]
+    events = await client.say("skip")
+    assert not events[-1]["pending"]
+    await client.act("generate")
+    prompts = [text for kind, text in model.calls if kind in ("PlanOut", "StoriesOut")]
+    assert prompts and all("How many bookings? -> at most three per week" in p for p in prompts)
+    assert "Who is admin?" in prompts[0], "open questions can become spikes"
+
+
+async def test_free_text_answers_are_matched_by_the_model(client):
+    await client.upload()
+    await client.act("analyse")
+    await client.say("I think three would be fine")
+    asked = (await client.get(f"/projects/{client.project}/analysis"))["clarifications"]
+    assert [q["answer"] for q in asked] == ["Three", None]
+
+
+def test_split_answers():
+    assert split_answers("Q1: yes, 3\nQ2 - no Q9: x", {"Q1", "Q2"}) == {"Q1": "yes, 3", "Q2": "no"}
+    assert split_answers("nothing here", {"Q1"}) == {}
+
+
+async def test_backlog_content_and_links(client):
+    items = await client.ready_backlog()
+    by_type = {t: [i for i in items if i["type"] == t] for t in ("epic", "story", "subtask", "enabler", "spike")}
+    assert all(by_type.values())
+    keys = {i["key"] for i in items}
+    requirements = {r["id"]: r["section"] for r in
+                    (await client.get(f"/projects/{client.project}/analysis"))["analysis"]["requirements"]}
+    for item in items:
+        assert item["data"]["requirement_ids"] and item["data"]["sections"]
+        assert item["data"]["sections"] == [requirements[r] for r in item["data"]["requirement_ids"]]
+    for story in by_type["story"]:
+        assert story["parent_key"] in keys
+        assert story["data"]["sentence"] == "As a Member, I want to book a room so that I can meet."
+        assert len(story["data"]["acceptance_criteria"]) >= 2
+        assert any(c["negative"] for c in story["data"]["acceptance_criteria"])
+    assert {r for s in by_type["story"] for r in s["data"]["requirement_ids"]} == set(requirements)
+    assert by_type["epic"][0]["data"]["guidelines"], "the guidelines used are named"
+
+
+async def test_invalid_output_is_retried_with_the_errors(client, model):
+    broken = fake_model.stories("R-001 [functional]")
+    broken["stories"][0]["acceptance_criteria"] = [fake_model.criterion()]
+    model.script["StoriesOut"] = [broken, "not json", fake_model.stories]
+    items = await client.ready_backlog()
+    assert [i for i in items if i["type"] == "story"]
+    prompts = [text for kind, text in model.calls if kind == "StoriesOut"]
+    assert "Your answer was invalid" in prompts[1] and "acceptance_criteria" in prompts[1]
+    rows = await db.fetch("SELECT valid FROM llm_calls WHERE project_id = %s AND output_schema = 'StoriesOut'"
+                          " ORDER BY id", client.project)
+    assert [r["valid"] for r in rows][:3] == [False, False, True]
+
+
+async def test_gives_up_after_the_maximum_attempts(client, model):
+    model.script["CritiqueOut"] = "never valid"
+    with pytest.raises(llm.InvalidOutput):
+        await llm.structured("critic", CritiqueOut, "s", "u")
+    assert len(model.calls) == 3
+
+
+def test_story_rules():
+    out = StoriesOut.model_validate(fake_model.stories("R-001 [functional]"))
+    assert check_stories(out, {"R-001"}, {"R-001"}) == []
+    out.stories[0].acceptance_criteria[1].negative = False
+    out.stories[0].requirement_ids = ["R-999"]
+    errors = " ".join(check_stories(out, {"R-001"}, {"R-001"}))
+    assert "negative=true" in errors and "R-999" in errors and "R-001 is not covered" in errors
+
+
+async def test_approve_reject_edit(client):
+    items = await client.ready_backlog()
+    story = next(i for i in items if i["type"] == "story")
+    url = f"/api/items/{story['id']}"
+    assert (await client.http.patch(url, json={"status": "approved"})).status_code == 204
+    data = {**story["data"], "goal": "to book two rooms", "requirement_ids": ["R-999"]}
+    data.pop("sentence")
+    assert (await client.http.patch(url, json={"data": data})).status_code == 204
+    after = {i["key"]: i for i in await client.backlog()}
+    assert after[story["key"]]["status"] == "approved" and after[f"{story['key']}.1"]["status"] == "approved"
+    assert after[story["key"]]["data"]["goal"] == "to book two rooms"
+    assert after[story["key"]]["data"]["requirement_ids"] == story["data"]["requirement_ids"]
+    data["acceptance_criteria"] = data["acceptance_criteria"][:1]
+    assert (await client.http.patch(url, json={"data": data})).status_code == 422
+    edits = await db.fetch("SELECT payload FROM interactions WHERE project_id = %s AND kind = 'human_edit'", client.project)
+    assert edits[1]["payload"]["before"]["goal"] == "to book a room"
+
+
+async def test_other_users_cannot_edit_items(client, new_client):
+    item = (await client.ready_backlog())[0]
+    other = await new_client()
+    assert (await other.http.patch(f"/api/items/{item['id']}", json={"status": "approved"})).status_code == 404
+
+
+async def test_chat_delegates_to_the_agents(client):
+    await client.upload()
+    assert "requirements" in texts(await client.say("please analyse my file"))
+    await client.say("skip")
+    assert "backlog is ready" in texts(await client.say("please generate the backlog"))

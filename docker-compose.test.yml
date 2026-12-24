@@ -1,0 +1,23 @@
+# Throwaway services for the tests. No model quota and no GitHub access are used.
+name: apm-test
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    environment: { POSTGRES_USER: apm, POSTGRES_PASSWORD: apm, POSTGRES_DB: apm }
+    command: ["postgres", "-c", "fsync=off", "-c", "max_connections=200"]
+    tmpfs: ["/var/lib/postgresql/data"]
+    healthcheck: { test: ["CMD-SHELL", "pg_isready -U apm -h localhost"], interval: 1s, timeout: 3s, retries: 30 }
+  redis:
+    image: redis:7-alpine
+    healthcheck: { test: ["CMD", "redis-cli", "ping"], interval: 1s, timeout: 3s, retries: 30 }
+  tests:
+    image: apm-dev
+    build: { context: ., target: dev }
+    profiles: [run]
+    volumes: [".:/srv"]
+    environment:
+      TEST_DATABASE_SERVER: postgresql://apm:apm@postgres:5432
+      REDIS_URL: redis://redis:6379/1
+    depends_on:
+      postgres: { condition: service_healthy }
+      redis: { condition: service_healthy }
