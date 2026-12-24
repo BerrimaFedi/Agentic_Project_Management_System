@@ -22,6 +22,20 @@ async def test_analysis_has_ids_and_sections(client):
     assert "Analyst: reading part 1 of 1" in texts(events, "progress")
 
 
+async def test_invented_figures_are_refused(client, model):
+    def invent(text):
+        out = fake_model.refine(text)
+        out["update"][0]["description"] = "Late members pay 5 EUR per day, up to 24 hours before"
+        return out
+
+    model.script["RefineOut"] = [invent, fake_model.refine]
+    await client.upload()
+    await client.act("analyse")
+    prompts = [text for kind, text in model.calls if kind == "RefineOut"]
+    assert len(prompts) == 2 and "the figure 5 is not in the specification" in prompts[1]
+    assert "the figure 24" not in prompts[1], "24 hours is written in the specification"
+
+
 async def test_critic_loop_stops_at_the_limit(client, model):
     await client.upload()
     await client.act("analyse")  # the fake critic always finds a problem

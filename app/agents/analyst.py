@@ -55,9 +55,29 @@ def _bad_refs(items: list[RequirementOut], issues: list[IssueOut], refs: dict[st
                      if _clean(s) not in refs]
 
 
+_NUMBER = re.compile(r"\d+(?:[.,\s]\d{3})*(?:[.,]\d+)?")
+
+
+def _numbers(text: str) -> set[str]:
+    return {re.sub(r"[.,\s]", "", n).lstrip("0") for n in _NUMBER.findall(text)}
+
+
+def invented_numbers(items: list[RequirementOut], refs: dict[str, Hit]) -> list[str]:
+    """A figure that is nowhere in the specification was made up: it must become a question instead."""
+    known = _numbers(" ".join(c.content for c in refs.values()))
+    return [f"requirement '{r.title}': the figure {n} is not in the specification. Do not invent it; "
+            "ask a question about it if it matters" for r in items for n in sorted(_numbers(r.description) - known)]
+
+
+def _readable(text: str, refs: dict[str, Hit]) -> str:
+    """Replace internal references such as C6 by the section name the user knows."""
+    return re.sub(r"\bC\d+\b", lambda m: f"section '{refs[m[0]].section.split(' > ')[-1]}'" if m[0] in refs else m[0], text)
+
+
 def _to_issue(key: str, issue: IssueOut, refs: dict[str, Hit]) -> Issue:
     sections = list(dict.fromkeys(refs[_clean(s)].section for s in issue.sources))
-    return Issue(key=key, kind=issue.kind, problem=issue.problem, question=issue.question, sections=sections)
+    return Issue(key=key, kind=issue.kind, problem=_readable(issue.problem, refs),
+                 question=_readable(issue.question, refs), sections=sections)
 
 
 async def extract(chunks: list[Hit], batch_index: int, analysis: Analysis, language: str) -> Analysis:
@@ -68,7 +88,7 @@ async def extract(chunks: list[Hit], batch_index: int, analysis: Analysis, langu
     out = await structured(
         "analyst", ProfileOut, prompt("analyst", language),
         f"Guidelines:\n{guide.text}\n\nSpecification part {batch_index + 1}:\n{fence(render(batch))}",
-        check=lambda o: _bad_refs(o.requirements, o.issues, batch)
+        check=lambda o: _bad_refs(o.requirements, o.issues, batch) + invented_numbers(o.requirements, refs)
         + ([] if o.requirements or len(batches(refs)) > 1 else ["No requirement was extracted."]))
     result = analysis.model_copy(deep=True)
     result.summary = (result.summary + " " + out.summary).strip()
@@ -123,7 +143,9 @@ async def refine(chunks: list[Hit], analysis: Analysis, problems: list[Problem],
 
     def check(o: RefineOut) -> list[str]:
         unknown = [i for i in [u.id for u in o.update] + o.remove if i not in ids]
-        return _bad_refs([*o.add, *o.update], o.add_issues, refs) + [f"id '{i}' does not exist" for i in unknown]
+        changed = [*o.add, *o.update]
+        return _bad_refs(changed, o.add_issues, refs) + invented_numbers(changed, refs) + [
+            f"id '{i}' does not exist" for i in unknown]
 
     text = summary_text(analysis)
     remarks = "\n".join(f"- {p.target}: {p.instruction}" for p in problems)

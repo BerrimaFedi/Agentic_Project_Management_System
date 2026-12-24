@@ -36,6 +36,7 @@ nav button { border: 0; background: none; border-radius: 0; border-bottom: 2px s
 #pending:not(:empty) { border: 1px solid var(--accent); border-radius: 8px; padding: .8rem 1rem; max-height: 50vh; overflow-y: auto; background: var(--panel); }
 #message-form textarea { flex: 1; resize: vertical; }
 .wide { overflow-x: auto; } table { border-collapse: collapse; width: 100%; } th, td { text-align: left; vertical-align: top; padding: .45rem .6rem; border-bottom: 1px solid var(--line); } th { color: var(--muted); font-weight: 600; font-size: .88rem; }
+td:first-child { white-space: nowrap; }
 details.item { border-bottom: 1px solid var(--line); } details.item details.item { margin-left: 1.2rem; }
 details.item > summary { padding: .5rem 0; cursor: pointer; } .item .body { padding: 0 0 .8rem 1.1rem; } .item .body p { margin: .2rem 0 .5rem; }
 .key { font-variant-numeric: tabular-nums; color: var(--muted); margin-right: .4rem; } .state { font-size: .82rem; margin-left: .5rem; } .approved { color: var(--accent); } .rejected { color: var(--bad); } .rejected-item > summary { text-decoration: line-through; }

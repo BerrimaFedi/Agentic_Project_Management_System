@@ -45,8 +45,12 @@ def test_structure_and_tables_are_kept(name, data):
     assert [(b.text, b.level) for b in blocks if b.kind == "heading"] == [("2 Bookings", 1), ("2.1 Create a booking", 2)]
     assert "| Blue | 20 EUR |" in next(b.text for b in blocks if b.kind == "table")
     chunks = chunk(blocks)
-    assert {c.section for c in chunks} == {"2 Bookings > 2.1 Create a booking"}
+    assert {c.section for c in chunks} == {"2.1 Create a booking"}
     assert "Members book a room." in chunks[0].content
+
+
+def test_document_title_is_not_repeated_in_sections():
+    assert {c.section for c in chunk(parse("s.md", SPEC.encode()))} >= {"1 Context", "2 Bookings > 2.2 Cancel"}
 
 
 def test_chunks_respect_sections_and_size():

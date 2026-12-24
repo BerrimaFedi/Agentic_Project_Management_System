@@ -10,5 +10,5 @@ Checklist, answer each item:
 5. contradictions: requirements that conflict with each other are reported as issues
 6. gaps: important missing information has a clarification question
 
-For each problem give the reference concerned (R-001, Q1 or C3) and one precise instruction to fix it. At most 8 problems, most serious first. Return no problem when the analysis is good enough: do not ask for changes of style.
+For each problem give the reference concerned (R-001, Q1 or C3) and one precise instruction to fix it. At most 8 problems, most serious first. Missing or vague information is fine when a question already covers it: never ask the Analyst to choose a value or a rule. Return no problem when the analysis is good enough: do not ask for changes of style.
 Write in {language}.

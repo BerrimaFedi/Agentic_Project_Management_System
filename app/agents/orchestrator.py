@@ -1,7 +1,7 @@
 """Chat orchestrator built with Deep Agents. It delegates by choosing the next step of the thread graph."""
 import json
-import time
 from collections.abc import Awaitable, Callable, Sequence
+from functools import partial
 from typing import Annotated, Any, Literal, NotRequired
 
 from deepagents import DeepAgentState, create_deep_agent
@@ -84,14 +84,13 @@ class Guard(AgentMiddleware[Any, Any, Any]):
         names = models_for("orchestrator")
         for name in names:
             changed = request.override(model=model_factory(name), tools=tools)
-            started = time.monotonic()
             try:
-                response = await guarded(name, size, lambda r=changed: handler(r))  # type: ignore[misc]
+                response, latency = await guarded(name, size, partial(handler, changed), lambda r: r.result[-1])
             except QuotaExhausted:
                 if name == names[-1]:
                     raise
                 continue
-            await record_call("orchestrator", name, started, response.result[-1])
+            await record_call("orchestrator", name, latency, response.result[-1])
             return response
 
     async def awrap_tool_call(self, request: Any, handler: Callable[[Any], Awaitable[Any]]) -> Any:

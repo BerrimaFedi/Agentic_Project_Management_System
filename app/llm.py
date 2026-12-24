@@ -63,12 +63,13 @@ class Pacer:
     """Keeps each model under its tokens-per-minute limit by waiting before a call."""
 
     def __init__(self) -> None:
-        self._used: dict[str, deque[tuple[float, int]]] = defaultdict(deque)
+        self._used: dict[str, deque[list[float]]] = defaultdict(deque)  # [time, tokens]
         self._locks: dict[str, asyncio.Lock] = defaultdict(asyncio.Lock)
 
-    async def wait(self, model: str, tokens: int, limit: int) -> None:
+    async def reserve(self, model: str, tokens: int, limit: int) -> list[float]:
+        """Wait until the call fits. The reservation is corrected later to the tokens really used."""
         if limit <= 0:
-            return
+            return [0, 0]
         tokens = min(tokens, limit)
         async with self._locks[model]:
             used = self._used[model]
@@ -77,8 +78,8 @@ class Pacer:
                 while used and used[0][0] <= now - 60:
                     used.popleft()
                 if sum(t for _, t in used) + tokens <= limit:
-                    used.append((now, tokens))
-                    return
+                    used.append([now, tokens])
+                    return used[-1]
                 await asyncio.sleep(max(0.1, used[0][0] + 60 - now))
 
 
@@ -96,13 +97,26 @@ def models_for(role: Role) -> list[str]:
     return list(dict.fromkeys([s.model_for(role), *extra]))
 
 
-async def guarded(model: str, tokens: int, call: Callable[[], Awaitable[Any]]) -> Any:
-    """Run one model call; wait out short rate limits, raise QuotaExhausted for long ones."""
+def total_tokens(message: BaseMessage | None) -> int:
+    usage = message.usage_metadata if isinstance(message, AIMessage) else None
+    return usage["total_tokens"] if usage else 0
+
+
+async def guarded(model: str, tokens: int, call: Callable[[], Awaitable[Any]],
+                  answer: Callable[[Any], BaseMessage | None]) -> tuple[Any, int]:
+    """Run one model call and return its result and duration in ms (without the waiting time).
+
+    Short rate limits are waited out, long ones raise QuotaExhausted.
+    """
     limit = get_settings().llm_tokens_per_minute
     for attempt in range(4):
-        await _pacer.wait(model, tokens, limit)
+        reservation = await _pacer.reserve(model, tokens, limit)
+        started = time.monotonic()
         try:
-            return await call()
+            result = await call()
+            latency = round((time.monotonic() - started) * 1000)
+            reservation[1] = total_tokens(answer(result)) or reservation[1]
+            return result, latency
         except Exception as exc:
             if getattr(exc, "status_code", None) != 429:
                 raise
@@ -115,10 +129,10 @@ async def guarded(model: str, tokens: int, call: Callable[[], Awaitable[Any]]) -
     raise AssertionError("unreachable")
 
 
-async def record_call(agent: str, model: str, started: float, message: BaseMessage | None, *,
+async def record_call(agent: str, model: str, latency: int, message: BaseMessage | None, *,
                       schema: str | None = None, attempt: int = 1, error: str | None = None) -> None:
     usage: Any = (message.usage_metadata if isinstance(message, AIMessage) else None) or {}
-    ctx, latency = get_context(), round((time.monotonic() - started) * 1000)
+    ctx = get_context()
     tokens_in, tokens_out = usage.get("input_tokens", 0), usage.get("output_tokens", 0)
     await db.execute(
         "INSERT INTO llm_calls (user_id, session_id, thread_id, project_id, trace_id, agent, model,"
@@ -131,6 +145,11 @@ async def record_call(agent: str, model: str, started: float, message: BaseMessa
         input_tokens=tokens_in, output_tokens=tokens_out, latency_ms=latency)
 
 
+def _reason(error: BaseException) -> str:
+    """The useful part of a parser error: its cause, not the copy of the whole answer in front of it."""
+    return str(error.__cause__ or error)[-1200:]
+
+
 async def structured(role: Role, schema: type[T], system: str, user: str, check: Check | None = None) -> T:
     """Ask for an output matching `schema`. Invalid answers are sent back with the errors (BKL-4)."""
     s = get_settings()
@@ -141,11 +160,11 @@ async def structured(role: Role, schema: type[T], system: str, user: str, check:
     while attempt < s.structured_max_attempts:
         name = names[0]
         runnable = model_factory(name).with_structured_output(schema, method="json_schema", include_raw=True)
-        started = time.monotonic()
+        latency = 0
         config: Any = {"run_name": f"{role}:{schema.__name__}", "tags": ["structured"]}
         try:
-            result = await guarded(name, size + s.llm_max_output_tokens,
-                                   partial(runnable.ainvoke, messages, config))
+            result, latency = await guarded(
+                name, size + s.llm_max_output_tokens, partial(runnable.ainvoke, messages, config), lambda r: r["raw"])
         except QuotaExhausted:
             if len(names) == 1:
                 raise
@@ -158,12 +177,12 @@ async def structured(role: Role, schema: type[T], system: str, user: str, check:
             result = {"raw": None, "parsed": None, "parsing_error": exc}
         attempt += 1
         parsed, raw = result["parsed"], result["raw"]
-        errors = [str(result["parsing_error"])[:1500]] if result["parsing_error"] else []
+        errors = [_reason(result["parsing_error"])] if result["parsing_error"] else []
         if parsed is None and not errors:
             errors = ["The answer was empty."]
         if not errors and check:
             errors = check(parsed)
-        await record_call(role, name, started, raw, schema=schema.__name__, attempt=attempt,
+        await record_call(role, name, latency, raw, schema=schema.__name__, attempt=attempt,
                           error="; ".join(errors) or None)
         if not errors:
             return parsed  # type: ignore[no-any-return]

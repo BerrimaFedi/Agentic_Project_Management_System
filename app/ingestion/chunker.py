@@ -18,9 +18,12 @@ def chunk(blocks: list[Block], max_chars: int = 1500) -> list[Chunk]:
     def flush() -> None:
         nonlocal buffer
         if buffer.strip():
-            chunks.append(Chunk(" > ".join(t for _, t in path) or "Introduction", buffer.strip()))
+            chunks.append(Chunk(" > ".join(t for _, t in path if t != title) or "Introduction", buffer.strip()))
         buffer = ""
 
+    # A single top-level heading is the document title: repeating it in every section name adds nothing.
+    tops = [b.text for b in blocks if b.kind == "heading" and b.level == 1]
+    title = tops[0] if len(tops) == 1 and any(b.kind == "heading" and b.level > 1 for b in blocks) else None
     for block in blocks:
         if block.kind == "heading":
             flush()
