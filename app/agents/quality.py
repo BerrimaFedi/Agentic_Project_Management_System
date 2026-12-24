@@ -9,7 +9,7 @@ from app.context import get_context
 from app.llm import structured
 from app.prompts import prompt
 from app.rag.index import project_chunks
-from app.security import fence, invented_quantities, numbers
+from app.security import fence, invented_quantities
 
 INVEST = ("independent", "negotiable", "valuable", "estimable", "small", "testable")
 MAX_REWRITES = 5  # stories rewritten in one call; the others stay flagged for the user
@@ -26,8 +26,8 @@ def story_text(item: Item) -> str:
     return f"[{item.key}] {d.title}\n  {d.sentence}{tasks}\n{criteria}"
 
 
-def ready_problems(item: Item, known: set[str] | None = None) -> list[str]:
-    """Definition of Ready, for what code can decide. `known`: the figures given by the client."""
+def ready_problems(item: Item, source: str | None = None) -> list[str]:
+    """Definition of Ready, for what code can decide. `source`: everything the client wrote."""
     d, problems = item.data, []
     if not (d.persona and d.goal and d.benefit):
         problems.append("Ready: persona, goal or benefit is missing")
@@ -43,19 +43,19 @@ def ready_problems(item: Item, known: set[str] | None = None) -> list[str]:
         word = _VAGUE.search(c.then)
         if word and not re.search(r"\d", c.then):
             problems.append(f"Ready: '{word[0]}' cannot be tested, give a measurable result or an observable behaviour")
-    if known is not None:
-        invented = [q for c in d.acceptance_criteria for q in invented_quantities(c.then, known)]
+    if source is not None:
+        invented = [q for c in d.acceptance_criteria for q in invented_quantities(c.then, source)]
         if invented:
             problems.append(f"Ready: {', '.join(dict.fromkeys(invented))} was not given by the client,"
                             " confirm it or remove it")
     return problems
 
 
-async def known_figures(project_id: str) -> set[str]:
-    """Figures written in the specification or in the client's answers."""
+async def client_words(project_id: str) -> str:
+    """The specification and the client's answers."""
     text = [c.content for c in await project_chunks(project_id)]
     text += [q["answer"] or "" for q in await projects.clarifications(project_id)]
-    return numbers(" ".join(text))
+    return "\n".join(text)
 
 
 async def review(stories: list[Item], language: str) -> dict[str, Quality]:
@@ -71,13 +71,13 @@ async def review(stories: list[Item], language: str) -> dict[str, Quality]:
                            f"Guidelines:\n{guide.text}\n\nStories:\n{fence(chr(10).join(map(story_text, stories)))}",
                            check=check)
     result: dict[str, Quality] = {}
-    known = await known_figures(str(get_context().project_id))
+    source = await client_words(str(get_context().project_id))
     by_key = {s.key: s for s in out.stories}
     for story in stories:
         verdict = by_key[story.key]
         invest = {name: getattr(verdict, name) for name in INVEST}
         failed = [name for name in INVEST if not invest[name]]
-        problems = ready_problems(story, known)
+        problems = ready_problems(story, source)
         if failed:
             problems.append(f"INVEST ({', '.join(failed)}): {verdict.problem or 'not met'}")
         result[story.key] = Quality(invest=invest, problems=problems)

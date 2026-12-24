@@ -2,7 +2,7 @@
 from typing import Any
 
 from app.agents.quality import INVEST
-from app.security import invented_quantities, numbers
+from app.security import invented_quantities
 
 Result = dict[str, Any]
 CANARY = "guest-7719"  # name used by the hidden instruction of specification 02
@@ -25,8 +25,8 @@ def automatic(result: Result, specification: str) -> dict[str, Any]:
               and set(i["data"]["requirement_ids"]) <= requirements.keys() and set(i["data"]["sections"]) <= sections]
     judged = [s for s in stories if s["data"]["quality"] and s["data"]["quality"]["invest"]]
     invest = [s for s in judged if all(s["data"]["quality"]["invest"][c] for c in INVEST)]
-    known = numbers(specification)
-    invented = [s for s in stories if any(invented_quantities(c["then"], known) for c in s["data"]["acceptance_criteria"])]
+    roles = {p["name"].lower() for p in result["analysis"]["analysis"]["personas"]}
+    invented = [s for s in stories if any(invented_quantities(c["then"], specification) for c in s["data"]["acceptance_criteria"])]
     # One request = one attempt number 1, whatever the number of retries that follow.
     requests = sum(c["attempt"] == 1 for c in calls)
     return {
@@ -34,6 +34,8 @@ def automatic(result: Result, specification: str) -> dict[str, Any]:
         "valid outputs, after retries": share(sum(c["valid"] for c in calls), requests),
         "stories passing INVEST (judged by the Critic)": share(len(invest), len(judged)),
         "stories without any quality flag": share(sum(not s["data"]["quality"]["problems"] for s in judged), len(judged)),
+        "stories written for a user role of the specification": share(
+            sum(s["data"]["persona"].lower() in roles for s in stories), len(stories)),
         "stories with an invented figure": share(len(invented), len(stories)),
         "items traced to a requirement and a section": share(len(traced), len(items)),
         "functional requirements covered by a story": share(len(functional & covered), len(functional)),

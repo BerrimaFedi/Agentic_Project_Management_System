@@ -7,7 +7,7 @@ from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
 from app import db, projects, tracing
-from app.agents.quality import known_figures, ready_problems
+from app.agents.quality import client_words, ready_problems
 from app.agents.schemas import Item, ItemData
 from app.agents.ticketing import Mapping, get_mapping
 from app.api.access import own_item, own_project
@@ -150,7 +150,7 @@ async def change_item(user: CurrentUser, item_id: UUID, body: ItemChange) -> Non
         if item["type"] == "story":
             edited = Item(key=item["key"], type="story", data=ItemData.model_validate(data))
             # The Critic judged the old text, so only the checks made by code remain after an edit.
-            data["quality"] = {"invest": {}, "problems": ready_problems(edited, await known_figures(item["project_id"]))}
+            data["quality"] = {"invest": {}, "problems": ready_problems(edited, await client_words(item["project_id"]))}
         await db.execute("UPDATE backlog_items SET data = %s, updated_at = now() WHERE id = %s", Jsonb(data), item_id)
         await record("human_edit", action="edit", item=item["key"], before=item["data"], after=data)
     if body.status:

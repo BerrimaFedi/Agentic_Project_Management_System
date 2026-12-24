@@ -81,7 +81,7 @@ async def score(version: str) -> dict[str, dict[str, Any]]:
         if not path.exists():
             continue
         result = json.loads(path.read_text("utf-8"))
-        row = automatic(result, " ".join(b.text for b in parse(spec.name, spec.read_bytes())))
+        row = automatic(result, "\n".join(b.text for b in parse(spec.name, spec.read_bytes())))
         reference = yaml.safe_load((ROOT / "references" / f"{spec.stem}.yaml").read_text("utf-8"))
         if reference["status"] == "ready":
             stories = [f"{i['data']['title']}: {i['data']['sentence']}" for i in result["backlog"] if i["type"] == "story"]

@@ -5,7 +5,7 @@ from eval.score import report
 
 def story(key, figure="20 EUR", ok=True, requirement="R-001", section="1 Rates"):
     return {"key": key, "type": "story", "status": "draft", "ticket_number": None, "data": {
-        "title": key, "requirement_ids": [requirement], "sections": [section],
+        "title": key, "persona": "Member" if ok else "System", "requirement_ids": [requirement], "sections": [section],
         "acceptance_criteria": [{"then": f"the price is {figure}"}],
         "quality": {"invest": dict.fromkeys(
             ("independent", "negotiable", "valuable", "estimable", "small", "testable"), ok),
@@ -17,7 +17,7 @@ def result(*stories):
     return {"seconds": 60, "backlog": list(stories), "upload": {"sections": ["1 Rates"]},
             "calls": [{**call, "attempt": 1, "valid": False}, {**call, "attempt": 2, "valid": True},
                       {**call, "attempt": 1, "valid": True}],
-            "analysis": {"clarifications": [{"question": "?"}], "analysis": {"requirements": [
+            "analysis": {"clarifications": [{"question": "?"}], "analysis": {"personas": [{"name": "Member"}], "requirements": [
                 {"id": "R-001", "kind": "functional"}, {"id": "R-002", "kind": "functional"}]}}}
 
 
@@ -25,6 +25,7 @@ def test_automatic_metrics():
     row = automatic(result(story("S1"), story("S2", figure="99 EUR", ok=False, section="9 Unknown")), "It costs 20 EUR.")
     assert row["valid outputs, first attempt"] == 0.5 and row["valid outputs, after retries"] == 1.0
     assert row["stories passing INVEST (judged by the Critic)"] == 0.5
+    assert row["stories written for a user role of the specification"] == 0.5
     assert row["stories with an invented figure"] == 0.5
     assert row["items traced to a requirement and a section"] == 0.5
     assert row["functional requirements covered by a story"] == 0.5

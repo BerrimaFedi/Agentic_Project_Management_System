@@ -7,7 +7,7 @@ from psycopg.types.json import Jsonb
 from app import db, projects
 from app.agents.backlog import check_stories, to_items
 from app.agents.guidelines import retrieve_guidelines
-from app.agents.quality import known_figures, ready_problems, story_text
+from app.agents.quality import client_words, ready_problems, story_text
 from app.agents.schemas import Item, ItemData, Quality, StoriesOut
 from app.context import get_context
 from app.interactions import record
@@ -66,9 +66,9 @@ async def change_stories(change: Change, keys: list[str], instruction: str) -> s
     new_keys = [keys[0], *(f"S{highest + i}" for i in range(1, len(out.stories)))]
     results = [to_items(s, k, stories[0].parent_key, analysis, guide, language)
                for s, k in zip(out.stories, new_keys, strict=True)]
-    known = await known_figures(project_id)
+    source = await client_words(project_id)
     for items in results:
-        items[0].data.quality = Quality(problems=ready_problems(items[0], known))
+        items[0].data.quality = Quality(problems=ready_problems(items[0], source))
     await _apply(project_id, rows, keys, results)
     await record("human_edit", action=change, items=keys, instruction=instruction,
                  before=[rows[k]["data"] for k in keys], after=[i.model_dump() for r in results for i in r])
