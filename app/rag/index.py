@@ -34,11 +34,13 @@ class Mode:
     vectors: bool
     keywords: bool
     rerank: bool
+    blend: bool = False
 
 
 MODES = {
     "vectors": Mode(True, False, False), "keywords": Mode(False, True, False),
     "hybrid": Mode(True, True, False), "hybrid+rerank": Mode(True, True, True),
+    "hybrid+blend": Mode(True, True, True, blend=True),
 }
 
 
@@ -154,7 +156,9 @@ async def rank(query: str, scope: Scope, project_id: str | None, limit: int, mod
     if mode.rerank and len(hits) > 1:
         relevance = await rerank(query, [f"{h.section}\n{h.content}" for h in hits])
         if relevance:
-            for hit, score in zip(hits, relevance, strict=True):
-                hit.score = score
+            best_first = sorted(zip(hits, relevance, strict=True), key=lambda pair: -pair[1])
+            for place, (hit, _) in enumerate(best_first):
+                # "blend" counts the re-ranker as one more vote; otherwise its order replaces the others.
+                hit.score = 1 / (60 + place) + (hit.score if mode.blend else 0)
             hits.sort(key=lambda h: -h.score)
     return hits[:limit]

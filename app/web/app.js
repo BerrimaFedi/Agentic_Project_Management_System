@@ -190,10 +190,11 @@ function applyState(data) {
       el("button", { onclick: guard(() => send("/messages", { text: "skip" }, "skip")) }, "Skip the questions")));
   } else if (data.pending?.type === "approval") {
     const { tickets, repository } = data.pending;
-    box.append(el("strong", {}, `Preview: ${["create", "update", "close"].map((a) => [a, tickets.filter((t) => t.action === a).length]).filter(([, n]) => n).map(([a, n]) => `${n} to ${a}`).join(", ")} in ${repository || "no repository configured"}`),
+    box.append(...[el("strong", {}, `Preview: ${["create", "update", "close"].map((a) => [a, tickets.filter((t) => t.action === a).length]).filter(([, n]) => n).map(([a, n]) => `${n} to ${a}`).join(", ")}${repository ? ` in ${repository}` : ""}`),
+      !repository && el("p", { className: "error" }, "No repository is configured. Set GITHUB_REPO and GITHUB_TOKEN in .env, then restart the app."),
       ...tickets.map((t) => el("details", {}, el("summary", {}, `${t.action}${t.number ? ` #${t.number}` : ""}: ${t.key} ${t.title}`), t.labels.length > 0 && el("p", { className: "muted" }, `Labels: ${t.labels.join(", ")}${t.parent_key ? `. Parent: ${t.parent_key}` : ""}`), el("pre", {}, t.body))),
-      el("div", { className: "row" }, el("button", { className: "primary", onclick: guard(() => send("/approval", { approved: true })) }, "Approve and publish"),
-        el("button", { onclick: guard(() => send("/approval", { approved: false })) }, "Cancel")));
+      el("div", { className: "row" }, repository && el("button", { className: "primary", onclick: guard(() => send("/approval", { approved: true })) }, "Approve and publish"),
+        el("button", { onclick: guard(() => send("/approval", { approved: false })) }, "Cancel"))].filter(Boolean));
   }
   lock();
 }

@@ -1,0 +1,12 @@
+# Reference for: Lift maintenance
+# Write this by hand BEFORE reading any result in eval/results/, otherwise the evaluation is biased.
+# When it is complete, change status to: ready
+status: empty
+
+# The stories a good backlog must contain. One short sentence each, for example:
+#   - As a member, I want to extend a loan so that I can finish my work.
+stories: []
+
+# The questions a good analyst must ask the client. One topic each, for example:
+#   - What is the penalty for late members?
+questions: []
