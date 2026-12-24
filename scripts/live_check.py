@@ -9,14 +9,19 @@ from eval.client import Api  # noqa: E402
 
 parser = argparse.ArgumentParser()
 parser.add_argument("specification", type=Path)
+parser.add_argument("--resume", nargs=4, metavar=("USER", "PASSWORD", "PROJECT", "THREAD"))
 parser.add_argument("--url", default="http://app:8080")
 parser.add_argument("--steps", default="chat,analyse,answer,generate")
 args = parser.parse_args()
 
-api = Api(args.url)
-api.new_project(args.specification.stem)
+api = Api(args.url, *(args.resume or [])[:2])
+if args.resume:
+    api.project, api.thread = args.resume[2:]
+    api.stream("/actions", {"action": "continue"})
+else:
+    api.new_project(args.specification.stem)
+    api.upload(args.specification.name, args.specification.read_bytes())
 print("user", api.username, api.password, "project", api.project, "thread", api.thread)
-print("upload", json.dumps(api.upload(args.specification.name, args.specification.read_bytes()), ensure_ascii=False)[:600])
 steps = args.steps.split(",")
 if "chat" in steps:
     api.stream("/messages", {"text": "Hello! What is already in this project, and what can you do?"})

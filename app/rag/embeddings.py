@@ -29,7 +29,9 @@ def _hash_embedding(text: str) -> list[float]:
 def _embed(texts: list[str]) -> list[list[float]]:
     if get_settings().embeddings == "hash":
         return [_hash_embedding(t) for t in texts]
-    return [v.tolist() for v in _model().embed(texts)]
+    vectors = [v.tolist() for v in _model().embed(texts)]
+    norms = [math.sqrt(sum(x * x for x in v)) or 1.0 for v in vectors]
+    return [[x / n for x in v] for v, n in zip(vectors, norms, strict=True)]
 
 
 async def embed(texts: list[str]) -> list[list[float]]:

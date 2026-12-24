@@ -34,10 +34,24 @@ class ProfileOut(BaseModel):
     issues: list[IssueOut]
 
 
-class ChecklistItem(BaseModel):
-    item: Literal["coverage", "faithfulness", "classification", "atomicity", "contradictions", "gaps"]
+class Check(BaseModel):
     passed: bool
     comment: str
+
+
+class ChecklistOut(BaseModel):
+    """One field per item, so that the schema itself refuses an incomplete checklist."""
+
+    coverage: Check
+    faithfulness: Check
+    classification: Check
+    atomicity: Check
+    contradictions: Check
+    gaps: Check
+
+
+class ChecklistItem(Check):
+    item: str
 
 
 class Problem(BaseModel):
@@ -46,7 +60,7 @@ class Problem(BaseModel):
 
 
 class CritiqueOut(BaseModel):
-    checklist: list[ChecklistItem]
+    checklist: ChecklistOut
     problems: list[Problem]
 
 

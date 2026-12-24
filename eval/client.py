@@ -11,11 +11,12 @@ Event = dict[str, Any]
 
 
 class Api:
-    def __init__(self, base_url: str) -> None:
+    def __init__(self, base_url: str, username: str = "", password: str = "") -> None:
         self.http = httpx.Client(base_url=base_url, timeout=httpx.Timeout(30, read=900))
-        self.username = f"eval{uuid.uuid4().hex[:8]}"
-        self.password = uuid.uuid4().hex
-        self.http.post("/api/register", json={"username": self.username, "password": self.password}).raise_for_status()
+        self.username = username or f"eval{uuid.uuid4().hex[:8]}"
+        self.password = password or uuid.uuid4().hex
+        account = {"username": self.username, "password": self.password}
+        self.http.post("/api/login" if username else "/api/register", json=account).raise_for_status()
         self.project = self.thread = ""
 
     def new_project(self, name: str) -> None:

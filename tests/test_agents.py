@@ -2,8 +2,9 @@
 import pytest
 
 from app import db, llm
+from app.agents.analyst import new_questions
 from app.agents.backlog import check_stories
-from app.agents.schemas import CritiqueOut, StoriesOut
+from app.agents.schemas import CritiqueOut, Issue, IssueOut, StoriesOut
 from app.agents.workflow import split_answers
 from tests import fake_model
 from tests.conftest import texts
@@ -73,6 +74,13 @@ async def test_free_text_answers_are_matched_by_the_model(client):
     assert [q["answer"] for q in asked] == ["Three", None]
 
 
+async def test_repeated_questions_are_dropped():
+    old = Issue(key="Q1", kind="gap", problem="p", question="What penalty applies to late members?", sections=[])
+    again = IssueOut(kind="gap", problem="p", question="What penalty applies to the late members?", sources=["C1"])
+    other = IssueOut(kind="gap", problem="p", question="Which languages are needed?", sources=["C1"])
+    assert await new_questions([again, other, other], [old]) == [other]
+
+
 def test_split_answers():
     assert split_answers("Q1: yes, 3\nQ2 - no Q9: x", {"Q1", "Q2"}) == {"Q1": "yes, 3", "Q2": "no"}
     assert split_answers("nothing here", {"Q1"}) == {}
@@ -140,7 +148,7 @@ async def test_approve_reject_edit(client):
     assert after[story["key"]]["data"]["requirement_ids"] == story["data"]["requirement_ids"]
     data["acceptance_criteria"] = data["acceptance_criteria"][:1]
     assert (await client.http.patch(url, json={"data": data})).status_code == 422
-    edits = await db.fetch("SELECT payload FROM interactions WHERE project_id = %s AND kind = 'human_edit'", client.project)
+    edits = await db.fetch("SELECT payload FROM interactions WHERE project_id = %s AND kind = 'human_edit' ORDER BY id", client.project)
     assert edits[1]["payload"]["before"]["goal"] == "to book a room"
 
 

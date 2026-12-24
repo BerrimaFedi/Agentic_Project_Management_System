@@ -33,7 +33,7 @@ def profile(text: str) -> dict[str, Any]:
 
 def critique(text: str) -> dict[str, Any]:
     items = ["coverage", "faithfulness", "classification", "atomicity", "contradictions", "gaps"]
-    return {"checklist": [{"item": i, "passed": True, "comment": "ok"} for i in items],
+    return {"checklist": {i: {"passed": True, "comment": "ok"} for i in items},
             "problems": [{"target": "R-001", "instruction": "Be more precise"}]}
 
 

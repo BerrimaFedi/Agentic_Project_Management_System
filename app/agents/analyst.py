@@ -16,6 +16,7 @@ from app.agents.schemas import (
 )
 from app.llm import structured
 from app.prompts import prompt
+from app.rag.embeddings import embed
 from app.rag.index import Hit
 from app.security import fence
 
@@ -132,9 +133,23 @@ async def critique(chunks: list[Hit], analysis: Analysis, language: str) -> tupl
     text = summary_text(analysis)
     out = await structured(
         "critic", CritiqueOut, prompt("critic", language),
-        f"Analysis:\n{fence(text)}\n\nSpecification:\n{fence(_spec_excerpt(refs, analysis, max(3000, 12000 - len(text))))}",
-        check=lambda o: [] if len({c.item for c in o.checklist}) == 6 else ["Answer the 6 checklist items."])
-    return out.checklist, out.problems[:8]
+        f"Analysis:\n{fence(text)}\n\nSpecification:\n{fence(_spec_excerpt(refs, analysis, max(3000, 12000 - len(text))))}")
+    checklist = [ChecklistItem(item=name, **value) for name, value in out.checklist.model_dump().items()]
+    return checklist, out.problems[:8]
+
+
+async def new_questions(issues: list[IssueOut], existing: list[Issue], threshold: float = 0.8) -> list[IssueOut]:
+    """Drop questions that mean the same as one already asked (the vectors are normalised)."""
+    kept: list[IssueOut] = []
+    if not issues:
+        return kept
+    vectors = await embed([q.question for q in existing] + [q.question for q in issues])
+    seen, candidates = vectors[:len(existing)], vectors[len(existing):]
+    for issue, vector in zip(issues, candidates, strict=True):
+        if all(sum(a * b for a, b in zip(vector, other, strict=True)) < threshold for other in seen):
+            kept.append(issue)
+            seen.append(vector)
+    return kept
 
 
 async def refine(chunks: list[Hit], analysis: Analysis, problems: list[Problem], language: str) -> Analysis:
@@ -159,5 +174,5 @@ async def refine(chunks: list[Hit], analysis: Analysis, problems: list[Problem],
         Requirement(id=r.id, kind=u.kind, title=u.title, description=u.description, section=refs[_clean(u.source)].section)
         if (u := changed.get(r.id)) else r
         for r in result.requirements if r.id not in out.remove]
-    _add(result, out.add, out.add_issues, refs)
+    _add(result, out.add, await new_questions(out.add_issues, result.issues), refs)
     return result
