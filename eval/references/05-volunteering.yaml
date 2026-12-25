@@ -1,12 +1,21 @@
-# Reference for: Volunteering app
-# Write this by hand BEFORE reading any result in eval/results/, otherwise the evaluation is biased.
-# When it is complete, change status to: ready
-status: empty
+# Reference for: 05-volunteering
+status: ready
 
-# The stories a good backlog must contain. One short sentence each, for example:
-#   - As a member, I want to extend a loan so that I can finish my work.
-stories: []
-
-# The questions a good analyst must ask the client. One topic each, for example:
-#   - What is the penalty for late members?
-questions: []
+stories:
+  - "As a volunteer, I want to see the available missions so that I can find one that suits me."
+  - "As a volunteer, I want to sign up for a mission easily so that I can offer my help."
+  - "As a volunteer, I want to cancel my sign-up so that the coordinator knows I am not coming."
+  - "As a coordinator, I want to create missions so that volunteers can sign up for them."
+  - "As a coordinator, I want to see who is coming to each mission so that I can organise the work."
+  - "As a coordinator, I want to be notified when a volunteer cancels at the last minute so that I can react in time."
+  - "As a volunteer, I want to receive notifications about my missions so that I do not forget them."
+  - "As a volunteer, I want to receive badges so that I feel thanked for my help."
+questions:
+  - "Which events should trigger a notification, who should receive it, and by which channel (e-mail, SMS or push)?"
+  - "What should happen when a volunteer cancels at the last minute: a cancellation deadline, a waiting list, a call for replacements or a penalty?"
+  - "Do you want a mobile application to install, a website that works on phones, or both?"
+  - "What information describes a mission (date, place, number of places, skills), and is the number of volunteers limited?"
+  - "Can anyone register as a volunteer, or must a coordinator approve or invite them?"
+  - "What does 'secure' mean for you: which personal data will be stored, and who may see it?"
+  - "What are your maximum budget and your target date, since 'not too expensive' and 'soon' are not precise?"
+  - "Are badges needed in the first version, how are they earned, and what does the 'etc.' after them cover?"

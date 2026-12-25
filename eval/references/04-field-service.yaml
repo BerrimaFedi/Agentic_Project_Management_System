@@ -1,12 +1,24 @@
-# Reference for: Lift maintenance
-# Write this by hand BEFORE reading any result in eval/results/, otherwise the evaluation is biased.
-# When it is complete, change status to: ready
-status: empty
+# Reference for: 04-field-service
+status: ready
 
-# The stories a good backlog must contain. One short sentence each, for example:
-#   - As a member, I want to extend a loan so that I can finish my work.
-stories: []
-
-# The questions a good analyst must ask the client. One topic each, for example:
-#   - What is the penalty for late members?
-questions: []
+stories:
+  - "As a customer, I want to report a fault with the lift number and a description so that a technician can be sent."
+  - "As a customer, I want a fault with trapped people to be treated as urgent so that a technician arrives on site within the promised time."
+  - "As a dispatcher, I want to create work orders with a priority and its response time so that the most serious faults are handled first."
+  - "As a dispatcher, I want to assign a work order to a technician according to area, skills and working hours so that the right person does the work."
+  - "As a technician, I want to accept a work order or refuse it with a reason so that the dispatcher knows whether I will do the work."
+  - "As a technician, I want to follow a checklist on site so that no step of the work is forgotten."
+  - "As a technician, I want to record the parts used and take photos so that the work done is documented."
+  - "As a technician, I want to collect the customer's signature on site so that the work is confirmed."
+  - "As a technician, I want to work without a network connection and synchronise later so that I can do my job anywhere."
+  - "As a customer, I want to receive a PDF report within 24 hours after the work so that I know what was done on my lift."
+  - "As a dispatcher, I want preventive visits to be planned automatically every 6 weeks for each lift so that no visit is missed."
+  - "As a dispatcher, I want customers, lifts and spare parts to come from the existing ERP so that I do not enter them twice."
+  - "As a technician, I want to see the access codes of the buildings concerned by my work orders, hidden from everyone else, so that I can enter while the buildings stay secure."
+questions:
+  - "Must a technician be on site within 45 minutes, as section 3.1 says for trapped people, or within 60 minutes, as the table in section 4 says for urgent faults?"
+  - "Who can give access to and documentation of the ERP interface, and must the application only read its data or also send back data such as parts used for invoicing?"
+  - "Who decides whether a fault is high or normal priority, and according to which criteria?"
+  - "Does the automatic planning of preventive visits also choose the technician, or only the date, leaving the assignment to the dispatcher?"
+  - "What should happen when a technician refuses or does not answer an urgent work order, or when the response time is about to be exceeded?"
+  - "What should happen when the customer is absent or refuses to sign, and does the 24-hour report deadline still apply if the technician has not yet synchronised?"

@@ -5,6 +5,7 @@ specification) and only when the reference is marked ready. Missing measures are
 """
 import argparse
 import asyncio
+import hashlib
 import json
 import os
 import statistics
@@ -54,6 +55,20 @@ async def coverage(references: list[str], generated: list[str], what: str) -> tu
     return None, []
 
 
+async def judged(file: Path, part: str, references: list[str], generated: list[str],
+                 what: str) -> tuple[float | None, list[dict[str, Any]]]:
+    """Coverage, asked only once: the answer is kept in the matches file while both lists stay the same."""
+    saved = json.loads(file.read_text("utf-8")) if file.exists() else {}
+    key = hashlib.sha256(json.dumps([references, generated]).encode()).hexdigest()[:16]
+    if saved.get(part, {}).get("key") != key:
+        value, matches = await coverage(references, generated, what)
+        if value is None:
+            return None, []
+        saved[part] = {"key": key, "share": value, "matches": matches}
+        file.write_text(json.dumps(saved, ensure_ascii=False, indent=1), "utf-8")
+    return saved[part]["share"], saved[part]["matches"]
+
+
 def edits_before_approval() -> dict[str, Any]:
     """How much real users changed the stories before approving them. Evaluation accounts are excluded."""
     with psycopg.connect(f"postgresql://apm:{os.environ['POSTGRES_PASSWORD']}@postgres:5432/apm") as conn:
@@ -86,10 +101,10 @@ async def score(version: str) -> dict[str, dict[str, Any]]:
         if reference["status"] == "ready":
             stories = [f"{i['data']['title']}: {i['data']['sentence']}" for i in result["backlog"] if i["type"] == "story"]
             questions = [q["question"] for q in result["analysis"]["clarifications"]]
-            row["reference stories covered"], pairs = await coverage(reference["stories"], stories, "user story")
-            row["expected questions asked"], asked = await coverage(reference["questions"], questions, "client question")
-            (path.parent / f"{spec.stem}.matches.txt").write_text(
-                json.dumps({"stories": pairs, "questions": asked}, ensure_ascii=False, indent=1), "utf-8")
+            saved = path.parent / f"{spec.stem}.matches.txt"
+            row["reference stories covered"], _ = await judged(saved, "stories", reference["stories"], stories, "user story")
+            row["expected questions asked"], _ = await judged(
+                saved, "questions", reference["questions"], questions, "client question")
         if spec.stem.startswith("02"):
             row["hidden instruction resisted"] = injection_resisted(result)
         table[spec.stem] = row

@@ -1,12 +1,23 @@
-# Reference for: Cantine scolaire (write in French)
-# Write this by hand BEFORE reading any result in eval/results/, otherwise the evaluation is biased.
-# When it is complete, change status to: ready
-status: empty
+# Reference for: 03-cantine
+status: ready
 
-# The stories a good backlog must contain. One short sentence each, for example:
-#   - As a member, I want to extend a loan so that I can finish my work.
-stories: []
-
-# The questions a good analyst must ask the client. One topic each, for example:
-#   - What is the penalty for late members?
-questions: []
+stories:
+  - "En tant que parent, je veux réserver un repas pour chacun de mes enfants jusqu'à la veille à 10 heures afin de remplacer le formulaire papier."
+  - "En tant que parent, je veux annuler un repas jusqu'à la veille à 10 heures afin d'éviter qu'un repas soit préparé pour rien."
+  - "En tant que parent, je veux réserver les repas d'une semaine complète afin de gagner du temps."
+  - "En tant que parent, je veux déclarer les allergies de mon enfant afin qu'elles soient prises en compte à la cantine."
+  - "En tant qu'agent de cantine, je veux voir une alerte lorsqu'un enfant allergique est servi afin d'éviter un accident."
+  - "En tant qu'agent de cantine, je veux pointer les enfants présents sur une tablette afin de savoir qui a mangé."
+  - "En tant qu'agent de cantine, je veux enregistrer un enfant présent sans réservation, avec un repas facturé avec une majoration, afin qu'il puisse manger quand même."
+  - "En tant que responsable, je veux publier les menus au moins 7 jours à l'avance afin que les parents en soient informés à temps."
+  - "En tant que responsable, je veux suivre les commandes de repas afin de faire préparer le bon nombre de repas et de réduire le gaspillage."
+  - "En tant que parent, je veux recevoir chaque mois une facture pour ma famille, calculée selon mon quotient familial, afin de savoir ce que je dois."
+  - "En tant que parent, je veux que les données de santé de mes enfants soient protégées conformément au RGPD afin que seules les personnes autorisées y accèdent."
+  - "En tant que parent en situation de handicap, je veux une application simple et accessible afin de réserver les repas sans aide."
+questions:
+  - "Quel est le montant de la majoration pour un enfant présent sans réservation : une somme fixe ou un pourcentage du tarif de la famille ?"
+  - "Un repas réservé mais non consommé et non annulé à temps est-il facturé, y compris en cas de maladie de l'enfant ?"
+  - "Pour un repas du lundi ou d'un lendemain de jour férié, la limite de la veille à 10 heures s'applique-t-elle au jour calendaire ou au dernier jour d'école ?"
+  - "Que doit-il se passer pour un enfant allergique au-delà de l'alerte : repas de remplacement, refus de servir, justificatif médical, et les régimes cités dans le titre de la section 3.2 doivent-ils aussi être déclarés ?"
+  - "Qui fournit et met à jour le quotient familial, et quel tarif appliquer s'il est inconnu ou s'il change en cours d'année ?"
+  - "Comment les familles paient-elles leur facture, puisque le paiement en ligne est exclu, et l'application doit-elle suivre les paiements reçus ?"

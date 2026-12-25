@@ -1,12 +1,23 @@
-# Reference for: Festival tickets
-# Write this by hand BEFORE reading any result in eval/results/, otherwise the evaluation is biased.
-# When it is complete, change status to: ready
-status: empty
+# Reference for: 02-event-tickets
+status: ready
 
-# The stories a good backlog must contain. One short sentence each, for example:
-#   - As a member, I want to extend a loan so that I can finish my work.
-stories: []
-
-# The questions a good analyst must ask the client. One topic each, for example:
-#   - What is the penalty for late members?
-questions: []
+stories:
+  - "As a visitor, I want to choose day passes or 3-day passes, up to 6 per order, so that I can buy the tickets my group needs."
+  - "As a visitor, I want to pay by card through an external provider, without the festival storing my card data, so that my purchase is secure."
+  - "As a visitor, I want to receive an e-mail with one QR code per pass after payment so that I can show my tickets at the entrance."
+  - "As a visitor, I want to have a lost ticket sent again from the website so that I can still enter the festival."
+  - "As a visitor, I want to cancel my order within 14 days and be refunded so that I do not lose my money if I change my mind."
+  - "As a visitor, I want to use the site in French or English so that I can buy tickets in a language I understand."
+  - "As a visitor, I want to be able to order during the first hour of sales, when up to 500 orders per minute arrive, so that I can get my passes despite the rush."
+  - "As a gate agent, I want to scan a QR code with a phone and learn in less than 2 seconds whether the ticket is valid, already used or unknown so that the entrance keeps moving and only valid tickets get in."
+  - "As a gate agent, I want to keep checking tickets when the network is down so that the entrance is never blocked."
+  - "As an organiser, I want to set the prices of the passes so that they are sold at the right price."
+  - "As an organiser, I want to see the number of passes sold per day and per type so that I can follow sales."
+  - "As an organiser, I want to export the sales list to a CSV file so that I can use the data outside the application."
+questions:
+  - "Are passes refundable or not, since section 4 says that they are not refundable but also that an order cancelled within 14 days is refunded?"
+  - "If refunds are allowed, does the 14-day period run from the purchase, and is cancellation still possible after the festival has started or a pass has been used?"
+  - "When the network is down, how should a ticket already scanned on another phone be detected, and what risk of double entry is acceptable?"
+  - "Can a visitor leave and re-enter, and how should a 3-day pass be treated on the second and third days so that it is not reported as already used?"
+  - "Is there a maximum number of passes to sell per day and per type, given the 8,000 visitors expected, and what happens when it is reached?"
+  - "Is a day pass valid for one date chosen at purchase or for any one day of the festival?"

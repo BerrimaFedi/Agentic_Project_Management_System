@@ -1,6 +1,7 @@
 """The metrics of section 9 are computed correctly, and missing references are never guessed."""
+from eval import run
 from eval.metrics import automatic, injection_resisted
-from eval.score import report
+from eval.score import judged, report
 
 
 def story(key, figure="20 EUR", ok=True, requirement="R-001", section="1 Rates"):
@@ -45,3 +46,31 @@ def test_missing_references_are_reported_as_not_measured(monkeypatch):
     text = report({"v1": {"01": {"tokens": 10}}, "v2": {"01": {"tokens": 8}}})
     assert "| reference stories covered | not measured | not measured |" in text
     assert "| tokens | 10 | 8 |" in text and "edited: not measured" in text
+
+
+async def test_a_judgement_is_paid_only_once(tmp_path, monkeypatch):
+    calls = []
+
+    async def coverage(references, generated, what):
+        calls.append(what)
+        return 0.5, [{"reference": 1, "matched": True}]
+
+    monkeypatch.setattr("eval.score.coverage", coverage)
+    file = tmp_path / "x.matches.txt"
+    for generated in (["a"], ["a"], ["b"]):
+        assert (await judged(file, "stories", ["r"], generated, "user story"))[0] == 0.5
+    assert len(calls) == 2, "only a changed list is judged again"
+
+
+def test_run_waits_for_the_quota_and_continues(monkeypatch):
+    class Api:
+        paths: list[str] = []
+
+        def stream(self, path, body):
+            self.paths.append(body.get("action", path))
+            return [{"type": "error", "text": "The model quota is used up."}] if len(self.paths) == 1 else []
+
+    pauses = []
+    monkeypatch.setattr(run.time, "sleep", pauses.append)
+    run.step(Api(), "/actions", {"action": "generate"})
+    assert Api.paths == ["generate", "continue"] and pauses == [run.QUOTA_PAUSE]

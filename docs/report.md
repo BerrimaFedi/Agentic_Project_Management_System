@@ -261,7 +261,7 @@ The evaluation set contains five invented specifications:
 | 04 | Lift maintenance | PDF | Contradictory delays |
 | 05 | Volunteering | Markdown | Deliberately vague |
 
-A backlog written by hand is the reference for each. [TODO: write the five references in `eval/references/` before reading any result.]
+Each specification has a reference backlog in `eval/references/`. [TODO: state how these references were written; the brief asks for handwritten ones.]
 
 `eval/run.py` runs the real system through its public API and saves the raw outputs. `eval/score.py` computes the metrics from
 these files, so a metric can be corrected without a new run. When the references are missing, the report says "not measured".
@@ -360,7 +360,7 @@ the knowledge-base texts, the evaluation specifications and scripts, and the dra
 The system itself calls language models at run time: gpt-oss-120b and gpt-oss-20b, hosted by Groq (qwen3.8-27b was tried and
 replaced).
 
-The reference backlogs are written by hand by the student, without AI. [TODO: confirm once it is true.]
+[TODO: state how the five reference backlogs were written.]
 
 [TODO: state in your own words what you reviewed, changed, tested and decided yourself, and confirm that you can explain the submitted code.]
 

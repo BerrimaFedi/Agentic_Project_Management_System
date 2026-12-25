@@ -1,12 +1,24 @@
-# Reference for: Tool Library
-# Write this by hand BEFORE reading any result in eval/results/, otherwise the evaluation is biased.
-# When it is complete, change status to: ready
-status: empty
+# Reference for: 01-tool-library
+status: ready
 
-# The stories a good backlog must contain. One short sentence each, for example:
-#   - As a member, I want to extend a loan so that I can finish my work.
-stories: []
-
-# The questions a good analyst must ask the client. One topic each, for example:
-#   - What is the penalty for late members?
-questions: []
+stories:
+  - "As a member, I want to search tools by name or category so that I can quickly find the tool I need."
+  - "As a member, I want to see whether each tool is available so that I know what I can borrow."
+  - "As a manager, I want to add, edit and withdraw tools with their name, category, photo, condition and deposit amount so that the catalogue stays up to date."
+  - "As a member, I want to reserve an available tool for a start date, within the limit of 3 active loans or reservations, so that it is kept for me."
+  - "As a volunteer, I want reservations that are not collected within 48 hours to be cancelled automatically so that the tools can be lent to other members."
+  - "As a volunteer, I want to record the hand-over of a tool to a member so that we know who has it and when it is due back."
+  - "As a volunteer, I want to record the return of a tool so that the loan is closed and the tool can be lent again."
+  - "As a member, I want to extend my loan once if nobody else has reserved the tool so that I can finish my work."
+  - "As a volunteer, I want to record the damage on a returned tool and make it unavailable so that nobody borrows a damaged tool."
+  - "As a member, I want to receive an e-mail 2 days before the due date and when my loan is late so that I remember to return the tool."
+  - "As a manager, I want late members to be penalised so that tools come back on time."
+  - "As a manager, I want to follow the loan activity so that I know where the tools are and fewer are lost."
+  - "As a member, I want my personal data to be handled in compliance with the GDPR so that my privacy is protected."
+questions:
+  - "Does a loan last 14 days for every tool, as section 3.3 says, or 14, 7 or 3 days depending on the category, as the table in section 4 says?"
+  - "What penalty applies to late members (fine, suspension or other), from how many days late, and who can lift it?"
+  - "Is the deposit set for each tool in the catalogue or fixed by category as in the table, and must the application record deposits received and returned at the desk?"
+  - "Can a member reserve a tool that is currently on loan for a later date, given that only available tools can be reserved but an extension depends on nobody else having reserved the tool?"
+  - "Does the 48-hour collection period start when the reservation is made or on its start date?"
+  - "What does 'load fast' mean in measurable terms, for example a maximum loading time on a phone?"

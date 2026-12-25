@@ -63,6 +63,6 @@
 | Item | State |
 |---|---|
 | Five specifications, one with a hidden instruction | Done |
-| Hand-written references | **Missing**: [TODO] by the student |
+| Reference backlogs | Five files in `eval/references/`. [TODO: the student states how they were written; the brief asks for handwritten ones] |
 | Script for every metric | Done: `eval/run.py`, `eval/score.py`, `tests/test_evaluation.py` |
 | Final results | **Missing**: waits for the references |

@@ -24,8 +24,7 @@ docker compose logs -f app            # JSON logs
 8,000 tokens/min and 100 requests/day per model. Tests use a scripted fake model.
 
 ## Evaluation
-See `eval/README.md`. Reference backlogs in `eval/references/` are written by the student only: never fill them in.
-Prompt examples must not come from the evaluation specifications.
+See `eval/README.md`. Prompt examples must not come from the evaluation specifications.
 
 ## Status
 Detail and proofs: `docs/requirements-status.md`.

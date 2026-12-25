@@ -2,7 +2,8 @@
 
 sh scripts/live.sh -m eval.run v1                     all specifications
 sh scripts/live.sh -m eval.run v1 --only 02           one specification
-Finished specifications are skipped, so the command can be started again after a quota error.
+When the daily quota is used up, the run waits and continues alone. "time (s)" then includes the waiting: compare
+"model time (s)" instead. Finished specifications are skipped, so the command can be started again.
 """
 import argparse
 import json
@@ -18,11 +19,18 @@ from psycopg.rows import dict_row
 from eval.client import Api, Event
 
 ROOT = Path(__file__).parent
+QUOTA_PAUSE = 45 * 60  # the free tier gives back about one request every 14 minutes
 
 
 def step(api: Api, path: str, body: Event) -> None:
     events = api.stream(path, body)
     errors = [e["text"] for e in events if e["type"] == "error"]
+    while errors and "quota is used up" in errors[0]:
+        # The thread is checkpointed: wait for the daily quota to refill, then continue where it stopped.
+        print(f"Quota used up at {time.strftime('%H:%M')}, waiting {QUOTA_PAUSE // 60} minutes", flush=True)
+        time.sleep(QUOTA_PAUSE)
+        events = api.stream("/actions", {"action": "continue"})
+        errors = [e["text"] for e in events if e["type"] == "error"]
     if errors:
         raise SystemExit(f"Stopped: {errors[0]}\nNothing was saved for this specification. Start again later.")
 
