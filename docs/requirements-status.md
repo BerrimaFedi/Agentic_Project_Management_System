@@ -13,7 +13,7 @@
 | ANA-2 | M | Working | `test_analysis_has_ids_and_sections`, `test_repeated_questions_are_dropped` | Live |
 | ANA-3 | M | Working | `test_critic_loop_stops_at_the_limit`, `test_critic_loop_stops_when_satisfied` | Live |
 | ANA-4 | M | Working | `test_answers_are_used_in_the_backlog`, `test_free_text_answers_are_matched_by_the_model` | Live |
-| ANA-5 | S | Working | `test_question_is_answered_with_cited_sections`, `test_invented_citations_are_refused` | LIVE-ASK |
+| ANA-5 | S | Working | `test_question_is_answered_with_cited_sections`, `test_invented_citations_are_refused` | Live, English and French questions |
 | RAG-1 | M | Working | `test_guidelines_are_retrieved_and_named` | Live. Texts must be reviewed by the student |
 | RAG-2 | M | Working | `test_guidelines_are_retrieved_and_named`, `test_backlog_content_and_links` | Live |
 | RAG-3 | S | Working | `test_hybrid_search_finds_exact_words`, measures in `eval/results/retrieval-*.json` | Live |
@@ -24,7 +24,7 @@
 | BKL-4 | M | Working | `test_invalid_output_is_retried_with_the_errors`, `test_gives_up_after_the_maximum_attempts` | Live |
 | BKL-5 | S | Working | `test_stories_are_estimated_and_prioritised`, `test_points_outside_fibonacci_are_retried` | Live |
 | BKL-6 | S | Working | `test_failing_story_is_rewritten_once_then_flagged`, `test_definition_of_ready`, `test_rules_invented_by_the_model_are_flagged` | Live. The INVEST judge is lenient |
-| BKL-7 | S | Working | `test_split_and_merge_in_chat`, `test_approve_reject_edit` | LIVE-EDIT |
+| BKL-7 | S | Working | `test_split_and_merge_in_chat`, `test_approve_reject_edit` | Live: split and merge done by the real model |
 | BKL-8 | C | Missing | - | Phase E, only after everything above works |
 | TKT-1 | M | **Partial** | `test_approved_tickets_are_created_with_parents` (simulated MCP server) | **No real ticket created yet**: needs a test repository, a token and an approval |
 | TKT-2 | M | Working | `test_nothing_is_written_before_approval`, `test_published_content_is_what_was_previewed` | Preview seen live and cancelled |
@@ -36,11 +36,11 @@
 | UI-3 | S | Working | `test_threads_are_renamed_archived_and_resumed` | Live, checked in a browser |
 | MEM-1 | M | Working | `test_users_work_at_the_same_time`, `test_users_cannot_reach_each_others_data` | Live |
 | MEM-2 | M | Working | `test_thread_resumes_after_restart`, `test_failed_run_can_continue` | Live: redeployed in the middle of a run |
-| MEM-3 | M | Working | `test_memory_is_used_and_private`, `test_project_memory_stays_in_its_project` | LIVE-MEM |
+| MEM-3 | M | Working | `test_memory_is_used_and_private`, `test_project_memory_stays_in_its_project` | Live: saved in one conversation, listed from another, deleted |
 | MEM-4 | S | Working | `test_long_history_is_summarised` | Automated test only |
-| MEM-5 | S | Working | `test_memories_are_listed_and_deleted_by_their_owner_only` | LIVE-MEM |
+| MEM-5 | S | Working | `test_memories_are_listed_and_deleted_by_their_owner_only` | Live: saved in one conversation, listed from another, deleted |
 | LOG-1 | M | Working | `test_interactions_have_ids_and_are_append_only` | Live |
-| LOG-2 | M | Working | `test_feedback_on_message_item_and_analysis` | LIVE-FB |
+| LOG-2 | M | Working | `test_feedback_on_message_item_and_analysis` | Live (one test vote through the API) |
 | LOG-3 | S | **Partial** | `eval/learning.py`, prompts v2, `docs/learning-loop.md` | Pilot on two specifications. Final comparison waits for the hand-written references; no real user feedback yet |
 | OBS-1 | M | Working | none automated | Live: traces with user, session, model calls, tokens and retrievals seen in Langfuse |
 | OBS-2 | M | Working | `test_logs_are_json_with_ids_and_without_secrets` | Live |

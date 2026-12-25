@@ -118,6 +118,10 @@ without calling any tool, and even invented a source. The automated tests could 
 corrections followed: the model was changed after a measurement (`eval/tool_choice.py`), and the code now compares every answer with the tools
 that really ran. An unsupported claim is sent back once; if it persists, the user reads that no action was carried out.
 
+A second live test showed another failure. The specification expert answered "No, members cannot pay online", and the orchestrator
+rephrased it as "Yes". Since then, the answer of a tool goes to the user word for word, without a second model call. A chat message also cannot
+replace an existing backlog: only the button can.
+
 [TODO: run one specification with Ollama and report the time and quality. The configuration exists and is documented, but it
 has not been run yet because the development computer did not have enough free disk space.]
 
@@ -234,7 +238,7 @@ one, a Content-Security-Policy, secrets only in `.env`, ports open on the local 
 
 ### 4.10 Tests
 
-There are TESTCOUNT automated tests. They use a scripted model and a simulated GitHub MCP server, with a real PostgreSQL and a real Redis. They are therefore
+There are 80 automated tests. They use a scripted model and a simulated GitHub MCP server, with a real PostgreSQL and a real Redis. They are therefore
 repeatable, free and fast, and each test file runs in its own container and database. Code style and types (mypy in strict
 mode) are checked too. GitHub Actions runs the same script on every pull request and on main. What these tests do *not* prove is the
 quality of the model's writing: this is the role of the evaluation.
