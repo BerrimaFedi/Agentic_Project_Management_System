@@ -321,7 +321,7 @@ See `docs/learning-loop.md` for the evidence, the change and the comparison.
 ## 6. Scrum process
 
 The brief is written for a team of four or five students and six sprints. This project was carried out by one student.
-[TODO: confirm with the supervisor that working alone is accepted, and state the agreement here.]
+The supervisor agreed to this. [TODO: add the date of the agreement.]
 
 [TODO: describe only what really happened: your backlog, board, sprints, reviews, retrospectives, Definition of Done, with links and dates.
 Most of the code was produced in a short period with an AI assistant and the Git history shows it. Say so, and do not reconstruct a
