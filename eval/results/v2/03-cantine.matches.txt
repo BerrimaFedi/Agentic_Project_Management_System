@@ -1,0 +1,104 @@
+{
+ "stories": {
+  "key": "9adc539393cb0cb9",
+  "share": 0.583,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Annuler les repas réservés"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Réserver les repas pour une semaine"
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Déclaration des allergies par le parent"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Alerte d’allergie pour l’agent de cantine"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Pointage des présences et majoration"
+   },
+   {
+    "reference": 7,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Publication des menus avec délai de 7 jours"
+   },
+   {
+    "reference": 9,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Production de factures mensuelles par famille"
+   },
+   {
+    "reference": 11,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 12,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ },
+ "questions": {
+  "key": "14cd7e5d6586f051",
+  "share": 0.167,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Quel est le pourcentage ou le montant fixe de la majoration à appliquer ?"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ }
+}

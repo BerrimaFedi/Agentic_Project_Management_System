@@ -1,0 +1,104 @@
+{
+ "stories": {
+  "key": "23ef83cbdaef00bf",
+  "share": 0.417,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Déclaration des allergies par le parent"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Alerte d’allergie pour l'agent de cantine"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Pointage des présences avec majoration automatique"
+   },
+   {
+    "reference": 7,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Publication anticipée des menus"
+   },
+   {
+    "reference": 9,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Génération mensuelle des factures"
+   },
+   {
+    "reference": 11,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 12,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ },
+ "questions": {
+  "key": "158088b1f131a069",
+  "share": 0.167,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Quel est le pourcentage ou le montant fixe de la majoration à appliquer ?"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ }
+}

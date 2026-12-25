@@ -1,0 +1,94 @@
+{
+ "stories": {
+  "key": "97afc9fca807e142",
+  "share": 0.875,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Browse available missions: As a Volunteer, I want to browse the list of available missions"
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Volunteer signs up for a mission: As a Volunteer, I want to sign up for a mission"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Volunteer cancels participation up to the last minute: As a Volunteer, I want to cancel my participation in a mission"
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Create a new mission: As a Coordinator, I want to create a mission with title, description, date and location"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "View attendee list for a mission: As a Coordinator, I want to view the list of volunteers signed up for a mission"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Coordinator receives sign‑up and cancellation notifications: As a Coordinator, I want to be notified when a volunteer signs up for or cancels a mission"
+   },
+   {
+    "reference": 7,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Award digital badge after mission completion: As a Volunteer, I want to receive a digital badge for completing a mission"
+   }
+  ]
+ },
+ "questions": {
+  "key": "13508925af9a9ee1",
+  "share": 0.375,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Should notifications be sent via email, push, SMS, or in‑app messages, and for which events?"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "What is the maximum budget allocated for the project?"
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "What are the rules for earning badges, how are they presented to volunteers, and where are they stored?"
+   }
+  ]
+ }
+}

@@ -33,6 +33,6 @@ Detail and proofs: `docs/requirements-status.md`.
 |---|---|
 | Phase A (mandatory) | Built, tested, and proven live, including a real publication |
 | Phase B (recommended) | Built and tested |
-| Phase C (evaluation) | Scripts ready, pilot done on 01 and 02. Waits for the hand-written references |
+| Phase C (evaluation) | Done: five specifications, prompts v1 and v2, `eval/results/report.md` |
 | Phase D (documents) | Drafts in `docs/`, with [TODO] marks for the student |
 | Phase E (bonus) | Not started: only after everything above works |

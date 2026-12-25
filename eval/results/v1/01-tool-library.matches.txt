@@ -1,0 +1,109 @@
+{
+ "stories": {
+  "key": "7d1813fa5861f6a6",
+  "share": 0.846,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Search tools in the catalogue: As a Member, I want to search for tools by name or category so that I can find available tools quickly."
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Add and edit tool records: As a Manager, I want to add new tools or edit existing tool details so that the catalogue stays up‑to‑date with accurate information."
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Reserve an available tool: As a Member, I want to reserve a tool for a start date so that I can plan my project knowing the tool will be ready when I need it."
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Automatically cancel uncollected reservations after 48 hours: As a System, I want to cancel reservations that are not collected within 48 hours so that the tool becomes available for other members promptly."
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Record hand‑over and return of tools: As a Volunteer, I want to record the hand‑over and return of tools so that the system keeps an accurate history of each loan."
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "Record hand‑over and return of tools: As a Volunteer, I want to record the hand‑over and return of tools so that the system keeps an accurate history of each loan."
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Allow a single loan extension when no other reservation exists: As a Member, I want to extend a loan once if the tool is not reserved by another member so that I can continue using the tool without returning it early."
+   },
+   {
+    "reference": 9,
+    "matched": true,
+    "generated": "Record damaged returns and make tool unavailable: As a Volunteer, I want to record damage when a tool is returned damaged so that the tool is flagged unavailable until repaired, preventing further use."
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Send reminder emails for upcoming due dates: As a Member, I want to receive an email reminder two days before my loan due date so that I am aware of the upcoming return and can plan to return the item on time."
+   },
+   {
+    "reference": 11,
+    "matched": true,
+    "generated": "Send overdue email reminders and apply penalties: As a Member, I want to receive an overdue email and see a penalty applied when returning an item late so that I am notified of the breach and understand the cost, encouraging timely returns."
+   },
+   {
+    "reference": 12,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 13,
+    "matched": true,
+    "generated": "GDPR Data Management: As a Manager, I want to manage members' personal data to ensure GDPR compliance so that I can guarantee legal compliance."
+   }
+  ]
+ },
+ "questions": {
+  "key": "c091c7d66b1ffc41",
+  "share": 0.5,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "What form does the penalty take"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Should the deposit be set per tool individually or derived from the category table?"
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "What maximum page load time (e.g., <2 seconds) is expected for desktop and mobile?"
+   }
+  ]
+ }
+}

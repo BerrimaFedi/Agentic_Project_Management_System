@@ -19,7 +19,7 @@ tabs, zoom the browser to 125%. Cut the waiting times and say so on screen ("wai
 | 5:00 | Approve, open the GitHub issues | "After my approval, and only then, the tickets are created through MCP." |
 | 5:30 | Change a title, publish again | "The same ticket is updated. No duplicate." |
 | 5:50 | Langfuse trace, then the usage page | "Every model call, search and token is recorded." |
-| 6:20 | Results table [TODO: final figures] | "Here are the results on five specifications, including the weak ones." [TODO: name one weak result] |
+| 6:20 | Results table (report, section 5.3) | "Here are the results on five specifications, including the weak ones. The system covers three quarters of the expected stories, but asks only one expected question in four." |
 | 6:45 | Limits | "The system assists the team. It does not replace the discussion with the client." |
 
-The scenes from 4:35 to 5:50 need a real test repository. [TODO: record them after the first approved publication.]
+The scenes from 4:35 to 5:50 need the test repository, which already contains the first published tickets.

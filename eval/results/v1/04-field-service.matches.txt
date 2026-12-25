@@ -1,0 +1,109 @@
+{
+ "stories": {
+  "key": "36e6ba8b763b12d2",
+  "share": 0.692,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Submit lift fault report"
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Enforce urgent fault response time"
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Technician accepts work order"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Complete on‑site execution checklist"
+   },
+   {
+    "reference": 7,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 8,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 9,
+    "matched": true,
+    "generated": "Enable offline operation and synchronisation"
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Generate and deliver PDF report within 24 hours"
+   },
+   {
+    "reference": 11,
+    "matched": true,
+    "generated": "Automatic generation of periodic preventive‑maintenance visits"
+   },
+   {
+    "reference": 12,
+    "matched": true,
+    "generated": "Import customer, lift and spare‑part data from ERP"
+   },
+   {
+    "reference": 13,
+    "matched": true,
+    "generated": "Restrict access‑code visibility to assigned technician"
+   }
+  ]
+ },
+ "questions": {
+  "key": "c302aa535f54d7e7",
+  "share": 0.167,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Which urgent response time (45 min or 60 min) is the correct target for the system?"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ }
+}

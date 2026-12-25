@@ -13,8 +13,8 @@
 | 7 | **Live demo** | 9:00 | Only the word "Demo" | See below |
 | 8 | Reliable outputs | 1:00 | "The Analyst invented a 5 EUR penalty" then the check that refuses it | A real failure and its correction |
 | 9 | Retrieval | 0:50 | Table of the five searches | The first re-ranker made results worse; measuring showed it |
-| 10 | Evaluation | 1:20 | [TODO: final results table] | Begin with the weakest result |
-| 11 | Learning loop | 0:50 | Evidence, change, before/after [TODO] | What improved, what did not |
+| 10 | Evaluation | 1:20 | Expected questions asked 28%, reference stories covered 75%, valid outputs 96% then 100% after retries, invented figures 0% | Begin with the weakest result |
+| 11 | Learning loop | 0:50 | Evidence, change, before/after on 03-05: coverage 70% to 74%, questions 24% to 24%, tokens -17% | What improved, what did not |
 | 12 | Limits and next steps | 0:40 | Lenient judge, small evaluation set, one developer, free quota | Finish with what you learned [TODO] |
 
 ## Demo plan

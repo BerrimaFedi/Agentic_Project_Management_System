@@ -1,0 +1,104 @@
+{
+ "stories": {
+  "key": "2c401e40f7906760",
+  "share": 0.833,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Send electronic tickets after payment"
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Resend lost tickets on request"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Cancel order and receive refund"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Provide ticket delivery pages in French and English"
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "Handle peak order volume during launch hour"
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Immediate QR validation at entrance"
+   },
+   {
+    "reference": 9,
+    "matched": true,
+    "generated": "Offline ticket validation capability"
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Manage ticket prices"
+   },
+   {
+    "reference": 11,
+    "matched": true,
+    "generated": "View and export ticket sales data"
+   },
+   {
+    "reference": 12,
+    "matched": true,
+    "generated": "View and export ticket sales data"
+   }
+  ]
+ },
+ "questions": {
+  "key": "a3bb17fe95cdf15c",
+  "share": 0.167,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Are refunds allowed for cancellations"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ }
+}

@@ -1,0 +1,104 @@
+{
+ "stories": {
+  "key": "d2a5654c18d47602",
+  "share": 0.75,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Purchase day or multi‑day pass: As a Visitor, I want to select and buy a day pass or a 3‑day pass"
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Process card payment via external provider: As a Visitor, I want to pay for the selected tickets with a credit card"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Email QR‑coded tickets after payment: As a Visitor, I want to receive an e‑mail with a QR‑coded e‑ticket for each purchased pass"
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Resend lost e‑ticket on visitor request: As a Visitor, I want to request a resend of a lost QR‑coded e‑ticket from the website"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Cancel order and receive refund: As a Visitor, I want to cancel an order within 14 days"
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 7,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Validate ticket instantly at the gate: As a Gate agent, I want to scan a visitor's QR‑coded ticket and see its status within 2 seconds"
+   },
+   {
+    "reference": 9,
+    "matched": true,
+    "generated": "Validate tickets when offline: As a Gate agent, I want to scan a visitor's QR‑coded ticket and receive a validation result without network connectivity"
+   },
+   {
+    "reference": 10,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 11,
+    "matched": true,
+    "generated": "View daily sales breakdown by ticket type: As an Organiser, I want to view the number of passes sold per day and per type"
+   },
+   {
+    "reference": 12,
+    "matched": true,
+    "generated": "Export full sales list as CSV: As an Organiser, I want to export the complete sales list to a CSV file"
+   }
+  ]
+ },
+ "questions": {
+  "key": "25303790b93c6f1c",
+  "share": 0.0,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ }
+}

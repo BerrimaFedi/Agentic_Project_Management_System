@@ -32,6 +32,27 @@ See the exact difference with `git diff --no-index app/prompts/v1/stories.md app
 
 Same specifications, same models, same code, questions always skipped. Only `PROMPT_VERSION` changes.
 Specifications 01 and 02 inspired the change, so an improvement there is expected. The fair test is on 03, 04 and 05.
+"Same code" has one exception: small corrections were made between the runs of the two days (see section 5.5 of the report).
+
+### Final result
+
+| Average | v1, all five | v2, all five | v1, only 03-05 | v2, only 03-05 |
+|---|---|---|---|---|
+| Reference stories covered | 76% | 75% | 70% | 74% |
+| Expected questions asked | 28% | 28% | 24% | 24% |
+| Valid outputs, first attempt | 91% | 96% | 88% | 97% |
+| Stories without any quality flag | 98% | 100% | 98% | 100% |
+| Stories with an invented figure | 2% | 0% | 2% | 0% |
+| Stories per specification | 12.6 | 9.6 | 11.3 | 9.0 |
+| Tokens per specification | 34,597 | 29,375 | 32,814 | 27,214 |
+
+**Improved:** fewer stories that no client asked for, and 15% fewer tokens (17% on 03-05), for the same coverage. On 04, v1 wrote two login stories (S7, S8), a speed story
+(S13) and an availability story (S17); v2 wrote none of these.
+**Not improved:** the questions, which v2 did not touch. **Worse on one point:** on 04, v2 has no story for a customer who reports a fault, and it
+invented a need (S11, customers ordering spare parts).
+**Decision:** v2 stays the default, for its shorter and cleaner backlogs. A v3 should work on the questions: more business rules, fewer technical subjects.
+
+### The pilot, on the two specifications that inspired the change
 
 Pilot of 25 December 2026, one run per version on specifications 01 and 02 (averages):
 
@@ -57,7 +78,7 @@ One story out of 29 explains each of the first three differences, so the figures
 | Limit written as its own story (01-S5, 02-S2) | 1 | 2, **not improved** |
 
 This reading was done by the assistant that wrote the prompts. [TODO: read the stories in `eval/results/` yourself, *after* writing your references, and
-correct these counts.] **This is not the final result**: it uses the two specifications that inspired the change, and has no reference backlog.
+correct these counts.]
 Elapsed times are not compared, because other tests used the same quota during the v2 runs.
 
 ## 4. A second improvement, in the code

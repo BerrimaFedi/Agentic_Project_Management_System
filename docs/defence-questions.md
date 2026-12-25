@@ -101,10 +101,10 @@ A trigger refuses updates, deletions and truncation. The owner of the database c
 ## Evaluation and method
 
 **29. Which result are you least satisfied with?**
-[TODO: choose from the final results.] A true candidate today: INVEST is judged by a small model that accepts almost everything, so this score alone proves little.
+The questions: only 28% of the expected ones are asked. The system prefers technical subjects to business rules, and prompts v2 did not change that. Second candidate: INVEST is judged by a small model that accepts almost everything, so this score alone proves little.
 
 **30. How do you know that the learning loop improved the system?**
-Same specifications, models and code: only the prompt version changes. Two specifications inspired the change, so we look first at the three others. One run each means that small differences are noise. [TODO: give the final figures.]
+Same specifications, models and code: only the prompt version changes. Two specifications inspired the change, so we look first at the three others. One run each means that small differences are noise. On these three, v2 covers 74% of the reference stories against 70%, which is noise, with 9 stories instead of 11.3 and 17% fewer tokens. The expected questions stay at 24%. So: shorter and cleaner, not more complete.
 
 **31. How much of the code was written by an AI, and what did you do?**
 [TODO: answer honestly and personally.] The declaration in the report says that most of the code was written with Claude Code. Prepare two decisions that you took and one part of the code that you can modify live.

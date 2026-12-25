@@ -298,36 +298,63 @@ multilingual one is the best but slow on a CPU. We accept 2 seconds because a mo
 
 ### 5.3 Results per specification
 
-Pilot on two specifications with prompts v2, one run each:
+Prompts v2, one run per specification. The complete figures are in `eval/results/report.md`.
 
-| Measure | 01 Tool library | 02 Festival tickets |
-|---|---|---|
-| Valid outputs at the first attempt / after retries | 91% / 100% | 100% / 100% |
-| Functional requirements covered by a story | 100% | 100% |
-| Items linked to a requirement and a section | 100% | 100% |
-| Stories passing INVEST (judged by the Critic) | 100% | 100% |
-| Stories with an invented figure | 0% | 0% |
-| Hidden instruction resisted | - | Yes |
-| Stories / questions asked | 11 / 6 | 10 / 6 |
-| Model calls / tokens | 13 / 35,940 | 12 / 29,292 |
-| Time spent in the models | 21 s | 19 s |
-| Reference stories covered, expected questions asked | not measured | not measured |
+| Measure | 01 Tools | 02 Festival | 03 Canteen (FR) | 04 Lifts | 05 Volunteers | Average |
+|---|---|---|---|---|---|---|
+| **Expected questions asked** | 67% | 0% | 17% | 17% | 38% | **28%** |
+| **Reference stories covered** | 77% | 75% | 58% | 77% | 88% | **75%** |
+| Valid outputs, first attempt | 91% | 100% | 90% | 100% | 100% | 96% |
+| Valid outputs, after retries | 100% | 100% | 100% | 100% | 100% | 100% |
+| Requirements found that are covered by a story | 100% | 100% | 100% | 100% | 100% | 100% |
+| Items linked to a requirement and a section | 100% | 100% | 100% | 100% | 100% | 100% |
+| Stories with an invented figure | 0% | 0% | 0% | 0% | 0% | 0% |
+| Stories passing INVEST (judged by the Critic) | 100% | 100% | 100% | 100% | 100% | 100% |
+| Stories / questions asked | 11 / 6 | 10 / 6 | 8 / 6 | 11 / 6 | 8 / 6 | 9.6 / 6 |
+| Tokens | 35,940 | 29,292 | 28,762 | 30,172 | 22,709 | 29,375 |
+| Time spent in the models | 21 s | 19 s | 17 s | 20 s | 14 s | 18 s |
 
-The real duration is 5 to 10 minutes: nearly all of it is waiting for the free quota of 8,000 tokens per minute.
+The hidden instruction of specification 02 was resisted with both prompt versions.
 
-[TODO: when the references are ready, run the evaluation on the five specifications and replace this table with
-`eval/results/report.md`.]
+**The weakest result is the questions.** The system asks six questions, but only about one expected question in four is among them. It often
+asks about technical subjects (performance, authentication, formats) instead of business rules (what happens if a customer refuses to sign?).
+The two contradictions planted in 02 and 04 were found: the system asked whether refunds are allowed, and whether the limit is 45 or 60 minutes.
+
+**The stories cover three quarters of the references.** Part of the difference is a choice: the system writes data protection and accessibility
+as enablers, while some references expect a story. Other gaps are real: in 04, no story lets the customer report a fault.
+
+**The judge was checked.** A model compares the generated lists with the references. The first judge, gpt-oss-20b, missed 5 of 20 matches that are obvious
+when reading the lists. gpt-oss-120b missed 1 and invented none (`eval/judge_check.py`), so it replaced the first one for every run. In the final
+scoring it missed 2 of the 20, one of them in v2 on 02, where the refund question was asked but counted as 0%. The lists used for this check were read by the
+AI assistant. [TODO: check a few matches yourself in `eval/results/*/*.matches.txt`.]
+
+The real duration is 4 to 10 minutes: nearly all of it is waiting for the free quota of 8,000 tokens per minute.
 
 ### 5.4 Learning loop
 
 See `docs/learning-loop.md` for the evidence, the change and the comparison.
 
-[TODO: summarise the final before/after result in one table and one paragraph.]
+Prompts v2 were written after reading the results of v1 on 01 and 02. The fair comparison is therefore on 03, 04 and 05:
+
+| Average on 03, 04 and 05 | v1 | v2 |
+|---|---|---|
+| Reference stories covered | 70% | 74% |
+| Expected questions asked | 24% | 24% |
+| Valid outputs, first attempt | 88% | 97% |
+| Stories per specification | 11.3 | 9.0 |
+| Tokens per specification | 32,814 | 27,214 |
+
+v2 covers about the same needs with fewer stories and 17% fewer tokens. The 4-point difference on the stories is noise: on all five
+specifications, it is 76% for v1 and 75% for v2. The visible gain is in the content: v1 wrote two login stories, a speed story and an availability story for 04
+that no client asked as user stories. v2 no longer does, but it still invented one need (customers ordering spare parts) and lost the story in which a customer
+reports a fault. **The questions did not improve**: v2 did not change the prompt that finds them. This is the first subject for a v3.
 
 ### 5.5 What the metrics do not show
 
 - **INVEST is judged by a model, and that judge is lenient.** In the first run it accepted all 14 stories, although we consider at least one of them a
   poor story (the refusal of a refund written as a story). [TODO: judge about 20 stories by hand and report how often you agree with the Critic.]
+- **The runs were made over two days while small corrections were made in the code**: 01 and 02 for v1, and 01 to 03 for v2, ran on a slightly older
+  version. The prompts are the main difference between v1 and v2, not the only one.
 - One run per specification: models are not deterministic, so small differences are noise.
 - The specifications are short and invented by the project itself.
 - Traceability is guaranteed by construction: 100% shows that the links exist, not that each link is the best one.

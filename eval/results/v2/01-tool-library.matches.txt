@@ -1,0 +1,109 @@
+{
+ "stories": {
+  "key": "df2e991be6329495",
+  "share": 0.769,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Search tools in the catalogue: As a Member, I want to search tools by name or category"
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Search tools in the catalogue: As a Member, I want to search tools by name or category"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Add a new tool to the catalogue: As a Manager, I want to add a new tool"
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Create a reservation for an available tool: As a Member, I want to reserve an available tool"
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Record hand‑over of a tool: As a Volunteer, I want to record the hand‑over of a tool"
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "Process tool return and log damage: As a Volunteer, I want to process the return of a tool"
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Request loan extension: As a Member, I want to request an extension of my loan"
+   },
+   {
+    "reference": 9,
+    "matched": true,
+    "generated": "Process tool return and log damage: As a Volunteer, I want to process the return of a tool and log any damage"
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Send reminder emails to members: As a Member, I want to receive reminder emails"
+   },
+   {
+    "reference": 11,
+    "matched": true,
+    "generated": "Apply penalties for overdue loans: As a Manager, I want to apply penalties to members with overdue loans"
+   },
+   {
+    "reference": 12,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 13,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ },
+ "questions": {
+  "key": "abdd9abd2de19053",
+  "share": 0.667,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Should the generic 14‑day loan duration be overridden"
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "What type of penalty (e.g., monetary fine, suspension) and how is it calculated?"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Is the deposit amount fixed per category as in the table, or can it be overridden per individual tool?"
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "What maximum page load time (e.g., <2 seconds) is expected"
+   }
+  ]
+ }
+}

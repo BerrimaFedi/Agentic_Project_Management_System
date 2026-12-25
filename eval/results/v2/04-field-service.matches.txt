@@ -1,0 +1,109 @@
+{
+ "stories": {
+  "key": "2f90ad866c753393",
+  "share": 0.769,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Urgent fault dispatch within 45 minutes"
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Create and assign work order based on area, skills and schedule"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "Technician accepts an assigned work order"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Complete on‑site work checklist"
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "Log parts, capture photos and collect signature offline"
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Log parts, capture photos and collect signature offline"
+   },
+   {
+    "reference": 9,
+    "matched": true,
+    "generated": "Log parts, capture photos and collect signature offline"
+   },
+   {
+    "reference": 10,
+    "matched": true,
+    "generated": "Customer receives PDF report within 24 hours"
+   },
+   {
+    "reference": 11,
+    "matched": true,
+    "generated": "Automatic preventive maintenance scheduling"
+   },
+   {
+    "reference": 12,
+    "matched": true,
+    "generated": "Import and display customer records for dispatchers"
+   },
+   {
+    "reference": 13,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ },
+ "questions": {
+  "key": "b67d528cf75836bf",
+  "share": 0.167,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Which urgent response time (45 min or 60 min) is the correct requirement?"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   }
+  ]
+ }
+}

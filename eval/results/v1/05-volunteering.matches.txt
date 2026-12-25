@@ -1,0 +1,94 @@
+{
+ "stories": {
+  "key": "9bc26ecf9ccfc85f",
+  "share": 1.0,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Volunteer can browse available missions: As a Volunteer, I want to view a list of available missions"
+   },
+   {
+    "reference": 2,
+    "matched": true,
+    "generated": "Volunteer signs up for a mission: As a Volunteer, I want to sign up for a mission"
+   },
+   {
+    "reference": 3,
+    "matched": true,
+    "generated": "Volunteer cancels participation at the last minute: As a Volunteer, I want to cancel my participation shortly before a mission"
+   },
+   {
+    "reference": 4,
+    "matched": true,
+    "generated": "Coordinator can create a new mission: As a Coordinator, I want to create and publish a mission with date, location and description"
+   },
+   {
+    "reference": 5,
+    "matched": true,
+    "generated": "View real‑time attendee list for a mission: As a Coordinator, I want to view the attendee list for a mission"
+   },
+   {
+    "reference": 6,
+    "matched": true,
+    "generated": "Coordinator receives mission activity notifications: As a Coordinator, I want to receive notifications about volunteer sign‑ups and cancellations for their missions"
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "Volunteer receives mission notifications: As a Volunteer, I want to receive notifications about mission updates, sign‑ups, and cancellations"
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "Volunteer views earned badges: As a Volunteer, I want to view the digital badges I have earned"
+   }
+  ]
+ },
+ "questions": {
+  "key": "cfa416e4dc55a088",
+  "share": 0.375,
+  "matches": [
+   {
+    "reference": 1,
+    "matched": true,
+    "generated": "Should notifications be sent via email, push, SMS, or in‑app messages, and for which events?"
+   },
+   {
+    "reference": 2,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 3,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 4,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 5,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 6,
+    "matched": false,
+    "generated": ""
+   },
+   {
+    "reference": 7,
+    "matched": true,
+    "generated": "What is the maximum budget (e.g., €X) allocated for the project?"
+   },
+   {
+    "reference": 8,
+    "matched": true,
+    "generated": "What badge criteria, visual design, and display locations are required?"
+   }
+  ]
+ }
+}
