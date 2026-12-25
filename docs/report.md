@@ -111,7 +111,12 @@ The provider is a setting (`LLM_PROVIDER`): Groq, Ollama, OpenAI or Anthropic. O
 |---|---|---|
 | Analyst, Backlog Generator | gpt-oss-120b | The hardest writing tasks |
 | Critic, short answers | gpt-oss-20b | A different model from the author, and a separate daily quota |
-| Orchestrator | qwen3.8-27b | Good tool calling, separate quota |
+| Orchestrator | gpt-oss-20b | Chosen by measurement: right tool in 12 cases of 13, against 3 of 13 for qwen3.8-27b |
+
+The last line corrects a mistake. We first chose qwen3.8-27b without measuring it. In a live test it answered "Saved" and "Done"
+without calling any tool, and even invented a source. The automated tests could not see it, because their model is scripted. Two
+corrections followed: the model was changed after a measurement (`eval/tool_choice.py`), and the code now compares every answer with the tools
+that really ran. An unsupported claim is sent back once; if it persists, the user reads that no action was carried out.
 
 [TODO: run one specification with Ollama and report the time and quality. The configuration exists and is documented, but it
 has not been run yet because the development computer did not have enough free disk space.]
@@ -330,7 +335,8 @@ This project was produced with the help of an AI coding assistant, Claude Code (
 the knowledge-base texts, the evaluation specifications and scripts, and the draft of this report and of the defence documents. Commits made with the
 assistant carry the line "Co-Authored-By: Claude".
 
-The system itself calls language models at run time: gpt-oss-120b, gpt-oss-20b and qwen3.8-27b, hosted by Groq.
+The system itself calls language models at run time: gpt-oss-120b and gpt-oss-20b, hosted by Groq (qwen3.8-27b was tried and
+replaced).
 
 The reference backlogs are written by hand by the student, without AI. [TODO: confirm once it is true.]
 

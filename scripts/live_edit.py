@@ -21,7 +21,7 @@ def say(text: str) -> str:
 
 def stories() -> dict[str, str]:
     items = api.get(f"/projects/{api.project}/backlog")
-    return {i["key"]: f"{i['data']['title']} ({i['data']['points']} points)" for i in items if i["type"] == "story"}
+    return {i["key"]: f"{i['data']['title']} ({i['data'].get('points')} points)" for i in items if i["type"] == "story"}
 
 
 before = stories()

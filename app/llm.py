@@ -37,8 +37,9 @@ def build_model(model: str) -> BaseChatModel:
         from langchain_groq import ChatGroq
 
         effort = "low" if "gpt-oss" in model else None
+        thoughts: Any = "hidden" if "qwen" in model else None  # otherwise they are mixed with the answer
         return ChatGroq(model=model, api_key=SecretStr(s.groq_api_key), temperature=0.2, max_retries=0,
-                        max_tokens=limit, timeout=timeout, reasoning_effort=effort)
+                        max_tokens=limit, timeout=timeout, reasoning_effort=effort, reasoning_format=thoughts)
     if s.llm_provider == "ollama":
         from langchain_ollama import ChatOllama
 

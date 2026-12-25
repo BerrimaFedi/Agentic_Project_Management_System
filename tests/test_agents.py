@@ -1,5 +1,6 @@
 """ANA-1 to ANA-4, BKL-1 to BKL-4, UI-2."""
 import pytest
+from langchain_core.messages import AIMessage
 
 from app import db, llm
 from app.agents.analyst import new_questions
@@ -163,3 +164,45 @@ async def test_chat_delegates_to_the_agents(client):
     assert "requirements" in texts(await client.say("please analyse my file"))
     await client.say("skip")
     assert "backlog is ready" in texts(await client.say("please generate the backlog"))
+
+
+async def test_item_without_requirement_is_left_out(client, model):
+    def plan(text):
+        out = fake_model.plan(text)
+        out["enablers"].append({"title": "Unlinked", "description": "d", "requirement_ids": [], "guidelines": []})
+        return out
+
+    model.script["PlanOut"] = plan
+    titles = [i["data"]["title"] for i in await client.ready_backlog()]
+    assert "Set up hosting" in titles and "Unlinked" not in titles
+
+
+async def test_false_claims_never_reach_the_user(client, model):
+    """Seen with a real model: it answered 'Saved' and 'Done' without calling any tool."""
+    model.script["chat"] = lambda messages: AIMessage("Saved: two-week sprints.\n\nSources: 9 Invented")
+    text = texts(await client.say("remember our sprints"))
+    assert "no action was carried out" in text and "Invented" not in text
+
+    def corrected(messages):
+        if messages[-1].type == "tool":
+            return AIMessage("It is saved.")
+        if "No tool was called" in str(messages[-1].content):
+            assert str(messages[-1].content).endswith("My last message: remember our sprints")
+            return AIMessage("", tool_calls=[{"name": "remember", "args": {"scope": "user", "text": "Sprints"}, "id": "c1"}])
+        return AIMessage("Got it.")
+
+    model.script["chat"] = corrected
+    assert "no action" not in texts(await client.say("remember our sprints"))
+    assert [m["text"] for m in await client.get(f"/projects/{client.project}/memories")] == ["Sprints"]
+
+
+async def test_chat_cannot_replace_work_or_start_unasked_steps(client, model):
+    before = await client.ready_backlog()
+    for words in ("please analyse again", "please generate again"):
+        assert "press the button" in texts(await client.say(words))
+    assert await client.backlog() == before
+    model.calls.clear()
+    await client.say("remember that sprints last two weeks")
+    first, second = [set(names) for kind, names in model.calls if kind == "tools"]
+    assert "start_analysis" in first and "remember" in second
+    assert not second & {"start_analysis", "generate_backlog", "request_publication"}

@@ -70,7 +70,7 @@ The user reviews, edits, approves or rejects items between *Save backlog* and *B
 
 | Agent of the brief | Where | Model (Groq) | Writes outside the system? |
 |---|---|---|---|
-| Orchestrator | `agents/orchestrator.py`, Deep Agents | qwen/qwen3.8-27b | No |
+| Orchestrator | `agents/orchestrator.py`, Deep Agents | openai/gpt-oss-20b | No |
 | Specification expert (sub-agent) | `agents/expert.py` | openai/gpt-oss-20b | No |
 | Ingestion | `ingestion/`, `rag/index.py` | none, plain code | No |
 | Analyst | `agents/analyst.py` | openai/gpt-oss-120b | No |

@@ -14,7 +14,9 @@ from app.agents.schemas import (
     StoriesOut,
     StoryOut,
 )
+from app.interactions import record
 from app.llm import structured
+from app.logs import log
 from app.prompts import prompt
 from app.security import fence
 
@@ -47,7 +49,7 @@ async def plan(analysis: Analysis, answers: list[tuple[str, str]], open_question
         covered = {i for e in o.epics for i in e.requirement_ids}
         planned: list[EpicOut | SpikeOut] = [*o.epics, *o.enablers, *o.spikes]
         errors = [e for x in planned for e in _unknown(x.requirement_ids, allowed, x.title)]
-        errors += [f"'{x.title}' has no requirement_ids" for x in planned if not x.requirement_ids]
+        errors += [f"epic '{e.title}' has no requirement_ids" for e in o.epics if not e.requirement_ids]
         return errors + [f"{i} is not covered by any epic" for i in sorted(functional - covered)]
 
     questions = "\n".join(f"- {q}" for q in open_questions) or "none"
@@ -57,6 +59,12 @@ async def plan(analysis: Analysis, answers: list[tuple[str, str]], open_question
         f"Guidelines:\n{guide.text}\n\n" + fence(
             f"{_context(analysis, answers, facts)}\n\nRequirements:\n{_requirements_text(usable)}\n\n"
             f"Out of scope:\n{excluded}\n\nQuestions still open:\n{questions}"), check=check)
+    # Every item must be traceable (BKL-3). An optional item linked to nothing is left out, not worth failing the run.
+    optional: list[EpicOut | SpikeOut] = [*out.enablers, *out.spikes]
+    unlinked = [x.title for x in optional if not x.requirement_ids]
+    if unlinked:
+        log("unlinked_items_left_out", count=len(unlinked))
+        await record("output", type="left_out", reason="no requirement", titles=unlinked)
     sections = {r.id: r.section for r in analysis.requirements}
 
     def data(title: str, description: str, ids: list[str], refs: list[str]) -> ItemData:
@@ -66,9 +74,9 @@ async def plan(analysis: Analysis, answers: list[tuple[str, str]], open_question
     items = [Item(key=f"E{i}", type="epic", data=data(e.title, e.description, e.requirement_ids, e.guidelines))
              for i, e in enumerate(out.epics, 1)]
     items += [Item(key=f"N{i}", type="enabler", data=data(e.title, e.description, e.requirement_ids, e.guidelines))
-              for i, e in enumerate(out.enablers, 1)]
+              for i, e in enumerate((e for e in out.enablers if e.requirement_ids), 1)]
     return items + [Item(key=f"K{i}", type="spike", data=data(s.title, s.question, s.requirement_ids, s.guidelines))
-                    for i, s in enumerate(out.spikes, 1)]
+                    for i, s in enumerate((s for s in out.spikes if s.requirement_ids), 1)]
 
 
 def _strip(text: str, *prefixes: str) -> str:

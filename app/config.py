@@ -21,7 +21,7 @@ class Settings(BaseSettings):
     openai_api_key: str = ""
     anthropic_api_key: str = ""
     ollama_base_url: str = "http://ollama:11434"
-    model_orchestrator: str = "qwen/qwen3.8-27b"
+    model_orchestrator: str = "openai/gpt-oss-20b"  # chosen by measurement: eval/results/tool-choice.json
     model_analyst: str = "openai/gpt-oss-120b"
     model_critic: str = "openai/gpt-oss-20b"
     model_backlog: str = "openai/gpt-oss-120b"
