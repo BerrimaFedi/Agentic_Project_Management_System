@@ -25,7 +25,7 @@
 | BKL-5 | S | Working | `test_stories_are_estimated_and_prioritised`, `test_points_outside_fibonacci_are_retried` | Live |
 | BKL-6 | S | Working | `test_failing_story_is_rewritten_once_then_flagged`, `test_definition_of_ready`, `test_rules_invented_by_the_model_are_flagged` | Live. The INVEST judge is lenient |
 | BKL-7 | S | Working | `test_split_and_merge_in_chat`, `test_approve_reject_edit` | Live: split and merge done by the real model |
-| BKL-8 | C | Missing | - | Phase E, only after everything above works |
+| BKL-8 | C | Working | `test_backlog_is_exported` | Markdown, CSV and JSON. The files were also produced from a real French backlog |
 | TKT-1 | M | Working | `test_approved_tickets_are_created_with_parents` | Live on 25 December 2026: [issues 1 to 3](https://github.com/BerrimaFedi/Agentic_Project_Management_System/issues?q=is%3Aissue), created after approval |
 | TKT-2 | M | Working | `test_nothing_is_written_before_approval`, `test_published_content_is_what_was_previewed` | Live: one preview cancelled, two approved |
 | TKT-3 | S | Working | `test_publishing_again_updates_without_duplicates`, `test_ticket_created_before_a_crash_is_found_again` | Live: [issue 2](https://github.com/BerrimaFedi/Agentic_Project_Management_System/issues/2) renamed, no duplicate; publication resumed after an error |
@@ -45,7 +45,7 @@
 | OBS-1 | M | Working | none automated | Live: traces with user, session, model calls, tokens and retrievals seen in Langfuse |
 | OBS-2 | M | Working | `test_logs_are_json_with_ids_and_without_secrets` | Live |
 | OBS-3 | S | Working | `test_metrics_are_measured_per_user` | Live |
-| OBS-4 | C | Missing | - | Phase E, only after everything above works |
+| OBS-4 | C | Working | none automated | Live: Grafana on port 3002 shows the real runs. Its database account cannot read users, texts or errors, nor write |
 
 ## Quality rules of the brief (section 8)
 

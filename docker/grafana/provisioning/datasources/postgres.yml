@@ -1,0 +1,10 @@
+apiVersion: 1
+datasources:
+  - name: apm
+    uid: apm
+    type: postgres
+    url: postgres:5432
+    user: grafana
+    isDefault: true
+    jsonData: { database: apm, sslmode: disable, postgresVersion: 1700 }
+    secureJsonData: { password: $GRAFANA_DB_PASSWORD }

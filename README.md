@@ -24,13 +24,14 @@ The first start downloads about 800 MB of search models and can take several min
 | http://localhost:8080 | The application. Create an account on the first screen |
 | http://localhost:8080/docs | REST API |
 | http://localhost:3001 | Langfuse. User `admin@apm.local`, password `LANGFUSE_ADMIN_PASSWORD` in `.env` |
+| http://localhost:3002 | Grafana dashboard: tokens, latency, errors, feedback. User `admin`, password `GRAFANA_PASSWORD` in `.env` |
 
 ## Use
 
 1. Create a project and upload a specification (PDF, DOCX or Markdown).
 2. Press **Analyse specification**. The Analyst extracts requirements and the Critic reviews them.
 3. Answer the questions in the chat (`Q1: ...`), or write `skip`.
-4. Press **Generate backlog**, then review, edit, approve or reject items in the **Backlog** tab.
+4. Press **Generate backlog**, then review, edit, approve or reject items in the **Backlog** tab. It can be exported to Markdown, CSV or JSON.
 5. Press **Prepare tickets**, read the preview, and approve it. Only then are issues created or updated.
 
 In the chat you can also write, for example, `split story 4`, `merge 2 and 3`, `what does the specification say about

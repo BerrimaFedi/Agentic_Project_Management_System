@@ -2,11 +2,11 @@
 from typing import Annotated, Literal
 from uuid import UUID
 
-from fastapi import APIRouter, Form, HTTPException, UploadFile
+from fastapi import APIRouter, Form, HTTPException, Response, UploadFile
 from psycopg.types.json import Jsonb
 from pydantic import BaseModel, Field
 
-from app import db, projects, tracing
+from app import db, export, projects, tracing
 from app.agents.quality import client_words, ready_problems
 from app.agents.schemas import Item, ItemData
 from app.agents.ticketing import Mapping, get_mapping
@@ -127,6 +127,15 @@ async def get_analysis(user: CurrentUser, project_id: UUID) -> dict[str, object]
 async def get_backlog(user: CurrentUser, project_id: UUID) -> list[db.Row]:
     await own_project(user, project_id)
     return await projects.backlog(str(project_id))
+
+
+@router.get("/projects/{project_id}/backlog/export")
+async def export_backlog(user: CurrentUser, project_id: UUID, format: Literal["json", "csv", "md"]) -> Response:
+    """The whole backlog as a file. Rejected items are included, with their status."""
+    await own_project(user, project_id)
+    write, media_type = export.FORMATS[format]
+    return Response(write(await projects.backlog(str(project_id))), media_type=media_type,
+                    headers={"Content-Disposition": f'attachment; filename="backlog.{format}"'})
 
 
 @router.post("/projects/{project_id}/backlog/approve", status_code=204)

@@ -1,4 +1,6 @@
 """BKL-5, BKL-6, BKL-7, TKT-3, TKT-4."""
+import csv
+import io
 import json
 from pathlib import Path
 
@@ -167,3 +169,23 @@ async def test_mapping_is_configurable(client, github, new_client):
     assert set(story["labels"]) == {"story", "priority: must", "SP3", "from-apm"}
     assert story["type"] == "Feature" and story["parent"] is None
     assert (await (await new_client()).http.put(url, json=mapping)).status_code == 404
+
+
+async def test_backlog_is_exported(client, new_client):
+    items = await client.ready_backlog()
+    story = next(i for i in items if i["type"] == "story")
+    data = {**story["data"], "title": "=HYPERLINK(1)", "goal": "to réserver"}
+    data.pop("sentence")
+    assert (await client.http.patch(f"/api/items/{story['id']}", json={"data": data})).status_code == 204
+    url = f"/api/projects/{client.project}/backlog/export?format="
+    files = {f: await client.http.get(url + f) for f in ("json", "csv", "md")}
+    assert all(r.status_code == 200 and "attachment" in r.headers["content-disposition"] for r in files.values())
+    assert [i["key"] for i in files["json"].json()] == [i["key"] for i in items]
+    rows = list(csv.DictReader(io.StringIO(files["csv"].content.decode("utf-8-sig"))))
+    row = next(r for r in rows if r["key"] == story["key"])
+    assert len(rows) == len(items) and row["title"] == "'=HYPERLINK(1)" and "réserver" in row["text"]
+    assert row["requirements"] and row["acceptance_criteria"].startswith("Given ")
+    lines = files["md"].text.splitlines()
+    assert all(any(i["key"] in line for line in lines) for i in items)
+    assert (await client.http.get(url + "pdf")).status_code == 422
+    assert (await (await new_client()).http.get(url + "json")).status_code == 404

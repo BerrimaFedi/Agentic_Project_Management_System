@@ -1,5 +1,5 @@
 # The whole system: docker compose up -d --build
-# Only the app (8080) and Langfuse (3001) are reachable, and only from this computer.
+# Only the app (8080), Langfuse (3001) and Grafana (3002) are reachable, and only from this computer.
 name: apm
 
 services:
@@ -106,6 +106,29 @@ services:
     environment: { MINIO_ROOT_USER: minio, MINIO_ROOT_PASSWORD: "${MINIO_PASSWORD}" }
     volumes: ["minio:/data"]
     healthcheck: { test: ["CMD", "mc", "ready", "local"], interval: 3s, timeout: 5s, retries: 10 }
+
+  # Dashboard of the usage metrics. It reads figures only, through its own database account.
+  grafana:
+    image: grafana/grafana:12.1.0
+    restart: unless-stopped
+    ports: ["127.0.0.1:3002:3000"]
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_PASSWORD:?run scripts/init_env.py}
+      GF_ANALYTICS_REPORTING_ENABLED: "false"
+      GF_ANALYTICS_CHECK_FOR_UPDATES: "false"
+      GF_DASHBOARDS_DEFAULT_HOME_DASHBOARD_PATH: /etc/dashboards/apm.json
+      GRAFANA_DB_PASSWORD: ${GRAFANA_DB_PASSWORD}
+    volumes: ["./docker/grafana/provisioning:/etc/grafana/provisioning:ro", "./docker/grafana/dashboards:/etc/dashboards:ro"]
+
+  # Creates that account and its views, then stops. Tried again until the application has created its tables.
+  grafana-setup:
+    image: pgvector/pgvector:pg17
+    restart: on-failure
+    depends_on: { postgres: { condition: service_healthy } }
+    environment: { PGPASSWORD: "${POSTGRES_PASSWORD}", GRAFANA_DB_PASSWORD: "${GRAFANA_DB_PASSWORD}" }
+    entrypoint: sh
+    command: -c 'sleep 5; psql -h postgres -U apm -d apm -q -v ON_ERROR_STOP=1 -v password="$$GRAFANA_DB_PASSWORD" -f /dashboard.sql'
+    volumes: ["./docker/dashboard.sql:/dashboard.sql:ro"]
 
   # Local models. Started only when COMPOSE_PROFILES=ollama is set in .env.
   ollama:

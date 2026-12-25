@@ -277,7 +277,8 @@ async function loadBacklog() {
   const top = (type) => items.filter((i) => i.type === type).map(node);
   const sections = [["Epics", top("epic")], ["Enablers", top("enabler")], ["Spikes", top("spike")]].filter(([, nodes]) => nodes.length);
   box.replaceChildren(el("div", { className: "row" }, el("button", { onclick: guard(async () => { await api(`/projects/${state.project}/backlog/approve`, { method: "POST" }); await loadBacklog(); }) }, "Approve all drafts"),
-    el("span", { className: "muted" }, "Approving here sends nothing to GitHub.")), ...sections.flatMap(([title, nodes]) => [el("h3", {}, title), ...nodes]));
+    el("span", { className: "muted" }, "Approving here sends nothing to GitHub."),
+    ...[["Markdown", "md"], ["CSV", "csv"], ["JSON", "json"]].map(([name, format]) => el("a", { className: "button", href: `/api/projects/${state.project}/backlog/export?format=${format}`, download: "" }, `Export ${name}`))), ...sections.flatMap(([title, nodes]) => [el("h3", {}, title), ...nodes]));
 }
 function itemNode(item, children, open) {
   const d = item.data;

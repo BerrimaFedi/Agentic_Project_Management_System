@@ -239,7 +239,9 @@ and model calls. From a log line one can open the corresponding trace.
 - **Langfuse** shows each run with its model calls, tokens, tools and retrievals.
 - **JSON logs** contain events and identifiers, never message contents. Keys and e-mail addresses are masked.
 - **The interaction store** is append-only: a database trigger refuses any change or deletion, whatever the application does.
-- **The usage page** shows latency, errors, tokens per agent and per run, and feedback.
+- **The usage page** shows latency, errors, tokens per agent and per run, and feedback, for the logged-in user.
+- **The Grafana dashboard** shows the same measures for the whole system. It uses its own database account, which can only read three views
+  that contain figures: no document, no message, no user name.
 
 ### 4.9 Security
 
@@ -256,7 +258,7 @@ one, a Content-Security-Policy, secrets only in `.env`, ports open on the local 
 
 ### 4.10 Tests
 
-There are 84 automated tests. They use a scripted model and a simulated GitHub MCP server, with a real PostgreSQL and a real Redis. They are therefore
+There are 85 automated tests. They use a scripted model and a simulated GitHub MCP server, with a real PostgreSQL and a real Redis. They are therefore
 repeatable, free and fast, and each test file runs in its own container and database. Code style and types (mypy in strict
 mode) are checked too. GitHub Actions runs the same script on every pull request and on main. What these tests do *not* prove is the
 quality of the model's writing: this is the role of the evaluation.
@@ -415,6 +417,7 @@ See `docs/requirements-status.md`.
 |---|---|
 | LangChain, LangGraph, Deep Agents, FastAPI, pdfplumber, python-docx, GitHub MCP server | MIT |
 | PostgreSQL, pgvector | PostgreSQL Licence |
+| Grafana | AGPL-3.0, used as an unmodified separate service |
 | psycopg (database driver) | LGPL-3.0, used as an unmodified library |
 | fastembed, embedding model, re-ranking model | Apache-2.0 |
 | Knowledge base | CC BY 4.0, original |

@@ -13,6 +13,7 @@ flowchart LR
         lf[Langfuse web + worker<br/>port 3001]
         lfdata[(ClickHouse, MinIO)]
         ollama[Ollama<br/>optional profile]
+        grafana[Grafana<br/>port 3002]
     end
     llm[Hosted model<br/>Groq, OpenAI or Anthropic]
     github[GitHub Issues]
@@ -26,6 +27,8 @@ flowchart LR
     lf --> redis
     app -->|LLM_PROVIDER in .env| llm
     app -.-> ollama
+    user --> grafana
+    grafana -->|figures only, read-only account| pg
     app -->|only after approval| mcp --> github
 ```
 
