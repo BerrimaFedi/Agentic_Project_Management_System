@@ -1,4 +1,5 @@
 """Structured outputs. `...Out` classes are what the models return; the others are stored."""
+import re
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -209,6 +210,20 @@ class Quality(BaseModel):
 ItemType = Literal["epic", "story", "subtask", "enabler", "spike"]
 
 
+_FRENCH_SUBJECT = re.compile(
+    r"(je|tu|il|elle|on|nous|vous|ils|elles|le|la|les|un|une|des|mon|ma|mes|son|sa|ses|leurs?|ce|cette|ces|chaque|tous|toutes)\b"
+    r"|[jl]['’]", re.IGNORECASE)
+
+
+def french_sentence(persona: str, goal: str, benefit: str) -> str:
+    """Models give the benefit as an infinitive ("éviter une erreur") or as a clause ("je suis sûr"): both must read well."""
+    def join(word: str, text: str) -> str:
+        return f"{word[:-1]}'{text}" if text[:1].lower() in "aeiouyéèêàâîôh" else f"{word} {text}"
+
+    reason = f"car ainsi {benefit}" if _FRENCH_SUBJECT.match(benefit) else join("afin de", benefit)
+    return f"{join('En tant que', persona)}, je veux {goal}{',' if reason.startswith('car') else ''} {reason}."
+
+
 class ItemData(BaseModel):
     """Content of one backlog item. Fields that do not apply to its type stay empty."""
 
@@ -233,7 +248,7 @@ class ItemData(BaseModel):
         if not self.persona:
             return ""
         if self.language == "fr":
-            return f"En tant que {self.persona}, je veux {self.goal} afin de {self.benefit}."
+            return french_sentence(self.persona, self.goal, self.benefit)
         article = "an" if self.persona[:1].lower() in "aeiou" else "a"
         goal = self.goal if self.goal.lower().startswith("to ") else f"to {self.goal}"
         return f"As {article} {self.persona}, I want {goal} so that {self.benefit}."

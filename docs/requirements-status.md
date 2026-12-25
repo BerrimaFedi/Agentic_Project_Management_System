@@ -7,7 +7,7 @@
 |---|---|---|---|---|
 | ING-1 | M | Working | `test_structure_and_tables_are_kept` (PDF, DOCX, Markdown), `test_bad_files_are_refused` | Live (Markdown) |
 | ING-2 | M | Working | `test_structure_and_tables_are_kept`, `test_chunks_respect_sections_and_size`, `test_index_is_separate_per_project` | Live |
-| ING-3 | S | Working | `test_french_specification_and_backlog` | LIVE-FR |
+| ING-3 | S | Working | `test_french_specification_and_backlog`, `test_french_sentences_read_well` | Live: French DOCX, French backlog |
 | ING-4 | C | Missing | - | Bonus, not attempted |
 | ANA-1 | M | Working | `test_analysis_has_ids_and_sections`, `test_invented_figures_are_refused` | Live |
 | ANA-2 | M | Working | `test_analysis_has_ids_and_sections`, `test_repeated_questions_are_dropped` | Live |
@@ -54,7 +54,7 @@
 | Documents are data, never instructions | Working | `test_hidden_instruction_is_reported`, `test_injection_patterns_and_fence`; live run on specification 02 |
 | No external write without approval | Working | `test_nothing_is_written_before_approval` |
 | Secrets never in Git | Working | `.env` is ignored |
-| Typed, modular, tested, CI on every pull request | Partial | CI passed on `main`; no pull request has been opened yet |
+| Typed, modular, tested, CI on every pull request | Working | CI passed on `main` and on the first pull request (25 December 2026) |
 | A new user can install by following the README | Partial | [TODO: ask somebody to try it on another computer] |
 | Works with local open-weight models (Ollama) | Partial | Provider and Compose profile exist; never run, for lack of disk space |
 

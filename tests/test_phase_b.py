@@ -4,6 +4,7 @@ from langchain_groq import ChatGroq
 
 from app.agents.expert import SPEC_EXPERT
 from app.agents.orchestrator import TOOLS, Guard, create_deep_agent
+from app.agents.schemas import french_sentence
 from app.config import get_settings
 from app.rag.index import MODES, detect_language, rank, search_specification
 from tests.conftest import texts
@@ -180,3 +181,12 @@ async def test_memories_are_listed_and_deleted_by_their_owner_only(client, new_c
     model.calls.clear()
     await client.say("hello")
     assert not any("short stories" in str(t) for _, t in model.calls), "a deleted memory is no longer used"
+
+
+def test_french_sentences_read_well():
+    """Seen with a real model: 'afin de je suis sûr'."""
+    assert french_sentence("Parent", "réserver un repas", "je suis sûr qu'il est prêt") == (
+        "En tant que Parent, je veux réserver un repas, car ainsi je suis sûr qu'il est prêt.")
+    assert french_sentence("Agent", "voir une alerte", "éviter un repas dangereux") == (
+        "En tant qu'Agent, je veux voir une alerte afin d'éviter un repas dangereux.")
+    assert "afin de lever un doute" in french_sentence("Parent", "voir le menu", "lever un doute")
