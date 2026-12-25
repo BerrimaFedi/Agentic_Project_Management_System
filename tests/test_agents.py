@@ -201,8 +201,20 @@ async def test_chat_cannot_replace_work_or_start_unasked_steps(client, model):
     for words in ("please analyse again", "please generate again"):
         assert "press the button" in texts(await client.say(words))
     assert await client.backlog() == before
-    model.calls.clear()
-    await client.say("remember that sprints last two weeks")
-    first, second = [set(names) for kind, names in model.calls if kind == "tools"]
-    assert "start_analysis" in first and "remember" in second
-    assert not second & {"start_analysis", "generate_backlog", "request_publication"}
+
+
+async def test_tool_answers_are_not_rephrased(client, model):
+    """Seen with a real model: the expert's 'No' became 'Yes', and an analysis was started without being asked."""
+    await client.upload()
+    model.script["AnswerWithSources"] = {"found": True, "answer": "No, it is not possible.", "sources": ["C1"]}
+
+    def distort(messages):
+        if messages[-1].type == "tool":
+            return AIMessage("Yes!", tool_calls=[{"name": "start_analysis", "args": {}, "id": "c2"}])
+        return AIMessage("", tool_calls=[{"name": "task", "id": "c1", "args": {
+            "description": "Can I pay online?", "subagent_type": "spec-expert"}}])
+
+    model.script["chat"] = distort
+    text = texts(await client.say("Can I pay online?"))
+    assert text.startswith("No, it is not possible.") and "Yes" not in text and "Sources: " in text
+    assert not [kind for kind, _ in model.calls if kind == "ProfileOut"], "no analysis was started"

@@ -1,6 +1,7 @@
 """Chat orchestrator built with Deep Agents. It delegates by choosing the next step of the thread graph."""
 import json
 import re
+from collections import Counter
 from collections.abc import Awaitable, Callable, Sequence
 from functools import partial
 from typing import Annotated, Any, Literal, NotRequired
@@ -75,6 +76,7 @@ async def project_status() -> str:
         "summary": analysis.summary[:500] if analysis else None,
         "requirements": len(analysis.requirements) if analysis else 0,
         "open_questions": [c["key"] for c in await projects.clarifications(project_id) if not c["answer"]],
+        "backlog_counts": dict(Counter(i["type"] for i in items)),
         "backlog": [f"{i['key']} {i['data']['title']} ({i['status']})" for i in items if i["type"] != "subtask"][:40],
     }, ensure_ascii=False))
 
@@ -83,7 +85,7 @@ async def project_status() -> str:
 async def remember(scope: Literal["user", "project"], text: str) -> str:
     """Save a lasting preference of the user (scope user) or a fact about this project (scope project)."""
     await memory.remember(scope, text)
-    return "Saved."
+    return f"Saved: {text}"
 
 
 @tool
@@ -98,8 +100,7 @@ async def change_stories(change: Literal["split", "merge", "rewrite"], keys: lis
 TOOLS = [change_stories, start_analysis, generate_backlog, request_publication, project_status, remember]
 # Deep Agents also adds file tools. They are useless here and cost about 2,000 tokens per call.
 _ALLOWED = {t.name for t in TOOLS} | {"write_todos", "task"}
-_STEPS = {"start_analysis", "generate_backlog", "request_publication"}
-_SMALL_WORK = {"remember", "change_stories", "task"}
+_FINAL = {"remember", "change_stories", "task"}  # their answer goes to the user as it is
 # The built-in general sub-agent would bypass our pacing and records: only our own expert is offered.
 for _provider in ("groq", "ollama", "openai", "anthropic"):
     register_harness_profile(_provider, HarnessProfile(
@@ -121,16 +122,27 @@ async def summarise(previous: str, messages: Sequence[BaseMessage]) -> str:
     return out.summary
 
 
+def _finished_work(messages: Sequence[BaseMessage]) -> str:
+    """The answers of the tools that just ran, word for word, or "" when the model must continue.
+
+    Seen live when the model was asked to rephrase them: the expert's "No" became "Yes", and unasked steps were started.
+    """
+    last = next((i for i, m in enumerate(reversed(messages)) if not isinstance(m, ToolMessage)), len(messages))
+    results = [m for m in messages[len(messages) - last:] if isinstance(m, ToolMessage)]
+    if any(m.name not in _FINAL for m in results):
+        return ""
+    return "\n\n".join(str(m.text) for m in results)
+
+
 class Guard(AgentMiddleware[Any, Any, Any]):
     """Pacing, model fallback, usage records and tool logging for the orchestrator."""
 
     async def awrap_model_call(self, request: ModelRequest[Any],
                                handler: Callable[[ModelRequest[Any]], Awaitable[ModelResponse[Any]]]) -> Any:
-        allowed = set(_ALLOWED)
-        last_user = max((i for i, m in enumerate(request.messages) if m.type == "human"), default=0)
-        if any(isinstance(m, ToolMessage) and m.name in _SMALL_WORK for m in request.messages[last_user:]):
-            allowed -= _STEPS  # seen live: asked to remember something, a model saved it, then started an analysis
-        tools = [t for t in request.tools if getattr(t, "name", "") in allowed]
+        finished = _finished_work(request.messages)
+        if finished:
+            return ModelResponse(result=[AIMessage(finished)])
+        tools = [t for t in request.tools if getattr(t, "name", "") in _ALLOWED]
         text = str(request.system_message) + "".join(str(m.content) for m in request.messages)
         size = estimate_tokens(text) + 150 * len(tools) + 1500
         names = models_for("orchestrator")
@@ -176,14 +188,9 @@ async def chat(history: Sequence[BaseMessage], summary: str = "") -> tuple[str, 
         text, outcomes = _reply(result, len(history) + 2)
         if not outcomes and (ordered or _CLAIM.search(text)):
             text = f"{text.split(SOURCES)[0].rstrip()}\n\n{NOTHING_DONE}"
-    # The orchestrator may rephrase a result, but citations and changes always reach the user as the tools gave them.
-    cited = [t.split(SOURCES, 1)[1] for name, t in outcomes if name == "task" and SOURCES in t]
-    if cited:
-        text = f"{text.split(SOURCES)[0].rstrip()}\n\n{SOURCES}{'; '.join(dict.fromkeys(cited))}"
-    changes = [t for name, t in outcomes if name == "change_stories" and t not in text]
     if not text and outcomes and not result.get("next_action"):
-        text = outcomes[-1][1]
-    return "\n\n".join([text, *changes]).strip(), result.get("next_action")
+        text = outcomes[-1][1]  # a step that refused to start explains why
+    return text, result.get("next_action")
 
 
 # Orders that need a tool, at the start of the message ("Please split story 4").

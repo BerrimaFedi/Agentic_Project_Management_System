@@ -17,7 +17,8 @@ flags, and by reading the first two backlogs generated with prompts v1 (specific
 
 ## 2. Change
 
-Only `app/prompts/v2/epics.md` and `app/prompts/v2/stories.md` changed. Every other prompt falls back to v1.
+`app/prompts/v2/epics.md` and `app/prompts/v2/stories.md` changed. Every other prompt falls back to v1, except `expert.md`,
+which answers questions in the chat and plays no part in the comparison below.
 
 - The persona must be one of the personas of the profile. Automatic actions are told from the side of who benefits.
 - Budget, deadline and suppliers are not product work. Speed, load and security go to enablers.

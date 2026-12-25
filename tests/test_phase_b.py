@@ -39,7 +39,7 @@ async def test_question_is_answered_with_cited_sections(client, model):
     await client.upload()
     model.script["chat"] = ask_expert
     text = texts(await client.say("How much is the blue room?"))
-    assert "twenty euros" in text and "Sources: " in text
+    assert text.startswith("Twenty euros.") and "Sources: " in text
     first = (await search_specification("What does the blue room cost?", client.project))[0]
     assert first.section in text, "the cited section is a real one, added even if the orchestrator forgets it"
     prompt = next(t for k, t in model.calls if k == "AnswerWithSources")
