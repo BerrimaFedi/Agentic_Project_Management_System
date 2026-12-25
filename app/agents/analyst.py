@@ -18,7 +18,7 @@ from app.llm import structured
 from app.prompts import prompt
 from app.rag.embeddings import embed
 from app.rag.index import Hit
-from app.security import fence
+from app.security import fence, invented_quantities
 
 BATCH_CHARS = 8000  # keeps a call under the 8,000 tokens/minute of the free tier
 
@@ -56,18 +56,14 @@ def _bad_refs(items: list[RequirementOut], issues: list[IssueOut], refs: dict[st
                      if _clean(s) not in refs]
 
 
-_NUMBER = re.compile(r"\d+(?:[.,\s]\d{3})*(?:[.,]\d+)?")
-
-
-def _numbers(text: str) -> set[str]:
-    return {re.sub(r"[.,\s]", "", n).lstrip("0") for n in _NUMBER.findall(text)}
-
-
 def invented_numbers(items: list[RequirementOut], refs: dict[str, Hit]) -> list[str]:
-    """A figure that is nowhere in the specification was made up: it must become a question instead."""
-    known = _numbers(" ".join(c.content for c in refs.values()))
-    return [f"requirement '{r.title}': the figure {n} is not in the specification. Do not invent it; "
-            "ask a question about it if it matters" for r in items for n in sorted(_numbers(r.description) - known)]
+    """An amount, a duration or a percentage that is nowhere in the specification was made up: ask about it instead.
+
+    Bare numbers are accepted: "section 4" or "three price levels (3)" are not invented rules.
+    """
+    source = "\n".join(c.content for c in refs.values())
+    return [f"requirement '{r.title}': '{q}' is not in the specification. Do not invent it; "
+            "ask a question about it if it matters" for r in items for q in invented_quantities(r.description, source)]
 
 
 def _readable(text: str, refs: dict[str, Hit]) -> str:

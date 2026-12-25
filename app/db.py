@@ -8,6 +8,7 @@ from psycopg.rows import dict_row
 from psycopg_pool import AsyncConnectionPool
 
 Row = dict[str, Any]
+Connection = AsyncConnection[Row]
 Pool = AsyncConnectionPool[AsyncConnection[Row]]
 _pool: Pool | None = None
 

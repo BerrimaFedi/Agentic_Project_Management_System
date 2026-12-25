@@ -1,0 +1,88 @@
+{
+ "embedding": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+ "reranker": "BAAI/bge-reranker-v2-m3-int8",
+ "modes": {
+  "vectors": {
+   "queries": 30,
+   "hit@1": 0.667,
+   "hit@3": 0.9,
+   "mrr@5": 0.768,
+   "median_ms": 13,
+   "not_first": [
+    "What happens if nobody picks up the tool?",
+    "Can members pay online?",
+    "Comment les membres cherchent-ils un outil ?",
+    "enfant présent sans réservation",
+    "combien de repas sont gaspillés",
+    "people stuck in a lift",
+    "How do I cut a story that is too big?",
+    "criteria for error situations",
+    "research to answer an unknown",
+    "technical work needed by several stories"
+   ]
+  },
+  "keywords": {
+   "queries": 30,
+   "hit@1": 0.6,
+   "hit@3": 0.733,
+   "mrr@5": 0.656,
+   "median_ms": 1,
+   "not_first": [
+    "How long can I keep a drill?",
+    "What happens if nobody picks up the tool?",
+    "Who maintains the catalogue?",
+    "e-mail before the due date",
+    "Comment les membres cherchent-ils un outil ?",
+    "How are families billed?",
+    "working offline",
+    "connection with the ERP",
+    "How do I cut a story that is too big?",
+    "criteria for error situations",
+    "what does MoSCoW mean",
+    "when is a story finished"
+   ]
+  },
+  "hybrid": {
+   "queries": 30,
+   "hit@1": 0.8,
+   "hit@3": 0.867,
+   "mrr@5": 0.844,
+   "median_ms": 14,
+   "not_first": [
+    "What happens if nobody picks up the tool?",
+    "Comment les membres cherchent-ils un outil ?",
+    "working offline",
+    "How do I cut a story that is too big?",
+    "criteria for error situations",
+    "research to answer an unknown"
+   ]
+  },
+  "hybrid+rerank": {
+   "queries": 30,
+   "hit@1": 0.9,
+   "hit@3": 0.967,
+   "mrr@5": 0.928,
+   "median_ms": 1914,
+   "not_first": [
+    "What happens if nobody picks up the tool?",
+    "How do I cut a story that is too big?",
+    "criteria for error situations"
+   ]
+  },
+  "hybrid+blend": {
+   "queries": 30,
+   "hit@1": 0.8,
+   "hit@3": 0.933,
+   "mrr@5": 0.862,
+   "median_ms": 1761,
+   "not_first": [
+    "What happens if nobody picks up the tool?",
+    "Comment les membres cherchent-ils un outil ?",
+    "working offline",
+    "How do I cut a story that is too big?",
+    "criteria for error situations",
+    "research to answer an unknown"
+   ]
+  }
+ }
+}

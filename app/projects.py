@@ -54,12 +54,19 @@ async def replace_backlog(project_id: str, items: list[Item]) -> None:
 
 async def backlog(project_id: str) -> list[db.Row]:
     rows = await db.fetch(
-        "SELECT i.id::text, i.key, p.key AS parent_key, i.type, i.status, i.data, i.ticket_number, i.ticket_url"
+        "SELECT i.id::text, i.key, p.key AS parent_key, i.type, i.status, i.data, i.ticket_number, i.ticket_url,"
+        " i.published_hash"
         " FROM backlog_items i LEFT JOIN backlog_items p ON p.id = i.parent_id"
-        " WHERE i.project_id = %s ORDER BY i.position, i.key", project_id)
+        " WHERE i.project_id = %s ORDER BY i.position, length(i.key), i.key", project_id)
     for row in rows:
         row["data"]["sentence"] = ItemData.model_validate(row["data"]).sentence
     return rows
+
+
+async def language(project_id: str) -> str:
+    """Language of the backlog, as written in the prompts."""
+    row = await db.fetch_one("SELECT language FROM projects WHERE id = %s", project_id)
+    return "French" if row and row["language"] == "fr" else "English"
 
 
 async def has_published_tickets(project_id: str) -> bool:

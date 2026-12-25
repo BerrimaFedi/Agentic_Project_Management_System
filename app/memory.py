@@ -43,6 +43,13 @@ async def memories(scope: Scope) -> list[dict[str, str]]:
     return [{"id": m.key, "scope": scope, "text": m.value["text"]} for m in found]
 
 
+async def forget(scope: Scope, memory_id: str) -> bool:
+    if not await store().aget(_namespace(scope), memory_id):
+        return False
+    await store().adelete(_namespace(scope), memory_id)
+    return True
+
+
 async def recall() -> list[str]:
     """What the agents should know about this user and this project."""
     return [m["text"] for scope in ("user", "project") for m in await memories(scope)]

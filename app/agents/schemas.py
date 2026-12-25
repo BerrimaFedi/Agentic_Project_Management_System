@@ -1,4 +1,5 @@
 """Structured outputs. `...Out` classes are what the models return; the others are stored."""
+import re
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -111,6 +112,16 @@ class AnswersOut(BaseModel):
     answers: list[AnswerOut]
 
 
+class AnswerWithSources(BaseModel):
+    found: bool
+    answer: str
+    sources: list[str]
+
+
+class SummaryOut(BaseModel):
+    summary: str = Field(min_length=1, max_length=2000)
+
+
 class EpicOut(BaseModel):
     title: str
     description: str
@@ -142,6 +153,10 @@ class Criterion(BaseModel):
     negative: bool = Field(description="True when it describes an error, a refusal or a limit")
 
 
+Points = Literal[1, 2, 3, 5, 8, 13]
+Priority = Literal["must", "should", "could", "wont"]
+
+
 class StoryOut(BaseModel):
     title: str = Field(min_length=3)
     persona: str = Field(min_length=2)
@@ -151,6 +166,10 @@ class StoryOut(BaseModel):
     needs_negative_case: bool
     acceptance_criteria: list[Criterion] = Field(min_length=2)
     subtasks: list[str] = Field(min_length=1)
+    points: Points
+    points_reason: str = Field(min_length=5)
+    priority: Priority
+    priority_reason: str = Field(min_length=5)
     guidelines: list[str]
 
 
@@ -158,7 +177,51 @@ class StoriesOut(BaseModel):
     stories: list[StoryOut] = Field(min_length=1)
 
 
+class InvestOut(BaseModel):
+    key: str
+    independent: bool
+    negotiable: bool
+    valuable: bool
+    estimable: bool
+    small: bool
+    testable: bool
+    problem: str = Field(description="What to fix, empty when every criterion is met")
+
+
+class ReviewOut(BaseModel):
+    stories: list[InvestOut]
+
+
+class RewrittenStory(StoryOut):
+    key: str
+
+
+class RewriteOut(BaseModel):
+    stories: list[RewrittenStory] = Field(min_length=1)
+
+
+class Quality(BaseModel):
+    """Result of the quality gate. A story with problems is flagged in the interface."""
+
+    invest: dict[str, bool] = {}
+    problems: list[str] = []
+
+
 ItemType = Literal["epic", "story", "subtask", "enabler", "spike"]
+
+
+_FRENCH_SUBJECT = re.compile(
+    r"(je|tu|il|elle|on|nous|vous|ils|elles|le|la|les|un|une|des|mon|ma|mes|son|sa|ses|leurs?|ce|cette|ces|chaque|tous|toutes)\b"
+    r"|[jl]['’]", re.IGNORECASE)
+
+
+def french_sentence(persona: str, goal: str, benefit: str) -> str:
+    """Models give the benefit as an infinitive ("éviter une erreur") or as a clause ("je suis sûr"): both must read well."""
+    def join(word: str, text: str) -> str:
+        return f"{word[:-1]}'{text}" if text[:1].lower() in "aeiouyéèêàâîôh" else f"{word} {text}"
+
+    reason = f"car ainsi {benefit}" if _FRENCH_SUBJECT.match(benefit) else join("afin de", benefit)
+    return f"{join('En tant que', persona)}, je veux {goal}{',' if reason.startswith('car') else ''} {reason}."
 
 
 class ItemData(BaseModel):
@@ -173,10 +236,22 @@ class ItemData(BaseModel):
     requirement_ids: list[str] = []
     sections: list[str] = []
     guidelines: list[str] = []
+    points: Points | None = None
+    points_reason: str = ""
+    priority: Priority | None = None
+    priority_reason: str = ""
+    quality: Quality | None = None
+    language: Literal["en", "fr"] = "en"
 
     @property
     def sentence(self) -> str:
-        return f"As a {self.persona}, I want {self.goal} so that {self.benefit}." if self.persona else ""
+        if not self.persona:
+            return ""
+        if self.language == "fr":
+            return french_sentence(self.persona, self.goal, self.benefit)
+        article = "an" if self.persona[:1].lower() in "aeiou" else "a"
+        goal = self.goal if self.goal.lower().startswith("to ") else f"to {self.goal}"
+        return f"As {article} {self.persona}, I want {goal} so that {self.benefit}."
 
 
 class Item(BaseModel):

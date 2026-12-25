@@ -10,7 +10,7 @@ from langgraph.store.postgres.aio import AsyncPostgresStore
 
 from app import auth, db, memory, runs, tracing
 from app.agents.workflow import build_graph
-from app.api import accounts, projects, threads
+from app.api import accounts, insights, projects, threads
 from app.config import get_settings
 from app.logs import log, setup_logging
 from app.rag.index import load_knowledge_base
@@ -57,9 +57,10 @@ async def security_headers(request: Request, call_next: Callable[[Request], Awai
 async def health() -> dict[str, str]:
     await db.fetch_one("SELECT 1 AS ok")
     await auth.redis().ping()
-    return {"status": "ok"}
+    s = get_settings()
+    return {"status": "ok", "provider": s.llm_provider, "prompt_version": s.prompt_version}
 
 
-for module in (accounts, projects, threads):
+for module in (accounts, projects, threads, insights):
     app.include_router(module.router)
 app.mount("/", StaticFiles(directory=WEB, html=True), name="web")

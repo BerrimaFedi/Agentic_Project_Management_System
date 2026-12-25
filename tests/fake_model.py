@@ -59,11 +59,27 @@ def stories(text: str) -> dict[str, Any]:
         "title": f"Story for {i}", "persona": "a Member", "goal": "I want to book a room",
         "benefit": "so that I can meet.", "requirement_ids": [i], "needs_negative_case": True,
         "acceptance_criteria": [criterion(), criterion(True)], "subtasks": ["Write the API", "Test it"],
+        "points": 3, "points_reason": "Few rules", "priority": "must", "priority_reason": "The client asked",
         "guidelines": ["G1"]} for i in ids]}
+
+
+def review(text: str) -> dict[str, Any]:
+    return {"stories": [{"key": k, "problem": "", **dict.fromkeys(
+        ("independent", "negotiable", "valuable", "estimable", "small", "testable"), True)}
+        for k in re.findall(r"^\[(S\d+)\]", text, re.MULTILINE)]}
+
+
+def rewrite(text: str) -> dict[str, Any]:
+    found = re.findall(r"^\[(S\d+)\].*?requirements: ([^;]+);", text, re.MULTILINE | re.DOTALL)
+    return {"stories": [{**stories("R-001 [")["stories"][0], "key": key, "title": f"Better {key}",
+                         "requirement_ids": ids.split(", ")} for key, ids in found]}
 
 
 DEFAULTS: dict[str, Script] = {
     "ProfileOut": profile, "CritiqueOut": critique, "RefineOut": refine, "PlanOut": plan, "StoriesOut": stories,
+    "ReviewOut": review, "RewriteOut": rewrite,
+    "AnswerWithSources": lambda _: {"found": True, "answer": "Twenty euros.", "sources": ["C1"]},
+    "SummaryOut": lambda _: {"summary": "They talked about rooms."},
     "AnswersOut": lambda _: {"answers": [{"key": "Q1", "answer": "Three"}]},
 }
 

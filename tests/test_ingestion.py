@@ -10,8 +10,8 @@ from reportlab.platypus import Paragraph, SimpleDocTemplate, Table, TableStyle
 from app.agents.guidelines import retrieve_guidelines
 from app.ingestion.chunker import chunk
 from app.ingestion.parser import Block, ParseError, parse
-from app.rag.index import search
-from app.security import fence, find_injections
+from app.rag.index import search_specification
+from app.security import fence, find_injections, invented_quantities
 from tests.conftest import SPEC
 
 
@@ -73,7 +73,7 @@ async def test_index_is_separate_per_project(client, new_client):
     assert (await client.upload()).json()["chunks"] == 4
     other = await new_client()
     await other.upload("other.md", b"# Secret\nMembers cancel with a private code.")
-    found = await search("cancel a booking", client.project, limit=10)
+    found = await search_specification("cancel a booking", client.project, limit=10)
     assert found[0].section.endswith("2.2 Cancel")
     assert {h.filename for h in found} == {"spec.md"}
 
@@ -103,3 +103,10 @@ def test_injection_patterns_and_fence():
     assert not find_injections("The system sends a message to members. Users must follow the rules.")
     first, second = fence("x"), fence("x")
     assert first != second, "the marker cannot be guessed by the author of a document"
+
+
+def test_invented_figures_are_compared_with_their_unit():
+    source = "Sales open on 1 March. A pass costs 45 EUR. Refund within 14 days.\n| Loan (days) | 7 |"
+    assert not invented_quantities("it costs €45, within 14\u2011day limits, for 7 days", source)
+    assert not invented_quantities("remboursé sous 14 jours", source)
+    assert invented_quantities("it answers within 1 second and costs 5 EUR", source) == ["1 second", "5 EUR"]

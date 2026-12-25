@@ -1,5 +1,6 @@
 """ANA-1 to ANA-4, BKL-1 to BKL-4, UI-2."""
 import pytest
+from langchain_core.messages import AIMessage
 
 from app import db, llm
 from app.agents.analyst import new_questions
@@ -26,15 +27,16 @@ async def test_analysis_has_ids_and_sections(client):
 async def test_invented_figures_are_refused(client, model):
     def invent(text):
         out = fake_model.refine(text)
-        out["update"][0]["description"] = "Late members pay 5 EUR per day, up to 24 hours before"
+        out["update"][0]["description"] = "Late members pay 5 EUR per day, up to 24 hours before (section 4)"
         return out
 
     model.script["RefineOut"] = [invent, fake_model.refine]
     await client.upload()
     await client.act("analyse")
     prompts = [text for kind, text in model.calls if kind == "RefineOut"]
-    assert len(prompts) == 2 and "the figure 5 is not in the specification" in prompts[1]
-    assert "the figure 24" not in prompts[1], "24 hours is written in the specification"
+    assert len(prompts) == 2 and "'5 EUR' is not in the specification" in prompts[1]
+    assert "'24 hours' is not" not in prompts[1], "24 hours is written in the specification"
+    assert "'4' is not" not in prompts[1], "a bare number is not an invented rule"
 
 
 async def test_critic_loop_stops_at_the_limit(client, model):
@@ -127,10 +129,10 @@ async def test_gives_up_after_the_maximum_attempts(client, model):
 
 def test_story_rules():
     out = StoriesOut.model_validate(fake_model.stories("R-001 [functional]"))
-    assert check_stories(out, {"R-001"}, {"R-001"}) == []
+    assert check_stories(out.stories, {"R-001"}, {"R-001"}) == []
     out.stories[0].acceptance_criteria[1].negative = False
     out.stories[0].requirement_ids = ["R-999"]
-    errors = " ".join(check_stories(out, {"R-001"}, {"R-001"}))
+    errors = " ".join(check_stories(out.stories, {"R-001"}, {"R-001"}))
     assert "negative=true" in errors and "R-999" in errors and "R-001 is not covered" in errors
 
 
@@ -163,3 +165,57 @@ async def test_chat_delegates_to_the_agents(client):
     assert "requirements" in texts(await client.say("please analyse my file"))
     await client.say("skip")
     assert "backlog is ready" in texts(await client.say("please generate the backlog"))
+
+
+async def test_item_without_requirement_is_left_out(client, model):
+    def plan(text):
+        out = fake_model.plan(text)
+        out["enablers"].append({"title": "Unlinked", "description": "d", "requirement_ids": [], "guidelines": []})
+        return out
+
+    model.script["PlanOut"] = plan
+    titles = [i["data"]["title"] for i in await client.ready_backlog()]
+    assert "Set up hosting" in titles and "Unlinked" not in titles
+
+
+async def test_false_claims_never_reach_the_user(client, model):
+    """Seen with a real model: it answered 'Saved' and 'Done' without calling any tool."""
+    model.script["chat"] = lambda messages: AIMessage("Saved: two-week sprints.\n\nSources: 9 Invented")
+    text = texts(await client.say("remember our sprints"))
+    assert "no action was carried out" in text and "Invented" not in text
+
+    def corrected(messages):
+        if messages[-1].type == "tool":
+            return AIMessage("It is saved.")
+        if "No tool was called" in str(messages[-1].content):
+            assert str(messages[-1].content).endswith("My last message: remember our sprints")
+            return AIMessage("", tool_calls=[{"name": "remember", "args": {"scope": "user", "text": "Sprints"}, "id": "c1"}])
+        return AIMessage("Got it.")
+
+    model.script["chat"] = corrected
+    assert "no action" not in texts(await client.say("remember our sprints"))
+    assert [m["text"] for m in await client.get(f"/projects/{client.project}/memories")] == ["Sprints"]
+
+
+async def test_chat_cannot_replace_work_or_start_unasked_steps(client, model):
+    before = await client.ready_backlog()
+    for words in ("please analyse again", "please generate again"):
+        assert "press the button" in texts(await client.say(words))
+    assert await client.backlog() == before
+
+
+async def test_tool_answers_are_not_rephrased(client, model):
+    """Seen with a real model: the expert's 'No' became 'Yes', and an analysis was started without being asked."""
+    await client.upload()
+    model.script["AnswerWithSources"] = {"found": True, "answer": "No, it is not possible.", "sources": ["C1"]}
+
+    def distort(messages):
+        if messages[-1].type == "tool":
+            return AIMessage("Yes!", tool_calls=[{"name": "start_analysis", "args": {}, "id": "c2"}])
+        return AIMessage("", tool_calls=[{"name": "task", "id": "c1", "args": {
+            "description": "Can I pay online?", "subagent_type": "spec-expert"}}])
+
+    model.script["chat"] = distort
+    text = texts(await client.say("Can I pay online?"))
+    assert text.startswith("No, it is not possible.") and "Yes" not in text and "Sources: " in text
+    assert not [kind for kind, _ in model.calls if kind == "ProfileOut"], "no analysis was started"

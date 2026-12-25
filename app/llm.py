@@ -37,8 +37,9 @@ def build_model(model: str) -> BaseChatModel:
         from langchain_groq import ChatGroq
 
         effort = "low" if "gpt-oss" in model else None
+        thoughts: Any = "hidden" if "qwen" in model else None  # otherwise they are mixed with the answer
         return ChatGroq(model=model, api_key=SecretStr(s.groq_api_key), temperature=0.2, max_retries=0,
-                        max_tokens=limit, timeout=timeout, reasoning_effort=effort)
+                        max_tokens=limit, timeout=timeout, reasoning_effort=effort, reasoning_format=thoughts)
     if s.llm_provider == "ollama":
         from langchain_ollama import ChatOllama
 
@@ -147,6 +148,9 @@ async def record_call(agent: str, model: str, latency: int, message: BaseMessage
 
 def _reason(error: BaseException) -> str:
     """The useful part of a parser error: its cause, not the copy of the whole answer in front of it."""
+    body = getattr(error, "body", None)
+    if isinstance(body, dict) and isinstance(body.get("error"), dict):
+        return str(body["error"].get("message"))[:1200]
     return str(error.__cause__ or error)[-1200:]
 
 
@@ -155,11 +159,14 @@ async def structured(role: Role, schema: type[T], system: str, user: str, check:
     s = get_settings()
     messages: list[BaseMessage] = [SystemMessage(system), HumanMessage(user)]
     size = estimate_tokens(system + user + json.dumps(schema.model_json_schema()))
+    # Groq can force the decoder to follow the schema; the other providers do it by default.
+    strict = {"strict": True} if s.llm_provider == "groq" else {}
     names, errors = models_for(role), ["no attempt made"]
     attempt = 0
     while attempt < s.structured_max_attempts:
         name = names[0]
-        runnable = model_factory(name).with_structured_output(schema, method="json_schema", include_raw=True)
+        runnable = model_factory(name).with_structured_output(
+            schema, method="json_schema", include_raw=True, **strict)
         latency = 0
         config: Any = {"run_name": f"{role}:{schema.__name__}", "tags": ["structured"]}
         try:
