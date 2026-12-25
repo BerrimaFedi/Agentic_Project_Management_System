@@ -56,7 +56,7 @@
 | Secrets never in Git | Working | `.env` is ignored |
 | Typed, modular, tested, CI on every pull request | Working | CI passed on `main` and on the first pull request (25 December 2026) |
 | A new user can install by following the README | Partial | [TODO: ask somebody to try it on another computer] |
-| Works with local open-weight models (Ollama) | Partial | Provider and Compose profile exist; never run, for lack of disk space |
+| Works with local open-weight models (Ollama) | Working | Full run of specification 01 with qwen3:4b: `eval/results/local-qwen3-4b/`. Slower and weaker than the hosted models (report, section 3.4) |
 
 ## Evaluation (section 9)
 

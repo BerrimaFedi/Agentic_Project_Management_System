@@ -122,8 +122,22 @@ A second live test showed another failure. The specification expert answered "No
 rephrased it as "Yes". Since then, the answer of a tool goes to the user word for word, without a second model call. A chat message also cannot
 replace an existing backlog: only the button can.
 
-[TODO: run one specification with Ollama and report the time and quality. The configuration exists and is documented, but it
-has not been run yet because the development computer did not have enough free disk space.]
+**Local mode.** We ran specification 01 entirely with `qwen3:4b` (2.5 GB) in Ollama, on a laptop card with 4 GB of memory:
+
+| Specification 01, one run each | Hosted gpt-oss | Local qwen3:4b |
+|---|---|---|
+| Requirements covered by a story / items traced | 100% / 100% | 100% / 100% |
+| Stories, and flagged by the quality gate | 11, none | 12, one |
+| Time spent in the models | 21 s | 437 s |
+| Total time | 532 s, mostly waiting for the free quota | 482 s |
+
+The local mode works without internet, but its content is weaker. It found 9 requirements and missed the reminders and the late penalty; an
+earlier run had found 19, so it is also less stable. It listed its own role, "Scrum Analyst", as the only user of the product, although the stories name the right roles. It wrote the reservation story twice and added a 24-hour warning that nobody asked for.
+The 100% coverage therefore only counts the requirements that were found.
+
+Two problems had to be solved. Split between the card and the processor, the model produced 0.3 token per second; with a compressed working memory it
+fits on the card and produces 33. And the first run failed: the model forgot the same requirements in its plan three times. The code now
+asks a smaller question, where each forgotten requirement belongs, instead of repeating the whole request.
 
 ## 4. Implementation
 
