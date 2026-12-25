@@ -1,0 +1,2957 @@
+{
+ "specification": "01-tool-library.md",
+ "upload": {
+  "filename": "01-tool-library.md",
+  "status": "indexed",
+  "chunks": 10,
+  "language": "en",
+  "sections": [
+   "Introduction",
+   "1 Context",
+   "2 Users",
+   "3 Functions > 3.1 Catalogue",
+   "3 Functions > 3.2 Reservations",
+   "3 Functions > 3.3 Loans and returns",
+   "3 Functions > 3.4 Reminders",
+   "4 Loan rules",
+   "5 Quality and constraints",
+   "6 Out of scope"
+  ],
+  "warnings": []
+ },
+ "seconds": 532,
+ "calls": [
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 1,
+   "valid": false,
+   "error": "requirement 'Loan duration per category': the figure 8 is not in the specification. Do not invent it; ask a question about it if it matters",
+   "input_tokens": 1371,
+   "output_tokens": 1747,
+   "latency_ms": 2605
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 2,
+   "valid": false,
+   "error": "requirement 'Loan duration per category': the figure 8 is not in the specification. Do not invent it; ask a question about it if it matters",
+   "input_tokens": 2583,
+   "output_tokens": 1688,
+   "latency_ms": 2167
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 3,
+   "valid": true,
+   "error": null,
+   "input_tokens": 2582,
+   "output_tokens": 1186,
+   "latency_ms": 1700
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1957,
+   "output_tokens": 766,
+   "latency_ms": 1360
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "RefineOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 2151,
+   "output_tokens": 365,
+   "latency_ms": 998
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1957,
+   "output_tokens": 620,
+   "latency_ms": 1115
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "PlanOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1422,
+   "output_tokens": 1116,
+   "latency_ms": 2266
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1488,
+   "output_tokens": 1301,
+   "latency_ms": 2022
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1479,
+   "output_tokens": 1223,
+   "latency_ms": 1914
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1492,
+   "output_tokens": 1487,
+   "latency_ms": 2167
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1463,
+   "output_tokens": 885,
+   "latency_ms": 1448
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1912,
+   "output_tokens": 344,
+   "latency_ms": 815
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1141,
+   "output_tokens": 214,
+   "latency_ms": 615
+  }
+ ],
+ "analysis": {
+  "analysis": {
+   "summary": "The project digitises the tool‑lending process for the neighbourhood association Les Outils Partagés, providing a web‑based catalogue, reservation, loan and return management, automated reminders and GDPR compliance, within a €6,000 budget and a three‑month delivery window.",
+   "goals": [
+    "Replace the paper notebook with an online catalogue of tools.",
+    "Allow members to search, reserve and borrow tools through the system.",
+    "Enable volunteers and the manager to record hand‑overs, returns and tool conditions.",
+    "Automate email reminders for upcoming due dates and overdue loans.",
+    "Ensure GDPR compliance for members' personal data.",
+    "Deliver the first version within three months and under €6,000."
+   ],
+   "personas": [
+    {
+     "name": "Member",
+     "description": "A registered association member who can search for tools, make reservations and borrow up to three items at a time."
+    },
+    {
+     "name": "Volunteer",
+     "description": "A desk worker who records hand‑overs, returns, damages and updates tool availability."
+    },
+    {
+     "name": "Manager",
+     "description": "Responsible for maintaining the tool catalogue (add, edit, withdraw) and monitoring overall activity."
+    }
+   ],
+   "requirements": [
+    {
+     "id": "R-001",
+     "kind": "functional",
+     "title": "Tool catalogue search",
+     "description": "Members can search tools by name or category and see current availability.",
+     "section": "3 Functions > 3.1 Catalogue"
+    },
+    {
+     "id": "R-002",
+     "kind": "functional",
+     "title": "Catalogue maintenance",
+     "description": "The manager can add new tools, edit existing tool data, and withdraw tools from the catalogue.",
+     "section": "3 Functions > 3.1 Catalogue"
+    },
+    {
+     "id": "R-003",
+     "kind": "functional",
+     "title": "Tool data model",
+     "description": "Each tool record includes name, category, photo, condition and deposit amount.",
+     "section": "3 Functions > 3.1 Catalogue"
+    },
+    {
+     "id": "R-004",
+     "kind": "functional",
+     "title": "Reservation creation",
+     "description": "A member can reserve an available tool for a chosen start date.",
+     "section": "3 Functions > 3.2 Reservations"
+    },
+    {
+     "id": "R-005",
+     "kind": "functional",
+     "title": "Reservation limits",
+     "description": "A member may have at most three active loans or reservations at any time.",
+     "section": "3 Functions > 3.2 Reservations"
+    },
+    {
+     "id": "R-006",
+     "kind": "functional",
+     "title": "Automatic reservation cancellation",
+     "description": "Reservations not collected within 48 hours are cancelled automatically.",
+     "section": "3 Functions > 3.2 Reservations"
+    },
+    {
+     "id": "R-007",
+     "kind": "functional",
+     "title": "Loan recording",
+     "description": "Volunteers record the hand‑over of a tool to a member, creating a loan record.",
+     "section": "3 Functions > 3.3 Loans and returns"
+    },
+    {
+     "id": "R-008",
+     "kind": "functional",
+     "title": "Loan extension",
+     "description": "A loan may be extended once, provided no other member has a reservation for that tool.",
+     "section": "3 Functions > 3.3 Loans and returns"
+    },
+    {
+     "id": "R-009",
+     "kind": "functional",
+     "title": "Return processing",
+     "description": "Volunteers record the return of a tool; if damaged, the damage is logged and the tool becomes unavailable.",
+     "section": "3 Functions > 3.3 Loans and returns"
+    },
+    {
+     "id": "R-010",
+     "kind": "functional",
+     "title": "Email reminders",
+     "description": "The system sends an email 2 days before a loan’s due date and another email when a loan becomes overdue.",
+     "section": "3 Functions > 3.4 Reminders"
+    },
+    {
+     "id": "R-011",
+     "kind": "functional",
+     "title": "Penalty handling",
+     "description": "Late members must be penalised (details to be defined).",
+     "section": "3 Functions > 3.4 Reminders"
+    },
+    {
+     "id": "R-012",
+     "kind": "non_functional",
+     "title": "Page load performance",
+     "description": "All pages must load quickly, including on mobile devices.",
+     "section": "5 Quality and constraints"
+    },
+    {
+     "id": "R-013",
+     "kind": "non_functional",
+     "title": "GDPR compliance",
+     "description": "Members' personal data handling must comply with the GDPR.",
+     "section": "5 Quality and constraints"
+    },
+    {
+     "id": "R-014",
+     "kind": "constraint",
+     "title": "Budget constraint",
+     "description": "The total project budget is limited to 6,000 EUR.",
+     "section": "5 Quality and constraints"
+    },
+    {
+     "id": "R-015",
+     "kind": "constraint",
+     "title": "Delivery deadline",
+     "description": "The first version must be delivered within 3 months.",
+     "section": "5 Quality and constraints"
+    },
+    {
+     "id": "R-016",
+     "kind": "constraint",
+     "title": "Hosting location",
+     "description": "The site must be hosted within the European Union.",
+     "section": "5 Quality and constraints"
+    },
+    {
+     "id": "R-017",
+     "kind": "out_of_scope",
+     "title": "Exclude online payment",
+     "description": "Online payment of deposits is not part of the first version.",
+     "section": "6 Out of scope"
+    },
+    {
+     "id": "R-018",
+     "kind": "out_of_scope",
+     "title": "Exclude native mobile app",
+     "description": "A native mobile application is not part of the first version.",
+     "section": "6 Out of scope"
+    }
+   ],
+   "issues": [
+    {
+     "key": "Q1",
+     "kind": "ambiguity",
+     "problem": "The term “fast” for page load speed is not quantified.",
+     "question": "What maximum page load time (e.g., <2 seconds) is expected for desktop and mobile?",
+     "sections": [
+      "5 Quality and constraints"
+     ]
+    },
+    {
+     "key": "Q2",
+     "kind": "ambiguity",
+     "problem": "Penalty for late members is mentioned but not defined.",
+     "question": "What type of penalty (e.g., monetary fine, suspension) and how is it calculated?",
+     "sections": [
+      "3 Functions > 3.4 Reminders"
+     ]
+    },
+    {
+     "key": "Q3",
+     "kind": "gap",
+     "problem": "No description of user authentication and role management.",
+     "question": "How will members, volunteers, and the manager authenticate, and what permissions does each role have?",
+     "sections": [
+      "2 Users"
+     ]
+    },
+    {
+     "key": "Q4",
+     "kind": "gap",
+     "problem": "Missing details on data volume and expected concurrent users.",
+     "question": "What is the expected maximum number of simultaneous users and total data size for the catalogue?",
+     "sections": [
+      "1 Context"
+     ]
+    },
+    {
+     "key": "Q5",
+     "kind": "contradiction",
+     "problem": "Loan duration table (section '4 Loan rules') defines category‑specific durations, but section '3.3 Loans and returns' states a loan lasts 14 days generally.",
+     "question": "Should the generic 14‑day loan duration be overridden by the category‑specific values in the table?",
+     "sections": [
+      "3 Functions > 3.3 Loans and returns",
+      "4 Loan rules"
+     ]
+    },
+    {
+     "key": "Q6",
+     "kind": "ambiguity",
+     "problem": "Deposit amount is listed per tool (section '3.1 Catalogue') and also per category (section '4 Loan rules').",
+     "question": "Is the deposit amount fixed per category as in the table, or can it be overridden per individual tool?",
+     "sections": [
+      "3 Functions > 3.1 Catalogue",
+      "4 Loan rules"
+     ]
+    }
+   ],
+   "guidelines": [
+    "Requirements analysis > Ambiguities (requirements-analysis.md)",
+    "Requirements analysis > Missing information (requirements-analysis.md)",
+    "Requirements analysis > Functional and non-functional requirements (requirements-analysis.md)",
+    "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+   ],
+   "checklist": [
+    {
+     "passed": false,
+     "comment": "Not all specification needs are covered – loan duration rule, deposit per category, authentication, and user permissions are missing.",
+     "item": "coverage"
+    },
+    {
+     "passed": true,
+     "comment": "All stated requirements match the specification; no invented or distorted content.",
+     "item": "faithfulness"
+    },
+    {
+     "passed": true,
+     "comment": "Functional, non‑functional, constraint and out‑of‑scope tags are used correctly.",
+     "item": "classification"
+    },
+    {
+     "passed": true,
+     "comment": "No duplicate or mixed‑content requirements detected.",
+     "item": "atomicity"
+    },
+    {
+     "passed": false,
+     "comment": "Requirements Q5 and Q6 conflict with each other and with the specification.",
+     "item": "contradictions"
+    },
+    {
+     "passed": false,
+     "comment": "Missing information on loan duration, deposit rules, authentication, and user permissions.",
+     "item": "gaps"
+    }
+   ],
+   "iterations": 2
+  },
+  "clarifications": [
+   {
+    "key": "Q1",
+    "kind": "ambiguity",
+    "problem": "The term “fast” for page load speed is not quantified.",
+    "question": "What maximum page load time (e.g., <2 seconds) is expected for desktop and mobile?",
+    "sections": [
+     "5 Quality and constraints"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q2",
+    "kind": "ambiguity",
+    "problem": "Penalty for late members is mentioned but not defined.",
+    "question": "What type of penalty (e.g., monetary fine, suspension) and how is it calculated?",
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q3",
+    "kind": "gap",
+    "problem": "No description of user authentication and role management.",
+    "question": "How will members, volunteers, and the manager authenticate, and what permissions does each role have?",
+    "sections": [
+     "2 Users"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q4",
+    "kind": "gap",
+    "problem": "Missing details on data volume and expected concurrent users.",
+    "question": "What is the expected maximum number of simultaneous users and total data size for the catalogue?",
+    "sections": [
+     "1 Context"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q5",
+    "kind": "contradiction",
+    "problem": "Loan duration table (section '4 Loan rules') defines category‑specific durations, but section '3.3 Loans and returns' states a loan lasts 14 days generally.",
+    "question": "Should the generic 14‑day loan duration be overridden by the category‑specific values in the table?",
+    "sections": [
+     "3 Functions > 3.3 Loans and returns",
+     "4 Loan rules"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q6",
+    "kind": "ambiguity",
+    "problem": "Deposit amount is listed per tool (section '3.1 Catalogue') and also per category (section '4 Loan rules').",
+    "question": "Is the deposit amount fixed per category as in the table, or can it be overridden per individual tool?",
+    "sections": [
+     "3 Functions > 3.1 Catalogue",
+     "4 Loan rules"
+    ],
+    "answer": null
+   }
+  ]
+ },
+ "backlog": [
+  {
+   "id": "b61d2226-881e-4417-936f-b33a4208a708",
+   "key": "E1",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Catalogue Management",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Provides a searchable tool catalogue with full CRUD capabilities for managers and visibility of availability for members.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001",
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0c8d0728-808a-4496-a016-8c958d80a922",
+   "key": "E2",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Reservation Management",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Allows members to create reservations, enforces limits, and automatically cancels stale reservations.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004",
+     "R-005",
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "64ee37e2-c0dd-4670-8fcc-f78905d0562d",
+   "key": "E3",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Loan Management",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Handles hand‑over, extensions, returns, and damage logging for tool loans.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007",
+     "R-008",
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d50de723-52c9-4c5a-b106-7ecd56d1eec5",
+   "key": "E4",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Communication & Penalties",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Sends reminder emails and manages penalty processing for overdue loans.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010",
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5d3b551a-da37-41a5-9939-5cc140c040e7",
+   "key": "N1",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Performance Optimization",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Quality and constraints"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Implement front‑end and back‑end optimisations to meet page‑load performance expectations on desktop and mobile.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ec692e2c-30a4-47de-8962-5325b0301c08",
+   "key": "N2",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "GDPR Compliance",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Quality and constraints"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Design data‑handling, consent, and deletion processes to satisfy GDPR requirements for personal data.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5f95bc4e-90e4-43b5-8ff7-0cf75f92a3f9",
+   "key": "N3",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "EU Hosting Infrastructure",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Quality and constraints"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Provision hosting services located within the European Union and configure CI/CD pipelines for secure deployment.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0d45ddeb-2c7a-427d-b0d8-bb4affa6f821",
+   "key": "S1",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "search tools by name or category and view their current availability",
+    "title": "Search tools in the catalogue",
+    "points": 2,
+    "benefit": "I can quickly find a tool that fits my need and know if it is ready to be reserved",
+    "persona": "Member",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "simple filtering logic with a straightforward UI",
+    "priority_reason": "members cannot use the service without being able to find tools",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system displays a list of matching tools with their availability status",
+      "when": "they enter a tool name or select a category and submit the search",
+      "given": "the member is on the catalogue page",
+      "negative": false
+     },
+     {
+      "then": "the system shows a ‘no results found’ message and no tool rows are displayed",
+      "when": "the search is executed",
+      "given": "the member submits a search term that matches no tools",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Member, I want to search tools by name or category and view their current availability so that I can quickly find a tool that fits my need and know if it is ready to be reserved."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "60b191e8-f6eb-4701-bbdb-8297e34804ad",
+   "key": "S1.1",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create search endpoint that accepts name and category filters",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "4bd469f9-30fb-40ec-a6cd-3b0e67ecb24c",
+   "key": "S1.2",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement UI components for search input and results table",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ddd60a70-db11-4d64-98f9-da8105be91a9",
+   "key": "S1.3",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add availability flag to each tool record in the response",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "318d4b37-b9a5-4fad-b2d0-378b711d093d",
+   "key": "S1.4",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit tests for successful and empty result scenarios",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a992f116-b56e-416a-96af-015f811bf84a",
+   "key": "S2",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "add a new tool with all required data to the catalogue",
+    "title": "Add a new tool to the catalogue",
+    "points": 5,
+    "benefit": "the catalogue stays up‑to‑date and members can reserve the new tool",
+    "persona": "Manager",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "involves data model, file handling and validation rules",
+    "priority_reason": "catalogue must be maintainable by the manager",
+    "requirement_ids": [
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the new tool appears in the catalogue with the entered details and is searchable",
+      "when": "they fill all fields (name, category, photo, condition, deposit) and submit",
+      "given": "the manager is on the ‘add tool’ form",
+      "negative": false
+     },
+     {
+      "then": "the system displays a validation error and does not create the tool record",
+      "when": "they attempt to submit the form",
+      "given": "the manager leaves a required field empty or uploads an invalid photo",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Manager, I want to add a new tool with all required data to the catalogue so that the catalogue stays up‑to‑date and members can reserve the new tool."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0bc6aa52-47e3-4832-9504-e0a16a72c43f",
+   "key": "S2.1",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design database schema for tool records including required attributes",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "029bfd1a-84f8-4e70-974b-1f1140353d8f",
+   "key": "S2.2",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Build API endpoint for creating a tool with validation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d5183c72-8ea2-48f7-9647-cf807eedda07",
+   "key": "S2.3",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create UI form with input fields and photo upload",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d10687a5-086c-4f31-b056-f9cbdbaad079",
+   "key": "S2.4",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement client‑side and server‑side validation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d8f81bda-cf28-4d85-88db-689b4a1dae5f",
+   "key": "S2.5",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add automated tests for successful creation and validation failures",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002",
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "63563ada-b6ba-4430-8c66-0d254ee56935",
+   "key": "S3",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "modify tool details or withdraw a tool from the catalogue",
+    "title": "Edit or withdraw an existing tool",
+    "points": 5,
+    "benefit": "the information stays accurate and unavailable tools are not shown to members",
+    "persona": "Manager",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "requires permission checks and conditional business rule for withdrawal",
+    "priority_reason": "important for data accuracy, but a temporary manual workaround exists",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the tool record is updated and the new data is visible in searches",
+      "when": "they change any editable field and save",
+      "given": "the manager selects a tool from the catalogue list",
+      "negative": false
+     },
+     {
+      "then": "the system shows an error preventing withdrawal and the tool remains active",
+      "when": "they attempt to set its status to withdrawn",
+      "given": "the manager chooses to withdraw a tool that is currently loaned out",
+      "negative": true
+     },
+     {
+      "then": "the tool no longer appears in member search results",
+      "when": "they mark it as withdrawn and confirm",
+      "given": "the manager selects a tool that is not loaned",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Manager, I want to modify tool details or withdraw a tool from the catalogue so that the information stays accurate and unavailable tools are not shown to members."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fab3f164-ca24-426c-83e0-d976e170e1bc",
+   "key": "S3.1",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add edit and withdraw actions to the catalogue UI",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "97796d23-94fb-44c4-8a0b-cda60cd6069e",
+   "key": "S3.2",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create API endpoints for updating and deactivating tools",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1e2cd6d3-eb22-4886-9393-37798ab52035",
+   "key": "S3.3",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Check loan status before allowing withdrawal",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1c03901e-281d-40a7-9770-6d9735052404",
+   "key": "S3.4",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Refresh search index after changes",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c17125dc-3d8d-4115-a4e4-bff28a958d74",
+   "key": "S3.5",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write integration tests for edit and withdraw flows",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Catalogue"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "812a6d9d-39dc-4079-8e3a-9ba83c34e55d",
+   "key": "S4",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "reserve an available tool for a chosen start date",
+    "title": "Create a reservation for an available tool",
+    "points": 3,
+    "benefit": "I am sure the tool will be held for me",
+    "persona": "Member",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Straightforward CRUD with a single availability check",
+    "priority_reason": "Core functionality required for the service",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system creates a reservation and shows a confirmation with the chosen date",
+      "when": "they select a tool that is marked as available and choose a start date",
+      "given": "the member is logged in and views the catalogue",
+      "negative": false
+     },
+     {
+      "then": "the system displays an error message and no reservation is created",
+      "when": "they try to reserve a tool that is already reserved for the chosen date",
+      "given": "the member is logged in and views the catalogue",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Member, I want to reserve an available tool for a chosen start date so that I am sure the tool will be held for me."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8cab32b7-ccdd-4adf-aa1f-39c8ddb856fe",
+   "key": "S4.1",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement API endpoint to check tool availability for a date",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1f7c7bec-d59d-4237-a70f-2af0f115390a",
+   "key": "S4.2",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create UI flow for selecting tool and start date",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6d113b7a-9bf0-4771-ae1f-054ac1ac2938",
+   "key": "S4.3",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Persist reservation record with member ID and start date",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e8e3acc2-2a89-4ee2-84d3-7c1c36d56415",
+   "key": "S4.4",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Return confirmation or error message to the UI",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bf8ee920-67eb-4ee5-a78d-43207233398d",
+   "key": "S5",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "maintain no more than three active loans or reservations at any time",
+    "title": "Enforce maximum of three active loans or reservations per member",
+    "points": 5,
+    "benefit": "I avoid overbooking and can manage my commitments",
+    "persona": "Member",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Requires counting across two entities and enforcing a business rule",
+    "priority_reason": "Prevents misuse of the tool pool",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system accepts the reservation and shows a confirmation",
+      "when": "they create a third reservation",
+      "given": "the member has two active reservations",
+      "negative": false
+     },
+     {
+      "then": "the system rejects the request with a clear message and no new reservation is created",
+      "when": "they attempt to create another reservation",
+      "given": "the member already has three active loans or reservations",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Member, I want to maintain no more than three active loans or reservations at any time so that I avoid overbooking and can manage my commitments."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8c9bdeed-c604-43c9-a57b-80bd3d7498f7",
+   "key": "S5.1",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add query to count member's active loans and reservations",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1f3d07f5-2d18-4784-b759-9f74a45bc777",
+   "key": "S5.2",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Validate count before creating a new reservation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7fa36812-04ff-45fa-afae-285714f3f9fd",
+   "key": "S5.3",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Return appropriate success or error response",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f4045a9e-1c01-4584-9beb-7530f71ef683",
+   "key": "S5.4",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Update UI to display limit warning when count reaches three",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "336613ed-b633-4ca3-b5e7-2dcc7935306f",
+   "key": "S6",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "receive automatic cancellation of uncollected reservations after 48 hours",
+    "title": "Automatically cancel reservations not collected within 48 hours",
+    "points": 5,
+    "benefit": "I know my reservation status is up‑to‑date and I am not penalised for a missed pick‑up",
+    "persona": "Member",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Involves background processing and notification handling",
+    "priority_reason": "Improves data accuracy but a manual cleanup could work temporarily",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system changes the reservation status to cancelled and notifies the member",
+      "when": "48 hours elapse without the member marking the tool as collected",
+      "given": "a reservation has been created and the start date has passed",
+      "negative": false
+     },
+     {
+      "then": "the system rejects the action and informs the member that the reservation no longer exists",
+      "when": "the member later attempts to mark it as collected",
+      "given": "a reservation is cancelled automatically",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Member, I want to receive automatic cancellation of uncollected reservations after 48 hours so that I know my reservation status is up‑to‑date and I am not penalised for a missed pick‑up."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2f9a4098-6273-491e-9aab-3822be0235a4",
+   "key": "S6.1",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create scheduled job to scan reservations older than 48 hours",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e4a25a95-b14e-4999-949f-5437f5548ce6",
+   "key": "S6.2",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Update reservation status to cancelled",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "abd3fab3-4454-47ea-bc27-539343f6e25f",
+   "key": "S6.3",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Send cancellation email/notification to the member",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a34fed43-9b92-4d6d-9ac1-fd988ba9e200",
+   "key": "S6.4",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Prevent further actions on cancelled reservations",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Reservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "abc3a4dd-c89b-4500-ba5a-06e592b31832",
+   "key": "S7",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "record the hand‑over of a tool to a member",
+    "title": "Record hand‑over of a tool",
+    "points": 3,
+    "benefit": "a loan record is created and the tool is marked as unavailable for other members",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "simple form handling with basic validation",
+    "priority_reason": "without loan records the lending process cannot be tracked",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "a new loan record is created with the current date and the tool status changes to loaned",
+      "when": "the volunteer selects the tool, chooses the member and confirms the hand‑over",
+      "given": "the volunteer is logged into the system and the tool is listed as available",
+      "negative": false
+     },
+     {
+      "then": "the system shows an error message and no new loan record is created",
+      "when": "the volunteer confirms the hand‑over",
+      "given": "the volunteer attempts to record a hand‑over for a tool that is already loaned",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Volunteer, I want to record the hand‑over of a tool to a member so that a loan record is created and the tool is marked as unavailable for other members."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fa45dfb3-518d-4aae-846f-32be89264118",
+   "key": "S7.1",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design loan record database schema",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ba06c8b3-6c3f-46e2-b6b0-73efbc88ed1a",
+   "key": "S7.2",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement hand‑over UI for volunteers",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b4c8bd57-8c9a-4370-9e6f-098136738611",
+   "key": "S7.3",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add validation to prevent hand‑over of already loaned tools",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "44493fe4-147b-463a-9f77-e7784a92b4b2",
+   "key": "S7.4",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create audit log entry for each hand‑over",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5a3ccba5-6778-47d4-8e6d-6b20f9a3d9e4",
+   "key": "S8",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "request an extension of my loan once",
+    "title": "Request loan extension",
+    "points": 5,
+    "benefit": "I can keep the tool longer when I need more time",
+    "persona": "Member",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "requires checking reservations and enforcing business rule",
+    "priority_reason": "extensions improve member satisfaction but a workaround exists by returning and re‑borrowing",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the loan end date is moved forward by the allowed extension period and the system records the extension",
+      "when": "the member clicks the ‘extend loan’ button and confirms",
+      "given": "the member is logged in and has an active loan that has not been extended yet",
+      "negative": false
+     },
+     {
+      "then": "the system displays a message that the extension is not possible and the original return date remains unchanged",
+      "when": "the first member tries to extend the loan",
+      "given": "another member has a pending reservation for the same tool",
+      "negative": true
+     },
+     {
+      "then": "the system shows an error that no further extensions are allowed",
+      "when": "the member attempts a second extension",
+      "given": "the member has already extended this loan once",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Member, I want to request an extension of my loan once so that I can keep the tool longer when I need more time."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0e4ef857-ebc3-4380-9060-fb31778faddf",
+   "key": "S8.1",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add extension flag to loan records",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "98d01092-4bb8-4633-b0d2-d2fe69cf705b",
+   "key": "S8.2",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create UI for extension request",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "91b7ced3-7faf-44ff-9e59-318a5bd133d1",
+   "key": "S8.3",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Check for conflicting reservations before allowing extension",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "84cac971-eef2-41c6-bef6-b1faf3559b38",
+   "key": "S8.4",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Enforce single‑extension rule",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "dd7d501a-3ebb-4b1b-89eb-5d8241bed5ae",
+   "key": "S9",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "process the return of a tool and log any damage",
+    "title": "Process tool return and log damage",
+    "points": 5,
+    "benefit": "the inventory reflects the tool’s condition and availability for future loans",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "involves multiple state changes and damage logging",
+    "priority_reason": "accurate inventory is essential for safe tool lending",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the loan record is closed, the tool status changes to available and no damage note is created",
+      "when": "the volunteer selects the loan, confirms the return and indicates no damage",
+      "given": "the volunteer is logged in and the tool is currently marked as loaned",
+      "negative": false
+     },
+     {
+      "then": "the loan record is closed, a damage report is attached to the tool and the tool status changes to unavailable",
+      "when": "the volunteer confirms the return",
+      "given": "the volunteer selects the loan and marks the tool as damaged",
+      "negative": false
+     },
+     {
+      "then": "the system shows an error and no changes are made to any records",
+      "when": "the volunteer confirms the action",
+      "given": "the volunteer tries to process a return for a tool that is not currently loaned",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Volunteer, I want to process the return of a tool and log any damage so that the inventory reflects the tool’s condition and availability for future loans."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fa8918c0-b584-4ced-9378-abdef0eca80d",
+   "key": "S9.1",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add return processing screen for volunteers",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "78f386ef-d20f-4ede-90bd-bd2e441e7979",
+   "key": "S9.2",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement damage flag and description field",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6ad6df45-3c59-41c5-ba99-c96eeb7aca03",
+   "key": "S9.3",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Update tool status logic based on damage outcome",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a18e3759-ebf2-4979-baf3-669afef4600f",
+   "key": "S9.4",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create audit entry for each return",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Loans and returns"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1e295acb-c509-4489-b997-02ff6d611296",
+   "key": "S10",
+   "parent_key": "E4",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "receive reminder emails for upcoming and overdue loans",
+    "title": "Send reminder emails to members",
+    "points": 3,
+    "benefit": "I am aware of due dates and can return items on time",
+    "persona": "Member",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Simple scheduling and email generation, no complex business rules",
+    "priority_reason": "Without reminders members will frequently miss due dates",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the member receives an email reminder about the upcoming due date",
+      "when": "the system processes scheduled notifications",
+      "given": "a loan is due in two days",
+      "negative": false
+     },
+     {
+      "then": "the member receives an email indicating the loan is overdue",
+      "when": "the system processes overdue notifications",
+      "given": "a loan has passed its due date",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Member, I want to receive reminder emails for upcoming and overdue loans so that I am aware of due dates and can return items on time."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b2ba1675-b7e5-40c1-a3ba-17f8f89e2fe4",
+   "key": "S10.1",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement scheduler to run daily",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b0bedddc-28aa-4138-b057-06d63d3e7946",
+   "key": "S10.2",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Query loans with due date = today + 2 days",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7ca9042b-1e1b-43c8-b67e-1c43f81b327d",
+   "key": "S10.3",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Generate email content for upcoming due date",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "35cb077b-f0d7-4277-a194-b53d0777b097",
+   "key": "S10.4",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Query loans where due date < today and not yet returned",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7fc438e1-1a1e-4a31-9d21-fd24ab2f5c16",
+   "key": "S10.5",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Generate email content for overdue loans and send",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5e1bd385-cbdd-41f1-b83b-79bee2095b03",
+   "key": "S11",
+   "parent_key": "E4",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "apply penalties to members with overdue loans",
+    "title": "Apply penalties for overdue loans",
+    "points": 5,
+    "benefit": "members are discouraged from returning items late",
+    "persona": "Manager",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Involves business rules, duplicate‑check logic and audit logging",
+    "priority_reason": "Penalties enforce policy but the system can operate temporarily without them",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system records a penalty for that member and notifies the manager",
+      "when": "the penalty processing job runs",
+      "given": "a member has an overdue loan and no active penalty",
+      "negative": false
+     },
+     {
+      "then": "the system does not create a duplicate penalty and logs that the penalty already exists",
+      "when": "the penalty processing job runs",
+      "given": "a member already has an active penalty for the same overdue loan",
+      "negative": true
+     },
+     {
+      "then": "no penalty is created for the member",
+      "when": "the penalty processing job runs",
+      "given": "a loan is not overdue",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Manager, I want to apply penalties to members with overdue loans so that members are discouraged from returning items late."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "116d23e1-ea6d-42a9-9c7e-d8557f14bade",
+   "key": "S11.1",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Identify overdue loans without existing penalties",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "01166196-8015-4deb-9ffe-f0452e61a35b",
+   "key": "S11.2",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Define penalty rules (e.g., amount, duration)",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "339e854c-7f0e-4757-ab79-a2ce265df304",
+   "key": "S11.3",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create penalty records linked to member and loan",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "60467590-3080-4cfd-85b1-dc583e7e7fd6",
+   "key": "S11.4",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Send notification email to manager with penalty details",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e1008bb3-d14d-4107-9c45-3391fa795ec2",
+   "key": "S11.5",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Log processing outcome for audit",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reminders"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  }
+ ]
+}

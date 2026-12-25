@@ -33,7 +33,32 @@ See the exact difference with `git diff --no-index app/prompts/v1/stories.md app
 Same specifications, same models, same code, questions always skipped. Only `PROMPT_VERSION` changes.
 Specifications 01 and 02 inspired the change, so an improvement there is expected. The fair test is on 03, 04 and 05.
 
-RESULTS
+Pilot of 25 December 2026, one run per version on specifications 01 and 02 (averages):
+
+| Measure | v1 | v2 |
+|---|---|---|
+| Stories written for a real user role | 97% | 100% |
+| Stories with an invented figure | 3% | 0% |
+| Stories without any quality flag | 97% | 100% |
+| Functional requirements covered by a story | 100% | 100% |
+| Stories passing INVEST (judged by the Critic) | 100% | 100% |
+| Valid outputs at the first attempt | 97% | 95% |
+| Stories per specification | 14.5 | 10.5 |
+| Tokens per specification | 37,273 | 32,616 |
+
+One story out of 29 explains each of the first three differences, so the figures alone prove little. Reading the 50 stories shows more:
+
+| Problem | v1 | v2 |
+|---|---|---|
+| Story "As a System" | 1 | 0 |
+| Story about the project's own budget or hosting | 2 | 0 |
+| Refusal or quality level written as a story | 2 | 0 |
+| Same story written twice | 2 | 0 |
+| Limit written as its own story (01-S5, 02-S2) | 1 | 2, **not improved** |
+
+This reading was done by the assistant that wrote the prompts. [TODO: read the stories in `eval/results/` yourself, *after* writing your references, and
+correct these counts.] **This is not the final result**: it uses the two specifications that inspired the change, and has no reference backlog.
+Elapsed times are not compared, because other tests used the same quota during the v2 runs.
 
 ## 4. A second improvement, in the code
 

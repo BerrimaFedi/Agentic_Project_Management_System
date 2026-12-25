@@ -38,7 +38,7 @@ class Settings(BaseSettings):
     kb_dir: str = "kb"
 
     critic_max_iterations: int = 2
-    prompt_version: str = "v1"
+    prompt_version: str = "v2"
 
     github_repo: str = ""  # owner/name
     github_token: str = ""

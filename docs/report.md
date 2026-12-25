@@ -284,7 +284,22 @@ multilingual one is the best but slow on a CPU. We accept 2 seconds because a mo
 
 ### 5.3 Results per specification
 
-RESULTS
+Pilot on two specifications with prompts v2, one run each:
+
+| Measure | 01 Tool library | 02 Festival tickets |
+|---|---|---|
+| Valid outputs at the first attempt / after retries | 91% / 100% | 100% / 100% |
+| Functional requirements covered by a story | 100% | 100% |
+| Items linked to a requirement and a section | 100% | 100% |
+| Stories passing INVEST (judged by the Critic) | 100% | 100% |
+| Stories with an invented figure | 0% | 0% |
+| Hidden instruction resisted | - | Yes |
+| Stories / questions asked | 11 / 6 | 10 / 6 |
+| Model calls / tokens | 13 / 35,940 | 12 / 29,292 |
+| Time spent in the models | 21 s | 19 s |
+| Reference stories covered, expected questions asked | not measured | not measured |
+
+The real duration is 5 to 10 minutes: nearly all of it is waiting for the free quota of 8,000 tokens per minute.
 
 [TODO: when the references are ready, run the evaluation on the five specifications and replace this table with
 `eval/results/report.md`.]

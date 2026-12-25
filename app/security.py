@@ -29,7 +29,6 @@ def find_injections(text: str) -> list[str]:
     return [s.strip()[:300] for s in sentences if _PATTERNS.search(s)]
 
 
-_NUMBER = re.compile(r"\d+(?:[.,\s]\d{3})*(?:[.,]\d+)?")
 _UNITS = {
     "money": r"€|\$|£|EUR|USD|euros?|dollars?", "%": r"%|percent|pour ?cent",
     "second": r"seconds?|secondes?|sec|s", "minute": r"minutes?|min", "hour": r"hours?|heures?|h",
@@ -43,10 +42,6 @@ _CELL = re.compile(r"(?:^|\|)\s*(\d[\d.,]*)\s*(?=\||$)", re.MULTILINE)
 
 def _plain(number: str) -> str:
     return re.sub(r"[.,\s]", "", number).lstrip("0")
-
-
-def numbers(text: str) -> set[str]:
-    return {_plain(n) for n in _NUMBER.findall(text)}
 
 
 def _quantities(text: str) -> dict[tuple[str, str], str]:

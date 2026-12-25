@@ -41,7 +41,7 @@
 | MEM-5 | S | Working | `test_memories_are_listed_and_deleted_by_their_owner_only` | Live: saved in one conversation, listed from another, deleted |
 | LOG-1 | M | Working | `test_interactions_have_ids_and_are_append_only` | Live |
 | LOG-2 | M | Working | `test_feedback_on_message_item_and_analysis` | Live (one test vote through the API) |
-| LOG-3 | S | **Partial** | `eval/learning.py`, prompts v2, `docs/learning-loop.md` | Pilot on two specifications. Final comparison waits for the hand-written references; no real user feedback yet |
+| LOG-3 | S | **Partial** | `eval/learning.py`, prompts v2, `docs/learning-loop.md` | Pilot on two specifications: v2 is better and is now the default. Final comparison waits for the hand-written references; no real user feedback yet |
 | OBS-1 | M | Working | none automated | Live: traces with user, session, model calls, tokens and retrievals seen in Langfuse |
 | OBS-2 | M | Working | `test_logs_are_json_with_ids_and_without_secrets` | Live |
 | OBS-3 | S | Working | `test_metrics_are_measured_per_user` | Live |
