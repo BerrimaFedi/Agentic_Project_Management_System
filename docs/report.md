@@ -336,8 +336,7 @@ team's past velocity.
 ## 9. Declaration of AI tool use
 
 This project was produced with the help of an AI coding assistant, Claude Code (Anthropic, model Claude Opus 5.6). It was used for the plan, most of the source code, the tests,
-the knowledge-base texts, the evaluation specifications and scripts, and the draft of this report and of the defence documents. Commits made with the
-assistant carry the line "Co-Authored-By: Claude".
+the knowledge-base texts, the evaluation specifications and scripts, and the draft of this report and of the defence documents.
 
 The system itself calls language models at run time: gpt-oss-120b and gpt-oss-20b, hosted by Groq (qwen3.8-27b was tried and
 replaced).
