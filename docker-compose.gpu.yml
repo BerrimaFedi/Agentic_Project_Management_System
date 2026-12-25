@@ -1,0 +1,11 @@
+# Optional: gives Ollama an NVIDIA graphics card. To use it, set in .env:
+# COMPOSE_FILE=docker-compose.yml,docker-compose.gpu.yml
+# COMPOSE_PATH_SEPARATOR=,
+services:
+  ollama:
+    gpus: all
+    environment:
+      # Smaller working memory, so that a 4B model fits on a 4 GB card. Split between card and processor, it was 100 times slower.
+      OLLAMA_FLASH_ATTENTION: "1"
+      OLLAMA_KV_CACHE_TYPE: q8_0
+      OLLAMA_NUM_PARALLEL: "1"

@@ -178,6 +178,26 @@ async def test_item_without_requirement_is_left_out(client, model):
     assert "Set up hosting" in titles and "Unlinked" not in titles
 
 
+async def test_forgotten_requirements_are_placed(client, model):
+    """Seen with a small local model: it forgot the same requirements three times and the run failed."""
+    def plan(text):
+        out = fake_model.plan(text)
+        out["epics"] = out["epics"][:1]
+        return out
+
+    def place(text):
+        ids = [line.split()[0] for line in text.splitlines() if line.startswith("R-")]
+        return {"placements": [{"requirement_id": i, "epic_number": 1} for i in ids]}
+
+    model.script.update(PlanOut=plan, PlacementOut=[{"placements": []}, place])
+    items = await client.ready_backlog()
+    epic = next(i for i in items if i["type"] == "epic")
+    needed = {r["id"] for r in (await client.get(f"/projects/{client.project}/analysis"))["analysis"]["requirements"]
+              if r["kind"] == "functional"}
+    assert len(needed) > 1 and set(epic["data"]["requirement_ids"]) == needed
+    assert [kind for kind, _ in model.calls].count("PlacementOut") == 2
+
+
 async def test_false_claims_never_reach_the_user(client, model):
     """Seen with a real model: it answered 'Saved' and 'Done' without calling any tool."""
     model.script["chat"] = lambda messages: AIMessage("Saved: two-week sprints.\n\nSources: 9 Invented")

@@ -146,6 +146,15 @@ class PlanOut(BaseModel):
     spikes: list[SpikeOut]
 
 
+class Placement(BaseModel):
+    requirement_id: str
+    epic_number: int
+
+
+class PlacementOut(BaseModel):
+    placements: list[Placement]
+
+
 class Criterion(BaseModel):
     given: str = Field(min_length=3)
     when: str = Field(min_length=3)

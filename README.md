@@ -54,7 +54,16 @@ MODEL_BACKLOG=qwen3:4b
 MODEL_FALLBACKS=
 ```
 
-Then `docker compose up -d` and `docker compose exec ollama ollama pull qwen3:4b`.
+Then `docker compose up -d` and `docker compose exec ollama ollama pull qwen3:4b` (2.5 GB). If the download stops, run it again: it resumes.
+
+With an NVIDIA card, add these two lines to `.env`. On a 4 GB card we measured 33 tokens per second, against 5 on the processor alone:
+
+```
+COMPOSE_FILE=docker-compose.yml,docker-compose.gpu.yml
+COMPOSE_PATH_SEPARATOR=,
+```
+
+`docker compose exec ollama ollama ps` must show `100% GPU`. A model split between the card and the processor was 100 times slower.
 
 ## GitHub token
 

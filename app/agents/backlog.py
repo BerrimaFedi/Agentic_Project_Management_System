@@ -8,6 +8,7 @@ from app.agents.schemas import (
     EpicOut,
     Item,
     ItemData,
+    PlacementOut,
     PlanOut,
     Requirement,
     SpikeOut,
@@ -15,7 +16,7 @@ from app.agents.schemas import (
     StoryOut,
 )
 from app.interactions import record
-from app.llm import structured
+from app.llm import InvalidOutput, structured
 from app.logs import log
 from app.prompts import prompt
 from app.security import fence
@@ -38,6 +39,22 @@ def _unknown(ids: list[str], allowed: set[str], where: str) -> list[str]:
     return [f"{where}: requirement id '{i}' does not exist here" for i in ids if i not in allowed]
 
 
+async def _place_forgotten(draft: PlanOut, missing: list[Requirement], language: str) -> PlanOut:
+    """A small model may forget the same requirements at every attempt. Asking only where they belong is easier."""
+    def check(o: PlacementOut) -> list[str]:
+        good = {p.requirement_id for p in o.placements if 1 <= p.epic_number <= len(draft.epics)}
+        return [f"{r.id} needs an epic_number from 1 to {len(draft.epics)}" for r in missing if r.id not in good]
+
+    epics = "\n".join(f"{n}. {e.title}: {e.description}" for n, e in enumerate(draft.epics, 1))
+    out = await structured("backlog", PlacementOut, prompt("placement", language),
+                           fence(f"Epics:\n{epics}\n\nRequirements to place:\n{_requirements_text(missing)}"), check=check)
+    epic_of = {p.requirement_id: p.epic_number for p in out.placements if 1 <= p.epic_number <= len(draft.epics)}
+    for r in missing:
+        draft.epics[epic_of[r.id] - 1].requirement_ids.append(r.id)
+    log("forgotten_requirements_placed", count=len(missing))
+    return draft
+
+
 async def plan(analysis: Analysis, answers: list[tuple[str, str]], open_questions: list[str], facts: list[str],
                language: str) -> list[Item]:
     """Epics, enablers and spikes. Every functional requirement must land in an epic."""
@@ -45,20 +62,32 @@ async def plan(analysis: Analysis, answers: list[tuple[str, str]], open_question
     allowed, functional = {r.id for r in usable}, {r.id for r in usable if r.kind == "functional"}
     guide = await retrieve_guidelines("epics grouping stories", "technical enabler", "spike for an unknown", per_query=1)
 
+    drafts: list[PlanOut] = []  # the last plan whose only fault is to forget requirements
+
+    def forgotten(o: PlanOut) -> list[str]:
+        return sorted(functional - {i for e in o.epics for i in e.requirement_ids})
+
     def check(o: PlanOut) -> list[str]:
-        covered = {i for e in o.epics for i in e.requirement_ids}
         planned: list[EpicOut | SpikeOut] = [*o.epics, *o.enablers, *o.spikes]
         errors = [e for x in planned for e in _unknown(x.requirement_ids, allowed, x.title)]
         errors += [f"epic '{e.title}' has no requirement_ids" for e in o.epics if not e.requirement_ids]
-        return errors + [f"{i} is not covered by any epic" for i in sorted(functional - covered)]
+        if not errors:
+            drafts[:] = [o]
+        return errors + [f"{i} is not covered by any epic" for i in forgotten(o)]
 
     questions = "\n".join(f"- {q}" for q in open_questions) or "none"
     excluded = "\n".join(f"- {r.title}" for r in analysis.requirements if r.kind == "out_of_scope") or "none"
-    out = await structured(
-        "backlog", PlanOut, prompt("epics", language),
-        f"Guidelines:\n{guide.text}\n\n" + fence(
-            f"{_context(analysis, answers, facts)}\n\nRequirements:\n{_requirements_text(usable)}\n\n"
-            f"Out of scope:\n{excluded}\n\nQuestions still open:\n{questions}"), check=check)
+    try:
+        out = await structured(
+            "backlog", PlanOut, prompt("epics", language),
+            f"Guidelines:\n{guide.text}\n\n" + fence(
+                f"{_context(analysis, answers, facts)}\n\nRequirements:\n{_requirements_text(usable)}\n\n"
+                f"Out of scope:\n{excluded}\n\nQuestions still open:\n{questions}"), check=check)
+    except InvalidOutput:
+        if not drafts:
+            raise
+        missing = forgotten(drafts[0])
+        out = await _place_forgotten(drafts[0], [r for r in usable if r.id in missing], language)
     # Every item must be traceable (BKL-3). An optional item linked to nothing is left out, not worth failing the run.
     optional: list[EpicOut | SpikeOut] = [*out.enablers, *out.spikes]
     unlinked = [x.title for x in optional if not x.requirement_ids]
