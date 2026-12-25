@@ -26,10 +26,10 @@
 | BKL-6 | S | Working | `test_failing_story_is_rewritten_once_then_flagged`, `test_definition_of_ready`, `test_rules_invented_by_the_model_are_flagged` | Live. The INVEST judge is lenient |
 | BKL-7 | S | Working | `test_split_and_merge_in_chat`, `test_approve_reject_edit` | Live: split and merge done by the real model |
 | BKL-8 | C | Missing | - | Phase E, only after everything above works |
-| TKT-1 | M | **Partial** | `test_approved_tickets_are_created_with_parents` (simulated MCP server) | **No real ticket created yet**: needs a test repository, a token and an approval |
-| TKT-2 | M | Working | `test_nothing_is_written_before_approval`, `test_published_content_is_what_was_previewed` | Preview seen live and cancelled |
-| TKT-3 | S | Working | `test_publishing_again_updates_without_duplicates`, `test_ticket_created_before_a_crash_is_found_again` | Simulated server only, as TKT-1 |
-| TKT-4 | S | Working | `test_mapping_is_configurable` | Simulated server only, as TKT-1 |
+| TKT-1 | M | Working | `test_approved_tickets_are_created_with_parents` | Live on 25 December 2026: [issues 1 to 3](https://github.com/BerrimaFedi/Agentic_Project_Management_System/issues?q=is%3Aissue), created after approval |
+| TKT-2 | M | Working | `test_nothing_is_written_before_approval`, `test_published_content_is_what_was_previewed` | Live: one preview cancelled, two approved |
+| TKT-3 | S | Working | `test_publishing_again_updates_without_duplicates`, `test_ticket_created_before_a_crash_is_found_again` | Live: [issue 2](https://github.com/BerrimaFedi/Agentic_Project_Management_System/issues/2) renamed, no duplicate; publication resumed after an error |
+| TKT-4 | S | Working | `test_mapping_is_configurable` | Live with the default mapping; changes tested on the simulated server |
 | TKT-5 | C | Missing | - | Bonus, not attempted |
 | UI-1 | M | Working | `test_chat_streams_tokens_then_message` | Live, checked in a browser |
 | UI-2 | M | Working | `test_approve_reject_edit` | Live, checked in a browser |

@@ -198,8 +198,12 @@ reference. If the application stops between the creation and the saving, the nex
 
 Field mapping (labels, issue types, points, parent links) can be changed for each project.
 
-[TODO: add the date, repository and a screenshot of the first real publication. So far publication has been tested with a simulated
-MCP server only.]
+The first real publication took place on 25 December 2026 in the project's own repository (https://github.com/BerrimaFedi/Agentic_Project_Management_System/issues). It revealed a rule that our
+simulated server did not have: GitHub refuses a child issue whose label does not exist. The first ticket was created, the second was refused, and the system
+reported exactly that. It now creates the missing labels of the approved preview first, and the simulated server applies the same rule. The next publication created only
+the two missing tickets, and a renamed story updated its ticket without a duplicate.
+
+[TODO: insert a screenshot of the preview and of the issues.]
 
 ### 4.7 Memory
 

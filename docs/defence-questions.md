@@ -79,7 +79,7 @@ The preview is stored in the state and exactly that list is published. Test: `te
 The ticket number is saved after each creation and the content has a hash: no change, no update. If the program stops just after a creation, the ticket is found through the reference in its text. Test: `test_ticket_created_before_a_crash_is_found_again`.
 
 **23. What does MCP bring compared with the GitHub API?**
-A standard way to describe tools: the server can be replaced with few changes. The cost is one more process. We load only three of its tools.
+A standard way to describe tools: the server can be replaced with few changes. The cost is one more process. We load only the five tools we need, out of dozens.
 
 ## Security and memory
 

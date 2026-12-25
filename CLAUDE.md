@@ -32,7 +32,7 @@ Detail and proofs: `docs/requirements-status.md`.
 
 | Step | State |
 |---|---|
-| Phase A (mandatory) | Built and tested. TKT-1 waits for one real publication (needs GITHUB_REPO, GITHUB_TOKEN and approval) |
+| Phase A (mandatory) | Built, tested, and proven live, including a real publication |
 | Phase B (recommended) | Built and tested |
 | Phase C (evaluation) | Scripts ready, pilot done on 01 and 02. Waits for the hand-written references |
 | Phase D (documents) | Drafts in `docs/`, with [TODO] marks for the student |

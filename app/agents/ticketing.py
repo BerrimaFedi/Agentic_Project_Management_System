@@ -150,7 +150,7 @@ def parse_issue(text: str) -> tuple[int, str]:
 
 
 class _GitHub:
-    """The three MCP tools this app may use, limited to the configured repository."""
+    """The few MCP tools this app may use, limited to the configured repository."""
 
     def __init__(self, tools: list[BaseTool], owner: str, repo: str) -> None:
         self._tools = {t.name: t for t in tools}
@@ -168,6 +168,24 @@ class _GitHub:
         data = json.loads(answer)
         found = data.get("labels", []) if isinstance(data, dict) else data
         return [label["name"] if isinstance(label, dict) else str(label) for label in found]
+
+    async def ensure_labels(self, wanted: set[str]) -> None:
+        """Create the missing labels of the approved preview. GitHub refuses a sub-issue whose label does not exist."""
+        known: set[str] = set()
+        cursor: str | None = None
+        while True:
+            page = json.loads(_text(await self._tools["list_label"].ainvoke(
+                {**self._target, "perPage": 100, **({"after": cursor} if cursor else {})})))
+            known |= {label["name"].lower() for label in page.get("labels") or []}
+            info = page.get("pageInfo") or {}
+            cursor = info.get("endCursor")
+            if not info.get("hasNextPage") or not cursor:
+                break
+        for name in sorted(n for n in wanted if n.lower() not in known):
+            await record("tool_call", tool="github.label_write", arguments={"method": "create", "name": name})
+            answer = _text(await self._tools["label_write"].ainvoke(
+                {**self._target, "method": "create", "name": name, "color": "c5def5"}))
+            await record("tool_result", tool="github.label_write", result=answer[:500])
 
     async def existing(self) -> dict[str, tuple[int, str]]:
         """Tickets already in the repository, by reference. Finds one created just before a crash."""
@@ -203,6 +221,7 @@ async def publish(tickets: list[Ticket], done: Callable[[Ticket, int, str], None
         github = _GitHub(await load_mcp_tools(session), owner, repo)
         try:
             existing = await github.existing() if any(t.action == "create" for t in tickets) else {}
+            await github.ensure_labels({label for t in tickets for label in t.labels})
             for ticket in tickets:
                 result = await _apply(github, ticket, mapping, existing)
                 if result:

@@ -42,7 +42,8 @@ class Settings(BaseSettings):
 
     github_repo: str = ""  # owner/name
     github_token: str = ""
-    github_mcp_command: str = "github-mcp-server stdio --tools=issue_write,issue_read,list_issues"
+    github_mcp_command: str = (
+        "github-mcp-server stdio --tools=issue_write,issue_read,list_issues,list_label,label_write")
 
     langfuse_enabled: bool = True
     langfuse_base_url: str = "http://langfuse-web:3000"
