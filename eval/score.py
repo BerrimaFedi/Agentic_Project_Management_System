@@ -36,15 +36,19 @@ class Matches(BaseModel):
     matches: list[Match]
 
 
-async def coverage(references: list[str], generated: list[str], what: str) -> tuple[float | None, list[dict[str, Any]]]:
-    """Share of the reference entries that have an equivalent among the generated ones."""
+async def coverage(references: list[str], generated: list[str], what: str,
+                   name: str = "") -> tuple[float | None, list[dict[str, Any]]]:
+    """Share of the reference entries that have an equivalent among the generated ones.
+
+    The large model is the judge: `eval/judge_check.py` showed that the small one misses too many matches.
+    """
     if not references or not generated:
         return share(0, len(references)), []
     text = (f"For each reference {what}, say whether one of the generated ones covers the same need, even in other words"
             f" or as part of a larger one. Copy the start of the generated one, or an empty text. Be strict: a related"
             f" subject is not enough.\n\nReference:\n{fence(chr(10).join(f'{i}. {r}' for i, r in enumerate(references, 1)))}"
             f"\n\nGenerated:\n{fence(chr(10).join(f'- {g}' for g in generated))}")
-    name = get_settings().model_critic
+    name = name or get_settings().model_analyst
     model = build_model(name).with_structured_output(Matches, method="json_schema", include_raw=True)
     for _ in range(3):
         result, _ = await guarded(name, estimate_tokens(text) + 3500, lambda: model.ainvoke(text), lambda r: r["raw"])
@@ -59,7 +63,7 @@ async def judged(file: Path, part: str, references: list[str], generated: list[s
                  what: str) -> tuple[float | None, list[dict[str, Any]]]:
     """Coverage, asked only once: the answer is kept in the matches file while both lists stay the same."""
     saved = json.loads(file.read_text("utf-8")) if file.exists() else {}
-    key = hashlib.sha256(json.dumps([references, generated]).encode()).hexdigest()[:16]
+    key = hashlib.sha256(json.dumps([get_settings().model_analyst, references, generated]).encode()).hexdigest()[:16]
     if saved.get(part, {}).get("key") != key:
         value, matches = await coverage(references, generated, what)
         if value is None:

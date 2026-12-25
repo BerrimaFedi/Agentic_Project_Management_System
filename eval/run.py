@@ -59,11 +59,12 @@ def main() -> None:
     parser.add_argument("version", help="prompt version that the app is running, for example v1")
     parser.add_argument("--only", default="", help="start of the specification name")
     parser.add_argument("--url", default="http://app:8080")
+    parser.add_argument("--save-as", default="", help="other results folder, for example to test another model")
     args = parser.parse_args()
     running = httpx.get(f"{args.url}/health").json()["prompt_version"]
     if running != args.version:
         raise SystemExit(f"The app runs prompts {running}. Set PROMPT_VERSION={args.version} in .env and restart it.")
-    folder = ROOT / "results" / args.version
+    folder = ROOT / "results" / (args.save_as or args.version)
     folder.mkdir(parents=True, exist_ok=True)
     for spec in sorted((ROOT / "specs").iterdir()):
         target = folder / f"{spec.stem}.json"

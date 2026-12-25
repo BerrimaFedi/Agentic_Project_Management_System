@@ -1,0 +1,4727 @@
+{
+ "specification": "04-field-service.pdf",
+ "upload": {
+  "filename": "04-field-service.pdf",
+  "status": "indexed",
+  "chunks": 12,
+  "language": "en",
+  "sections": [
+   "Lift maintenance: work order application",
+   "1 Background",
+   "2 Users",
+   "3 Functions > 3.1 Fault reports",
+   "3 Functions > 3.2 Planning",
+   "3 Functions > 3.3 Work on site",
+   "3 Functions > 3.4 Reports",
+   "3 Functions > 3.5 Preventive maintenance",
+   "4 Response times",
+   "5 Integration",
+   "6 Quality",
+   "7 Excluded"
+  ],
+  "warnings": []
+ },
+ "seconds": 443,
+ "calls": [
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1338,
+   "output_tokens": 1644,
+   "latency_ms": 2412
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1854,
+   "output_tokens": 478,
+   "latency_ms": 933
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "RefineOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1933,
+   "output_tokens": 353,
+   "latency_ms": 873
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": false,
+   "error": "Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'problems'",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 2,
+   "valid": true,
+   "error": null,
+   "input_tokens": 2005,
+   "output_tokens": 563,
+   "latency_ms": 1007
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "PlanOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1421,
+   "output_tokens": 945,
+   "latency_ms": 1387
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1352,
+   "output_tokens": 1089,
+   "latency_ms": 1950
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1348,
+   "output_tokens": 1994,
+   "latency_ms": 2853
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1405,
+   "output_tokens": 1980,
+   "latency_ms": 3312
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1271,
+   "output_tokens": 505,
+   "latency_ms": 1171
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1341,
+   "output_tokens": 1177,
+   "latency_ms": 1859
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1765,
+   "output_tokens": 345,
+   "latency_ms": 700
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1934,
+   "output_tokens": 349,
+   "latency_ms": 706
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 840,
+   "output_tokens": 131,
+   "latency_ms": 416
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "RewriteOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1822,
+   "output_tokens": 1786,
+   "latency_ms": 2606
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1384,
+   "output_tokens": 232,
+   "latency_ms": 720
+  }
+ ],
+ "analysis": {
+  "analysis": {
+   "summary": "The project digitises lift maintenance work orders, covering fault reporting, planning, on‑site execution, reporting and preventive maintenance while integrating with an existing ERP and meeting availability and security targets.",
+   "goals": [
+    "Replace paper‑based work order handling with a digital application.",
+    "Ensure rapid response to urgent lift faults.",
+    "Provide offline capability for technicians in the field.",
+    "Automate preventive‑maintenance scheduling.",
+    "Integrate lift, customer and spare‑part data from the ERP system."
+   ],
+   "personas": [
+    {
+     "name": "Dispatcher",
+     "description": "Creates work orders, assigns them to technicians based on area, skills and working hours."
+    },
+    {
+     "name": "Technician",
+     "description": "Performs on‑site work, follows checklists, records parts, takes photos, obtains customer signature and synchronises data when back online."
+    },
+    {
+     "name": "Customer",
+     "description": "Reports lift faults and receives PDF reports after service."
+    }
+   ],
+   "requirements": [
+    {
+     "id": "R-001",
+     "kind": "functional",
+     "title": "Fault report submission",
+     "description": "A customer can submit a fault report containing lift number and description; if people are trapped the fault is marked urgent.",
+     "section": "3 Functions > 3.1 Fault reports"
+    },
+    {
+     "id": "R-002",
+     "kind": "non_functional",
+     "title": "Urgent fault response time",
+     "description": "When a fault is marked urgent, a technician must be on site within 60 minutes.",
+     "section": "4 Response times"
+    },
+    {
+     "id": "R-003",
+     "kind": "functional",
+     "title": "Work order creation and assignment",
+     "description": "The dispatcher creates a work order and assigns it to a technician based on area, skills and working hours.",
+     "section": "3 Functions > 3.2 Planning"
+    },
+    {
+     "id": "R-004",
+     "kind": "functional",
+     "title": "Technician acceptance workflow",
+     "description": "The assigned technician can accept or refuse the work order, providing a reason for refusal.",
+     "section": "3 Functions > 3.2 Planning"
+    },
+    {
+     "id": "R-005",
+     "kind": "functional",
+     "title": "On‑site execution checklist",
+     "description": "The technician follows a predefined checklist, records parts used, takes photos and collects the customer's signature.",
+     "section": "3 Functions > 3.3 Work on site"
+    },
+    {
+     "id": "R-006",
+     "kind": "functional",
+     "title": "Offline operation and later synchronisation",
+     "description": "All on‑site activities must work without network connectivity and synchronise with the server when a connection is restored.",
+     "section": "3 Functions > 3.3 Work on site"
+    },
+    {
+     "id": "R-007",
+     "kind": "functional",
+     "title": "PDF report generation and delivery",
+     "description": "A PDF report is generated and sent to the customer within 24 hours after the work is completed.",
+     "section": "3 Functions > 3.4 Reports"
+    },
+    {
+     "id": "R-008",
+     "kind": "functional",
+     "title": "Preventive‑maintenance scheduling",
+     "description": "Each lift receives a preventive‑maintenance visit automatically every 6 weeks.",
+     "section": "3 Functions > 3.5 Preventive maintenance"
+    },
+    {
+     "id": "R-009",
+     "kind": "non_functional",
+     "title": "Response‑time categories",
+     "description": "The system must enforce response‑time targets: Urgent – 60 minutes, High – 4 hours, Normal – 3 days.",
+     "section": "4 Response times"
+    },
+    {
+     "id": "R-010",
+     "kind": "constraint",
+     "title": "ERP data integration",
+     "description": "Customer, lift and spare‑part data are imported from the existing ERP system via an undocumented interface.",
+     "section": "5 Integration"
+    },
+    {
+     "id": "R-011",
+     "kind": "non_functional",
+     "title": "System availability",
+     "description": "The application must be available 99.5 % of the time.",
+     "section": "6 Quality"
+    },
+    {
+     "id": "R-012",
+     "kind": "constraint",
+     "title": "Access‑code confidentiality",
+     "description": "Only the technician assigned to a work order may view the building access codes.",
+     "section": "6 Quality"
+    },
+    {
+     "id": "R-013",
+     "kind": "non_functional",
+     "title": "Mobile performance",
+     "description": "The application must respond quickly on the current phones used by technicians.",
+     "section": "6 Quality"
+    },
+    {
+     "id": "R-014",
+     "kind": "out_of_scope",
+     "title": "Invoicing exclusion",
+     "description": "Invoicing functionality remains in the ERP system and is not part of this application.",
+     "section": "7 Excluded"
+    },
+    {
+     "id": "R-015",
+     "kind": "functional",
+     "title": "Authentication mechanisms per role",
+     "description": "Define the authentication mechanism (e.g., username/password, SSO, mobile OTP) to be used for each role: dispatcher, technician, and customer.",
+     "section": "2 Users"
+    },
+    {
+     "id": "R-016",
+     "kind": "functional",
+     "title": "ERP integration failure handling",
+     "description": "Specify the behavior when ERP data cannot be retrieved or updated, including retry logic, offline mode handling, and user error notification.",
+     "section": "5 Integration"
+    }
+   ],
+   "issues": [
+    {
+     "key": "Q1",
+     "kind": "contradiction",
+     "problem": "Urgent response time is defined as 45 minutes in section '3.1 Fault reports' but 60 minutes in the response‑time table section '4 Response times'.",
+     "question": "Which urgent response time (45 min or 60 min) is the correct target for the system?",
+     "sections": [
+      "3 Functions > 3.1 Fault reports",
+      "4 Response times"
+     ]
+    },
+    {
+     "key": "Q2",
+     "kind": "gap",
+     "problem": "The specification does not define the user authentication method for dispatchers, technicians and customers.",
+     "question": "What authentication mechanism (e.g., username/password, SSO, mobile OTP) should be used for each role?",
+     "sections": [
+      "2 Users"
+     ]
+    },
+    {
+     "key": "Q3",
+     "kind": "ambiguity",
+     "problem": "The phrase “Response must be good on the technicians' current phones” lacks measurable performance criteria.",
+     "question": "What specific performance metrics (e.g., max UI latency, load time) are required for mobile devices?",
+     "sections": [
+      "6 Quality"
+     ]
+    },
+    {
+     "key": "Q4",
+     "kind": "gap",
+     "problem": "No error‑handling or fallback process is described for when the ERP interface fails or is unavailable.",
+     "question": "How should the application behave if ERP data cannot be retrieved or updated?",
+     "sections": [
+      "5 Integration"
+     ]
+    },
+    {
+     "key": "Q5",
+     "kind": "ambiguity",
+     "problem": "The checklist content and required fields for the on‑site work are not detailed.",
+     "question": "What items must be included in the technician’s checklist and how are they validated?",
+     "sections": [
+      "3 Functions > 3.3 Work on site"
+     ]
+    },
+    {
+     "key": "Q6",
+     "kind": "gap",
+     "problem": "Data volume expectations (number of lifts, work orders per day, photo size) are not provided, affecting storage and performance planning.",
+     "question": "What are the expected daily/monthly volumes for work orders, photos and parts records?",
+     "sections": [
+      "1 Background",
+      "3 Functions > 3.3 Work on site"
+     ]
+    }
+   ],
+   "guidelines": [
+    "Requirements analysis > Ambiguities (requirements-analysis.md)",
+    "Requirements analysis > Missing information (requirements-analysis.md)",
+    "Requirements analysis > Functional and non-functional requirements (requirements-analysis.md)",
+    "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+   ],
+   "checklist": [
+    {
+     "passed": false,
+     "comment": "Specification contains 6 user stories (fault report, planning, work on site, reports, preventive maintenance, response times, integration, quality, excluded). Analysis covers all functional needs (R-001 to R-008, R-015) but misses the response‑time target for urgent faults (spec says 45 min, analysis says 60 min). It also omits the requirement that the dispatcher assigns work orders based on area, skills and working hours (R-003 covers assignment but not the criteria).",
+     "item": "coverage"
+    },
+    {
+     "passed": false,
+     "comment": "Analysis invents a 60‑minute urgent response time conflicting with specification’s 45‑minute target. It also introduces a “Response‑time categories” requirement (R-009) that duplicates specification’s table but with different values for urgent. No other distortions found.",
+     "item": "faithfulness"
+    },
+    {
+     "passed": true,
+     "comment": "All requirements are correctly classified as functional, non‑functional, constraint or out‑of‑scope.",
+     "item": "classification"
+    },
+    {
+     "passed": false,
+     "comment": "R-003 and R-004 together describe the planning workflow but are split; R-003 does not mention acceptance, and R-004 does not mention creation. This duplication could lead to confusion.",
+     "item": "atomicity"
+    },
+    {
+     "passed": false,
+     "comment": "R-002 (60 min urgent response) contradicts specification’s 45 min. R-009 duplicates response‑time categories with different values. These are contradictions.",
+     "item": "contradictions"
+    },
+    {
+     "passed": false,
+     "comment": "Missing clarification on the exact urgent response time, on the criteria used for assignment, and on the acceptance workflow. Also missing details on offline data handling and ERP failure behavior.",
+     "item": "gaps"
+    }
+   ],
+   "iterations": 2
+  },
+  "clarifications": [
+   {
+    "key": "Q1",
+    "kind": "contradiction",
+    "problem": "Urgent response time is defined as 45 minutes in section '3.1 Fault reports' but 60 minutes in the response‑time table section '4 Response times'.",
+    "question": "Which urgent response time (45 min or 60 min) is the correct target for the system?",
+    "sections": [
+     "3 Functions > 3.1 Fault reports",
+     "4 Response times"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q2",
+    "kind": "gap",
+    "problem": "The specification does not define the user authentication method for dispatchers, technicians and customers.",
+    "question": "What authentication mechanism (e.g., username/password, SSO, mobile OTP) should be used for each role?",
+    "sections": [
+     "2 Users"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q3",
+    "kind": "ambiguity",
+    "problem": "The phrase “Response must be good on the technicians' current phones” lacks measurable performance criteria.",
+    "question": "What specific performance metrics (e.g., max UI latency, load time) are required for mobile devices?",
+    "sections": [
+     "6 Quality"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q4",
+    "kind": "gap",
+    "problem": "No error‑handling or fallback process is described for when the ERP interface fails or is unavailable.",
+    "question": "How should the application behave if ERP data cannot be retrieved or updated?",
+    "sections": [
+     "5 Integration"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q5",
+    "kind": "ambiguity",
+    "problem": "The checklist content and required fields for the on‑site work are not detailed.",
+    "question": "What items must be included in the technician’s checklist and how are they validated?",
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q6",
+    "kind": "gap",
+    "problem": "Data volume expectations (number of lifts, work orders per day, photo size) are not provided, affecting storage and performance planning.",
+    "question": "What are the expected daily/monthly volumes for work orders, photos and parts records?",
+    "sections": [
+     "1 Background",
+     "3 Functions > 3.3 Work on site"
+    ],
+    "answer": null
+   }
+  ]
+ },
+ "backlog": [
+  {
+   "id": "dc34d42b-a687-434d-bd27-f1271f4984d8",
+   "key": "E1",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Fault Reporting",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Fault reports",
+     "4 Response times"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Enable customers to report lift faults, capture urgency, and trigger the downstream workflow.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001",
+     "R-002",
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d2752eea-9ac1-4530-8791-245929c51e82",
+   "key": "E2",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Work Order Management",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning",
+     "2 Users"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Dispatcher creates, assigns and tracks work orders; technicians accept or refuse them.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003",
+     "R-004",
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6b1a4b01-5b69-457c-aba3-b1d162d3f8bd",
+   "key": "E3",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "On‑site Execution",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site",
+     "3 Functions > 3.4 Reports",
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Technician performs the job using a checklist, records parts, photos, signatures and works offline when needed.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005",
+     "R-006",
+     "R-007",
+     "R-012",
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "740ad687-aa01-4b1c-9a17-99078f0c17fc",
+   "key": "E4",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Preventive Maintenance Scheduling",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Automatically generate periodic preventive‑maintenance visits for each lift.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a759c407-507c-4893-a581-3cf3c066bcde",
+   "key": "E5",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "ERP Integration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration",
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Import and synchronize customer, lift and spare‑part data with the existing ERP system, handling failures gracefully.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010",
+     "R-016",
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "81691446-317d-4550-b10a-6192ee0d3dd2",
+   "key": "N1",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "System Availability & Resilience",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Implement high‑availability architecture, monitoring and fail‑over to meet 99.5 % uptime.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "96822034-1c24-4ec9-9a5c-f06f80a3b885",
+   "key": "N2",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Security & Access‑Code Confidentiality",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Enforce role‑based access control so only the assigned technician can view building access codes; secure data in transit and at rest.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "4d60b4ee-4f72-4b3a-a032-cd30a9379ba4",
+   "key": "N3",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mobile Performance Optimisation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Optimize UI rendering and network usage to satisfy mobile performance expectations.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "3d1cd744-da39-4187-b582-c5a3387bdda1",
+   "key": "N4",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Offline Synchronisation Framework",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Provide a robust offline‑first data store and conflict‑resolution logic for on‑site activities.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "598fd2ba-e22b-4bad-b4c9-ca54421fd503",
+   "key": "N5",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "ERP Integration Adapter",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Build a generic adapter for the undocumented ERP interface, including logging, retry, and fallback mechanisms.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010",
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "691667a1-721e-4a9b-80f7-dcb36e557776",
+   "key": "K1",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Urgent Response Time Clarification",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Confirm whether the target urgent response time is 45 minutes or 60 minutes.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ca83b7b8-0f69-49c3-ad87-5f88db5e0413",
+   "key": "K2",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Authentication Mechanism Decision",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Determine the authentication method (username/password, SSO, mobile OTP, etc.) for dispatcher, technician and customer roles.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6eeacf6e-be5a-4cfd-9021-4cf3795b0d18",
+   "key": "K3",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "ERP Failure Behaviour Specification",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Define the exact behaviour of the application when ERP data cannot be retrieved or updated (retry policy, user notification, offline fallback).",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "874c5245-2ab3-4f61-aa37-74a9d8894ad4",
+   "key": "S1",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "submit a fault report with lift number and description",
+    "title": "Submit lift fault report",
+    "points": 5,
+    "benefit": "the issue is recorded and can be addressed by the service team",
+    "persona": "Customer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.1 Fault reports"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "involves UI, validation, persistence and error handling",
+    "priority_reason": "without reporting the system cannot start any workflow",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system creates a fault report marked urgent and shows a confirmation with the report ID",
+      "when": "they enter a valid lift number, a description, and indicate that people are trapped",
+      "given": "the customer is logged in and views the fault reporting form",
+      "negative": false
+     },
+     {
+      "then": "the system displays an error message \"Description is required\" and does not create a report",
+      "when": "the submit button is pressed",
+      "given": "the customer submits the form with an empty description",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Customer, I want to submit a fault report with lift number and description so that the issue is recorded and can be addressed by the service team."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e6e333c8-f02f-4ed0-91b7-f2c24ceb7a47",
+   "key": "S1.1",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design the fault report UI with lift number, description and urgent checkbox",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Fault reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a11720c1-6d53-44dd-9227-b7e27ca55e7d",
+   "key": "S1.2",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement backend validation for required fields",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Fault reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "dac97340-3c41-4f5c-ac9c-6139e0e3ae1f",
+   "key": "S1.3",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Persist the report with an urgency flag in the database",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Fault reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f106e0b3-30af-48d9-b4b5-fcf60fa1643b",
+   "key": "S1.4",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Return the newly created report ID in the response",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Fault reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "dba954fe-6619-4494-a300-a4be55ce008d",
+   "key": "S1.5",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add unit and integration tests for validation and persistence",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.1 Fault reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a1d56a80-2d04-44dd-90f0-6f86ec03d452",
+   "key": "S2",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "receive alerts for urgent faults and assign a technician within the required time",
+    "title": "Enforce urgent fault response time",
+    "points": 8,
+    "benefit": "customers are rescued quickly and service level agreements are met",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Complex validation and UI work across dispatcher console",
+    "priority_reason": "Critical for meeting SLA and customer safety",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system generates an alert and displays it on the dispatcher dashboard promptly",
+      "when": "the report is created",
+      "given": "an urgent fault report exists in the system",
+      "negative": false
+     },
+     {
+      "then": "the system blocks the assignment and shows a warning \"Response time exceeded for urgent fault\"",
+      "when": "the assignment is attempted",
+      "given": "the dispatcher attempts to assign a technician after the allowed response window",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to receive alerts for urgent faults and assign a technician within the required time so that customers are rescued quickly and service level agreements are met."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1ac8dfd5-de7f-4a29-a126-70c9c549d4aa",
+   "key": "S2.1",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Define the urgent‑fault alert event in the backend",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "08532692-61bd-428b-83e9-233342abe86a",
+   "key": "S2.2",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement dashboard notification component",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "67d1701a-54ed-432d-b038-8f6bf10f0c80",
+   "key": "S2.3",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add response‑time validation logic to the assignment service",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "01ccd467-0580-46f2-af80-c82f4e68ca2a",
+   "key": "S2.4",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create warning message UI",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bf6a2573-de67-451c-81e6-bc345ca0a5fb",
+   "key": "S2.5",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit and integration tests for both positive and negative paths",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f2a1a768-3052-43a8-bb8e-4a751ef51aa0",
+   "key": "S3",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "view and respect system‑enforced response‑time targets for all fault priorities",
+    "title": "Validate response‑time categories",
+    "points": 5,
+    "benefit": "service level agreements are consistently met across urgency levels",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "business rule implementation for three categories",
+    "priority_reason": "important for SLA compliance but a manual workaround exists",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system ensures the assignment occurs within 4 hours and shows the remaining time",
+      "when": " the dispatcher assigns a technician",
+      "given": "a fault report is created with priority set to High",
+      "negative": false
+     },
+     {
+      "then": "the system rejects the action and displays \"Assignment exceeds normal response window\"",
+      "when": "the assignment is submitted",
+      "given": "the dispatcher attempts to assign a technician after the allowed window for a Normal priority fault",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to view and respect system‑enforced response‑time targets for all fault priorities so that service level agreements are consistently met across urgency levels."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "3d961a07-1ff9-47ea-8f78-80f24619a10d",
+   "key": "S3.1",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Define priority enum with associated response‑time limits",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bc67ff14-059c-45e4-b7aa-2281c1fce859",
+   "key": "S3.2",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add logic to calculate remaining time based on report timestamp",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7ad50643-d311-47a6-8b56-6e39e7b502d0",
+   "key": "S3.3",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Show remaining time on the dispatcher screen for each fault",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "99836420-901c-4cf6-8df2-f924239f1aba",
+   "key": "S3.4",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Prevent assignments that exceed the defined limits",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c31afb85-2ab6-474e-9a17-2eb832b34247",
+   "key": "S3.5",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create test cases for each priority category and boundary conditions",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "4 Response times"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "690c622a-e53d-493a-b190-fcf466606103",
+   "key": "S4",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "create and assign a work order to a technician",
+    "title": "Create and assign work order",
+    "points": 5,
+    "benefit": "I can ensure the right technician is scheduled promptly",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "multiple business rules (skill, area, schedule) and validation logic",
+    "priority_reason": "dispatching cannot occur without proper assignment",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system saves the work order and displays the assigned technician's name",
+      "when": "they fill required fields and choose a technician whose area, skills and working hours match the order",
+      "given": "the dispatcher is logged in and selects 'Create Work Order'",
+      "negative": false
+     },
+     {
+      "then": "the system shows an error 'Technician lacks required skills' and does not create the work order",
+      "when": "they attempt to assign the work order",
+      "given": "the dispatcher selects a technician whose skills do not match the fault type",
+      "negative": true
+     },
+     {
+      "then": "the system shows a warning and prevents assignment",
+      "when": "they attempt to assign the work order",
+      "given": "the dispatcher selects a technician outside working hours",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to create and assign a work order to a technician so that I can ensure the right technician is scheduled promptly."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f0b5079d-f07c-45e3-a952-09484f370477",
+   "key": "S4.1",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design work order creation form with validation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "63308468-5a6f-4b72-8cdf-a9893bf174e2",
+   "key": "S4.2",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement technician matching algorithm (area, skills, hours)",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0a0e2f43-bee2-4822-886a-e0d9ac9ab5eb",
+   "key": "S4.3",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add server‑side validation for skill and hour constraints",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "30315d8d-da4b-4c8e-a02c-8ff15a2ace28",
+   "key": "S4.4",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create UI feedback for assignment errors",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "510b6126-a637-41ef-86e4-fd4e6b661de4",
+   "key": "S4.5",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit and integration tests",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "54b96e24-3e89-41a4-aef8-255db935d920",
+   "key": "S5",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "accept an assigned work order",
+    "title": "Technician accepts work order",
+    "points": 3,
+    "benefit": "I can confirm my schedule and start the job",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "simple state change with one additional limit check",
+    "priority_reason": "important for workflow but a manual fallback exists",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the work order status changes to 'Accepted' and appears in their daily agenda",
+      "when": "they tap 'Accept'",
+      "given": "the technician is logged in and sees a pending work order",
+      "negative": false
+     },
+     {
+      "then": "the system shows 'Daily limit reached' and keeps the order pending",
+      "when": "they try to accept another order",
+      "given": "the technician has already accepted the maximum number of orders for the day",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Technician, I want to accept an assigned work order so that I can confirm my schedule and start the job."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "905b4bc8-f7e9-445d-b515-f70f46a7c395",
+   "key": "S5.1",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add 'Accept' button to work order detail view",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "746c80b5-3e9a-4a4b-a472-41c2780b84e3",
+   "key": "S5.2",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement status transition logic",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "493f6cd1-108c-454c-ae3a-7c63fb69b247",
+   "key": "S5.3",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Check daily acceptance limit before confirming",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b1eeca92-30a7-4a47-b85c-0b8e31fa939e",
+   "key": "S5.4",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Notify dispatcher of acceptance",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9467e223-0844-4b4b-884d-143dc5eb0cd1",
+   "key": "S5.5",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create automated tests for acceptance flow",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8fa76abe-e186-4550-bdea-8419e60d177d",
+   "key": "S6",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "refuse an assigned work order and provide a reason",
+    "title": "Technician refuses work order",
+    "points": 3,
+    "benefit": "I can inform the dispatcher why I cannot take the job",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "similar complexity to acceptance plus input validation",
+    "priority_reason": "necessary for proper routing, but temporary manual notes could be used",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the order status changes to 'Refused', the reason is stored, and the dispatcher receives a notification",
+      "when": "they select 'Refuse' and enter a reason",
+      "given": "the technician views a pending work order",
+      "negative": false
+     },
+     {
+      "then": "the system displays 'Reason required' and does not change the order status",
+      "when": "they try to confirm refusal",
+      "given": "the technician submits an empty reason",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Technician, I want to refuse an assigned work order and provide a reason so that I can inform the dispatcher why I cannot take the job."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ad161be4-2d10-4a94-9a7a-f783ced9724c",
+   "key": "S6.1",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create 'Refuse' UI with mandatory text field",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "465db386-5b26-4ea8-81d0-e5d29ed699ba",
+   "key": "S6.2",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Validate non‑empty reason on submit",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1b846862-96b2-43e3-bf6b-edbd5462c5ce",
+   "key": "S6.3",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Update order status to Refused and store reason",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "04494d6b-90b3-4f8e-9cb9-bafa110f41fb",
+   "key": "S6.4",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Send notification to dispatcher",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "eb1205d6-190b-4ad3-ac25-8bffd0ebf8b9",
+   "key": "S6.5",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add tests for refusal path and validation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.2 Planning"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c3f6b267-2f06-4d5d-948f-0d3bb1ec8a9f",
+   "key": "S7",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "log in using username and password",
+    "title": "Dispatcher authentication",
+    "points": 2,
+    "benefit": "I can securely access the work order system",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "straightforward authentication flow",
+    "priority_reason": "system cannot be used without secure login",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "they are redirected to the dashboard and a session token is created",
+      "when": "they click 'Login'",
+      "given": "the dispatcher enters a valid username and password",
+      "negative": false
+     },
+     {
+      "then": "the system shows 'Invalid credentials' and no session is created",
+      "when": "they click 'Login'",
+      "given": "the dispatcher enters an incorrect password",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to log in using username and password so that I can securely access the work order system."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ad8d9be5-5537-49fe-bc2d-dfa2f1edb30b",
+   "key": "S7.1",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement login endpoint with password verification",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9b363e2d-9276-49fc-82f0-239afcaf0889",
+   "key": "S7.2",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Generate secure session token",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "98d4c57e-64f3-473c-98d6-a4664bb809c6",
+   "key": "S7.3",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Store token in HttpOnly cookie",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ec8212bd-1528-4864-bc64-169ebdd56a83",
+   "key": "S7.4",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Display error messages for failed login",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "00831c07-0606-422d-9830-9abe741fc502",
+   "key": "S7.5",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write security unit tests",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a303201e-cf9c-4147-b817-a05b8ec13857",
+   "key": "S8",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "authenticate via mobile OTP",
+    "title": "Technician and Customer authentication",
+    "points": 5,
+    "benefit": "I can quickly and safely access my assignments on the field",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "integration with external SMS service and time‑based validation",
+    "priority_reason": "field users need secure, fast access",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "they are logged in and see their pending work orders",
+      "when": "they request an OTP and enter the received code",
+      "given": "the technician enters their registered mobile number",
+      "negative": false
+     },
+     {
+      "then": "the system shows 'OTP expired' and does not create a session",
+      "when": "they attempt to log in",
+      "given": "the technician enters an expired OTP",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Technician, I want to authenticate via mobile OTP so that I can quickly and safely access my assignments on the field."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d831be0e-0691-4b78-ba46-d712d1d6e4e6",
+   "key": "S8.1",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create endpoint to generate OTP linked to mobile number",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "55a79bd4-c911-4c09-b2f0-347a89cd1927",
+   "key": "S8.2",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate SMS provider for delivery",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c7e5f90e-04df-4fe1-b70b-a68609c01ea1",
+   "key": "S8.3",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Validate OTP with expiration time",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d653e996-9b43-4d1e-ada2-b9ed74c16542",
+   "key": "S8.4",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Establish session on successful validation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5c45075c-a148-4373-b4e9-1a1400460900",
+   "key": "S8.5",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add tests for OTP flow and expiration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "2 Users"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-015"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6547a5b3-f7d6-42a3-9b45-5ee01a0d44d5",
+   "key": "S9",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "complete the on‑site execution checklist and record work details",
+    "title": "Complete on‑site execution checklist",
+    "points": 5,
+    "benefit": "a complete record of the work performed is stored",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Moderate UI and offline storage effort",
+    "priority_reason": "Essential for accurate work documentation",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the app stores the checklist status and part quantities locally",
+      "when": "they mark each checklist item as done and enter parts used",
+      "given": "the technician has opened a work order on the mobile app",
+      "negative": false
+     },
+     {
+      "then": "the app shows an error \"Signature required\" and does not save the checklist",
+      "when": "they press the Submit button",
+      "given": "the technician attempts to submit the checklist without a customer signature",
+      "negative": true
+     },
+     {
+      "then": "the photo is attached to that step and its size is limited to a reasonable maximum",
+      "when": "the photo is captured",
+      "given": "the technician adds a photo to a checklist step",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Technician, I want to complete the on‑site execution checklist and record work details so that a complete record of the work performed is stored."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1cc34fa6-c79b-4eef-a83f-d75436574cc7",
+   "key": "S9.1",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create checklist data model with part and photo fields",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "74606c00-3a45-4845-ae76-94ef1456fbd8",
+   "key": "S9.2",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement UI for marking items and entering parts",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d4d0e815-2a13-4e55-9341-1b04b634522c",
+   "key": "S9.3",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add signature capture validation before submit",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0d429499-63cd-4c00-a7b0-e7a5a98f3e59",
+   "key": "S9.4",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate photo capture and size‑checking logic",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b603f94b-1aca-425f-8864-f8fa1967d261",
+   "key": "S9.5",
+   "parent_key": "S9",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Persist checklist locally and sync when online",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "58636138-5410-4c3c-897b-2bbe327228d1",
+   "key": "S10",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "record on‑site activities offline and sync them later",
+    "title": "Enable offline operation and synchronisation",
+    "points": 8,
+    "benefit": "I can finish jobs even when there is no network",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)"
+    ],
+    "description": "",
+    "points_reason": "requires reliable offline storage and robust sync handling",
+    "priority_reason": "offline capability is essential for field work",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "all data is saved locally and a sync pending flag is set",
+      "when": "the technician opens a work order and fills the checklist",
+      "given": "the device has no network connection",
+      "negative": false
+     },
+     {
+      "then": "all pending data is uploaded and the pending flag is cleared",
+      "when": "the sync process runs",
+      "given": "the device regains connectivity",
+      "negative": false
+     },
+     {
+      "then": "the technician sees an error message and no data is lost locally",
+      "when": "the app attempts to upload",
+      "given": "the sync fails due to server error",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Technician, I want to record on‑site activities offline and sync them later so that I can finish jobs even when there is no network."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f4c4c57f-8934-43c8-aa12-3bcf3e590cc7",
+   "key": "S10.1",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement local SQLite storage for work order data",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7b110d53-1e72-4f23-9140-a486fa6ff0a4",
+   "key": "S10.2",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create sync service that detects connectivity changes",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5a10f66b-2a68-4eb1-a53f-2736f4e7e3b8",
+   "key": "S10.3",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Develop conflict‑resolution logic for duplicate uploads",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "59f7edc4-2097-466f-8d95-faeed74946d7",
+   "key": "S10.4",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add user feedback UI for sync status and errors",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "663387f1-c765-4c86-bfcf-38644a068282",
+   "key": "S10.5",
+   "parent_key": "S10",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit tests for offline‑first scenarios",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.3 Work on site"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0fa9861c-f872-4055-88fb-8938bd892008",
+   "key": "S11",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "generate a PDF report after completing a work order",
+    "title": "Generate and deliver PDF report within 24 hours",
+    "points": 5,
+    "benefit": "the customer receives a documented proof of service promptly",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "3 Functions > 3.4 Reports"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "PDF templating and email integration are moderate effort",
+    "priority_reason": "customers expect timely reports but can wait briefly",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the PDF includes checklist items, parts, photos, and signature",
+      "when": "the server creates the PDF report",
+      "given": "the checklist is successfully submitted and synced",
+      "negative": false
+     },
+     {
+      "then": "an error is logged and the customer is not sent a broken file",
+      "when": "the server attempts to create the document",
+      "given": "the PDF generation fails",
+      "negative": true
+     },
+     {
+      "then": "the email is sent within 24 hours of work order completion",
+      "when": "it is emailed to the customer's address",
+      "given": "the PDF is ready",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Technician, I want to generate a PDF report after completing a work order so that the customer receives a documented proof of service promptly."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d6df0a8a-f23e-4816-ad1c-89dee626ac11",
+   "key": "S11.1",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design PDF template with dynamic sections",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2d2e57cd-78e2-4e92-87cb-f4b8e724766a",
+   "key": "S11.2",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement server‑side PDF generation service",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "15df4112-05ee-4268-9ffd-b5def3d9aa9c",
+   "key": "S11.3",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate email delivery with attachment handling",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "15d41a54-81aa-485d-b0cc-16219d37c525",
+   "key": "S11.4",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add background job to enforce 24‑hour delivery window",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7be94d91-131d-4753-833d-e53dc7474a64",
+   "key": "S11.5",
+   "parent_key": "S11",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create monitoring alerts for generation failures",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.4 Reports"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e1bab723-e872-4ae5-9c33-3a5603ddee1c",
+   "key": "S12",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "view building access codes only for work orders assigned to me",
+    "title": "Restrict access‑code visibility to assigned technician",
+    "points": 3,
+    "benefit": "confidential information remains secure",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Straightforward permission logic with UI tweak",
+    "priority_reason": "Protects sensitive building information",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the code is displayed on the screen",
+      "when": "they request the access code",
+      "given": "the technician is logged in and opens a work order assigned to them",
+      "negative": false
+     },
+     {
+      "then": "the app shows \"Access denied\" and no code is revealed",
+      "when": "they request the access code",
+      "given": "the technician opens a work order not assigned to them",
+      "negative": true
+     },
+     {
+      "then": "the code is hidden after a short period of inactivity",
+      "when": "the app goes to background or is idle",
+      "given": "the access code is displayed",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Technician, I want to view building access codes only for work orders assigned to me so that confidential information remains secure."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a69499c0-a1fc-40df-be05-ceeebc6686d8",
+   "key": "S12.1",
+   "parent_key": "S12",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add permission check for access‑code endpoint",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bbcfdce3-7f5c-4d7f-b7f2-7a693d8266c8",
+   "key": "S12.2",
+   "parent_key": "S12",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Display code only when assignment matches",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6effb202-f0e9-4c4c-bf9b-82f2ac7e3567",
+   "key": "S12.3",
+   "parent_key": "S12",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement UI message for denied access",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "44055f56-1746-490e-8589-c4cf74aa8ece",
+   "key": "S12.4",
+   "parent_key": "S12",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add inactivity timer to hide code",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e02fb052-d683-415b-846e-aafe4bbd50c6",
+   "key": "S12.5",
+   "parent_key": "S12",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write tests for authorized and unauthorized scenarios",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-012"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "093b33ca-5350-4c11-9721-7a29f33a4687",
+   "key": "S13",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "use the app with fast response on my phone",
+    "title": "Ensure mobile performance meets response time targets",
+    "points": 3,
+    "benefit": "I can complete tasks without delays",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Performance tuning with limited scope",
+    "priority_reason": "Direct impact on technician productivity",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "it renders promptly on supported devices",
+      "when": "the screen loads",
+      "given": "the technician navigates to the checklist screen",
+      "negative": false
+     },
+     {
+      "then": "the operation completes without noticeable lag",
+      "when": "the image is saved to the checklist",
+      "given": "the technician captures a photo",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Technician, I want to use the app with fast response on my phone so that I can complete tasks without delays."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "867802b9-d061-4f17-a540-b2978be9687d",
+   "key": "S13.1",
+   "parent_key": "S13",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Profile and optimise checklist screen rendering",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5dfb7a74-5efd-45de-b016-a7b7dc5eb6c4",
+   "key": "S13.2",
+   "parent_key": "S13",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement efficient image handling and compression",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "46feda5e-0802-4161-a9db-b97fb5486376",
+   "key": "S13.3",
+   "parent_key": "S13",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add asynchronous saving of photos",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bc76aef2-f68c-4e60-be87-09f2b4edaa83",
+   "key": "S13.4",
+   "parent_key": "S13",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Measure performance on target device range",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9df382e3-c19a-4b26-9d70-c103d37fc597",
+   "key": "S13.5",
+   "parent_key": "S13",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create performance regression tests",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-013"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "af1bc31e-f5b5-4c08-9aed-fbc92dca74a9",
+   "key": "S14",
+   "parent_key": "E4",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "automatically generate a preventive‑maintenance visit for each lift every 6 weeks",
+    "title": "Automatic generation of periodic preventive‑maintenance visits",
+    "points": 5,
+    "benefit": "the lifts are maintained on schedule, reducing unexpected breakdowns",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "involves date calculations, ERP integration and handling of decommissioned lifts",
+    "priority_reason": "preventive visits are core to the product’s purpose",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "a new preventive‑maintenance work order is created with a planned date of 2024‑10‑13 and status 'Scheduled'",
+      "when": "the scheduler runs at 2024‑10‑13 (6 weeks later)",
+      "given": "the system has a lift record with an active status and a last preventive‑maintenance date of 2024‑09‑01",
+      "negative": false
+     },
+     {
+      "then": "no preventive‑maintenance work order is created for that lift and a log entry records the skip",
+      "when": "the scheduler runs at any time",
+      "given": "the system has a lift record marked as 'Decommissioned'",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to automatically generate a preventive‑maintenance visit for each lift every 6 weeks so that the lifts are maintained on schedule, reducing unexpected breakdowns."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7209e6da-97bc-44ef-981b-00100e9b37db",
+   "key": "S14.1",
+   "parent_key": "S14",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design database table for lift maintenance schedule metadata",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "cca5c955-80f6-4579-8b98-b38020e34a4c",
+   "key": "S14.2",
+   "parent_key": "S14",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement scheduler service that runs daily",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c6e4be4b-b110-4350-99b1-eeb1e37b3c72",
+   "key": "S14.3",
+   "parent_key": "S14",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Calculate next due date as last maintenance date + 6 weeks",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fa372511-fe97-452d-b017-df8c72135b07",
+   "key": "S14.4",
+   "parent_key": "S14",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create work order via ERP integration when due date is reached",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fa1e308a-2393-4eb9-b0d2-36ba40d4db8e",
+   "key": "S14.5",
+   "parent_key": "S14",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add logging for skipped lifts and error handling",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Functions > 3.5 Preventive maintenance"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "92d32e86-7a85-4ac7-a4f1-5b92ebbc54e9",
+   "key": "S15",
+   "parent_key": "E5",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "import customer, lift and spare‑part data from the ERP system",
+    "title": "Import customer, lift and spare‑part data from ERP",
+    "points": 5,
+    "benefit": "the maintenance team has up‑to‑date information for planning work orders",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Integration work with data validation and logging",
+    "priority_reason": "Ensures planning data is current and reliable",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system stores all received customer, lift and spare‑part records in the local database",
+      "when": "the dispatcher triggers a data synchronization",
+      "given": "the ERP interface is reachable and returns a valid data payload",
+      "negative": false
+     },
+     {
+      "then": "the system reports the number of spare‑part items imported in the synchronization log",
+      "when": "the synchronization finishes",
+      "given": "the ERP interface returns a payload containing new spare‑part items",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to import customer, lift and spare‑part data from the ERP system so that the maintenance team has up‑to‑date information for planning work orders."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9fec0fd7-8cde-491e-9006-e2dc87ca8bea",
+   "key": "S15.1",
+   "parent_key": "S15",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design data‑mapping schema for ERP payload",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7f235baa-d763-4bd7-8602-a189e6ccc215",
+   "key": "S15.2",
+   "parent_key": "S15",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement synchronization service with error handling",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "755cf55a-24ab-4904-82fa-98c7606530ae",
+   "key": "S15.3",
+   "parent_key": "S15",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Persist imported records to local database",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "4d25a79e-d9f9-4c3d-97ff-718b11140f4c",
+   "key": "S15.4",
+   "parent_key": "S15",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Generate import summary log entry",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "33f4ebb9-dcda-47ef-9313-e352d082b968",
+   "key": "S15.5",
+   "parent_key": "S15",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add automated tests for successful and failed imports",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "cee9db69-3089-4fd4-a974-eca22b6e745e",
+   "key": "S16",
+   "parent_key": "E5",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "receive a clear notification when ERP data cannot be retrieved or updated",
+    "title": "Handle ERP integration failures with retry and offline mode",
+    "points": 8,
+    "benefit": "I can continue work without losing access to essential lift information",
+    "persona": "Technician",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "should",
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "includes retry logic, state management and UI feedback",
+    "priority_reason": "important for reliability but a manual workaround exists",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "after the third failure the UI shows ‘ERP unavailable – operating in offline mode’ and no data is overwritten",
+      "when": "the system retries up to three times with a 5‑second interval",
+      "given": "the ERP service returns a 503 error during a synchronization attempt",
+      "negative": false
+     },
+     {
+      "then": "the screen displays the last successfully synchronized data and a banner ‘Data may be outdated’",
+      "when": "the technician opens the lift details screen",
+      "given": "the ERP service is down and the retry limit is reached",
+      "negative": true
+     },
+     {
+      "then": "all pending updates are sent and a success message ‘ERP data refreshed’ appears",
+      "when": "the system automatically re‑initiates synchronization",
+      "given": "the ERP service becomes reachable again",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Technician, I want to receive a clear notification when ERP data cannot be retrieved or updated so that I can continue work without losing access to essential lift information."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b941589e-fd6b-417c-8762-51d51e312997",
+   "key": "S16.1",
+   "parent_key": "S16",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add exponential back‑off retry mechanism for ERP calls",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c276fbea-87ae-4772-b64c-396563c0e482",
+   "key": "S16.2",
+   "parent_key": "S16",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement offline flag and fallback data source",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "73273c32-5e87-405f-ae0d-bd808d0505a1",
+   "key": "S16.3",
+   "parent_key": "S16",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create UI banner component for offline/partial data warnings",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "30498f22-14c6-49c3-adf2-3817dc6774ad",
+   "key": "S16.4",
+   "parent_key": "S16",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Log each retry attempt and final outcome",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "3f393a24-eafd-4c4f-ac24-5f084cf4e4f8",
+   "key": "S16.5",
+   "parent_key": "S16",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit tests for retry limits and offline behavior",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Integration"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-016"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "37a69371-f65d-42db-8c4f-41bbd0f8d4a1",
+   "key": "S17",
+   "parent_key": "E5",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "view real‑time availability metrics of the application",
+    "title": "Monitor system availability to meet 99.5 % SLA",
+    "points": 3,
+    "benefit": "I can ensure the service meets the contractual uptime requirement",
+    "persona": "Dispatcher",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": [
+      "Ready: 99.6 %, 99.3 % was not given by the client, confirm it or remove it"
+     ]
+    },
+    "language": "en",
+    "priority": "could",
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "simple calculation and UI display",
+    "priority_reason": "useful for ops but not required for core functionality",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the dashboard shows an uptime percentage calculated as 99.6 % with a 24‑hour rolling window",
+      "when": "the dispatcher opens the availability dashboard",
+      "given": "the application has been running for 30 days",
+      "negative": false
+     },
+     {
+      "then": "an alert icon and the message ‘SLA breach – uptime 99.3 %’ are displayed",
+      "when": "the dashboard refreshes",
+      "given": "the uptime drops below 99.5 % in the last 7 days",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Dispatcher, I want to view real‑time availability metrics of the application so that I can ensure the service meets the contractual uptime requirement."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "59de343d-b32e-47be-ae0f-57a0f04b9bf1",
+   "key": "S17.1",
+   "parent_key": "S17",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate health‑check endpoint with monitoring service",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ee76c8a2-f2ed-4daa-b67d-7e8de27692cd",
+   "key": "S17.2",
+   "parent_key": "S17",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Store uptime data in a time‑series table",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7a612a8d-9aff-4ae8-8458-b88f0979693a",
+   "key": "S17.3",
+   "parent_key": "S17",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Develop dashboard widget to compute and display SLA percentage",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "28353a2a-eebd-49c1-8b52-51ac762dac64",
+   "key": "S17.4",
+   "parent_key": "S17",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add alert threshold logic for <99.5 % uptime",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9418747b-a2b9-4591-9453-d25cf5d6af89",
+   "key": "S17.5",
+   "parent_key": "S17",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create automated tests for metric calculations",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "6 Quality"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-011"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  }
+ ]
+}

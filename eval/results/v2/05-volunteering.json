@@ -1,0 +1,2602 @@
+{
+ "specification": "05-volunteering.md",
+ "upload": {
+  "filename": "05-volunteering.md",
+  "status": "indexed",
+  "chunks": 1,
+  "language": "en",
+  "sections": [
+   "Volunteering app"
+  ],
+  "warnings": []
+ },
+ "seconds": 241,
+ "calls": [
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1007,
+   "output_tokens": 1312,
+   "latency_ms": 1934
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1271,
+   "output_tokens": 429,
+   "latency_ms": 1171
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "RefineOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1386,
+   "output_tokens": 483,
+   "latency_ms": 1015
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1267,
+   "output_tokens": 431,
+   "latency_ms": 898
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "PlanOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1237,
+   "output_tokens": 1074,
+   "latency_ms": 1548
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1422,
+   "output_tokens": 479,
+   "latency_ms": 1138
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1462,
+   "output_tokens": 865,
+   "latency_ms": 1438
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1460,
+   "output_tokens": 828,
+   "latency_ms": 1358
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1438,
+   "output_tokens": 891,
+   "latency_ms": 1587
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1432,
+   "output_tokens": 464,
+   "latency_ms": 992
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1721,
+   "output_tokens": 350,
+   "latency_ms": 772
+  }
+ ],
+ "analysis": {
+  "analysis": {
+   "summary": "The charity wants a modern volunteering app that lets volunteers view and sign up for missions, allows coordinators to create missions and track attendees, provides notifications, handles last‑minute cancellations, and optionally awards badges. The solution must be secure, low‑cost, and delivered quickly.",
+   "goals": [
+    "Provide a modern app for volunteers to view missions and sign up easily",
+    "Enable coordinators to create missions and see who is attending",
+    "Send notifications to relevant users",
+    "Support handling of last‑minute volunteer cancellations",
+    "Award badges to volunteers as recognition",
+    "Deliver a secure solution within a limited budget and short timeline"
+   ],
+   "personas": [
+    {
+     "name": "Volunteer",
+     "description": "A person who browses available missions, signs up for them, receives notifications, may cancel participation, and can earn recognition badges."
+    },
+    {
+     "name": "Coordinator",
+     "description": "A charity staff member who creates missions, monitors volunteer sign‑ups, receives notifications about cancellations, and manages badge awards."
+    }
+   ],
+   "requirements": [
+    {
+     "id": "R-001",
+     "kind": "functional",
+     "title": "View missions",
+     "description": "Volunteers can browse a list of available missions.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-002",
+     "kind": "functional",
+     "title": "Sign up for missions",
+     "description": "Volunteers can sign up for a selected mission with a single action.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-003",
+     "kind": "functional",
+     "title": "Create missions",
+     "description": "Coordinators can create new missions, defining details such as title, description, date, and location.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-004",
+     "kind": "functional",
+     "title": "View attendee list",
+     "description": "Coordinators can see which volunteers have signed up for each mission.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-005",
+     "kind": "functional",
+     "title": "Send notifications",
+     "description": "The system sends notifications to volunteers and coordinators about mission updates, sign‑ups, and cancellations.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-006",
+     "kind": "functional",
+     "title": "Handle last‑minute cancellations",
+     "description": "Volunteers can cancel their participation up to the last minute; coordinators are notified immediately.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-007",
+     "kind": "functional",
+     "title": "Award badges",
+     "description": "The system can award digital badges to volunteers as a form of recognition.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-008",
+     "kind": "non_functional",
+     "title": "Security",
+     "description": "The application must protect user data and restrict access according to roles.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-009",
+     "kind": "constraint",
+     "title": "Cost constraint",
+     "description": "The solution must be delivered at a low cost.",
+     "section": "Volunteering app"
+    },
+    {
+     "id": "R-010",
+     "kind": "constraint",
+     "title": "Rapid delivery",
+     "description": "The app must be delivered as soon as possible.",
+     "section": "Volunteering app"
+    }
+   ],
+   "issues": [
+    {
+     "key": "Q1",
+     "kind": "gap",
+     "problem": "No specific budget amount is defined for the \"not too expensive\" constraint.",
+     "question": "What is the maximum budget allocated for the project?",
+     "sections": [
+      "Volunteering app"
+     ]
+    },
+    {
+     "key": "Q2",
+     "kind": "gap",
+     "problem": "The required delivery date is unspecified.",
+     "question": "By what date must the app be delivered and ready for use?",
+     "sections": [
+      "Volunteering app"
+     ]
+    },
+    {
+     "key": "Q3",
+     "kind": "ambiguity",
+     "problem": "The type and channels of \"notifications\" are not defined.",
+     "question": "Should notifications be sent via email, push, SMS, or in‑app messages, and for which events?",
+     "sections": [
+      "Volunteering app"
+     ]
+    },
+    {
+     "key": "Q4",
+     "kind": "gap",
+     "problem": "Details of the badge system are missing (criteria, display, storage).",
+     "question": "What are the rules for earning badges, how are they presented to volunteers, and where are they stored?",
+     "sections": [
+      "Volunteering app"
+     ]
+    },
+    {
+     "key": "Q5",
+     "kind": "ambiguity",
+     "problem": "The security requirements are vague (e.g., authentication method, data protection standards).",
+     "question": "What security standards (e.g., GDPR, OWASP) and authentication mechanisms are required?",
+     "sections": [
+      "Volunteering app"
+     ]
+    },
+    {
+     "key": "Q6",
+     "kind": "gap",
+     "problem": "No information about user roles, permissions, or access control is provided.",
+     "question": "What specific roles (e.g., admin, coordinator, volunteer) exist and what permissions does each have?",
+     "sections": [
+      "Volunteering app"
+     ]
+    }
+   ],
+   "guidelines": [
+    "Requirements analysis > Ambiguities (requirements-analysis.md)",
+    "Requirements analysis > Missing information (requirements-analysis.md)",
+    "Requirements analysis > Functional and non-functional requirements (requirements-analysis.md)",
+    "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+   ],
+   "checklist": [
+    {
+     "passed": false,
+     "comment": "Several specification needs are not covered by any requirement: notification channels, badge rules, user roles, budget, and delivery date.",
+     "item": "coverage"
+    },
+    {
+     "passed": true,
+     "comment": "All requirements in the analysis are directly derived from the specification.",
+     "item": "faithfulness"
+    },
+    {
+     "passed": true,
+     "comment": "Functional, non‑functional, and constraint categories are used correctly.",
+     "item": "classification"
+    },
+    {
+     "passed": true,
+     "comment": "No duplicate or mixed requirements are present.",
+     "item": "atomicity"
+    },
+    {
+     "passed": true,
+     "comment": "No conflicting requirements identified.",
+     "item": "contradictions"
+    },
+    {
+     "passed": false,
+     "comment": "Missing critical information: budget, delivery date, notification channels, badge rules, security standards, and role definitions.",
+     "item": "gaps"
+    }
+   ],
+   "iterations": 2
+  },
+  "clarifications": [
+   {
+    "key": "Q1",
+    "kind": "gap",
+    "problem": "No specific budget amount is defined for the \"not too expensive\" constraint.",
+    "question": "What is the maximum budget allocated for the project?",
+    "sections": [
+     "Volunteering app"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q2",
+    "kind": "gap",
+    "problem": "The required delivery date is unspecified.",
+    "question": "By what date must the app be delivered and ready for use?",
+    "sections": [
+     "Volunteering app"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q3",
+    "kind": "ambiguity",
+    "problem": "The type and channels of \"notifications\" are not defined.",
+    "question": "Should notifications be sent via email, push, SMS, or in‑app messages, and for which events?",
+    "sections": [
+     "Volunteering app"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q4",
+    "kind": "gap",
+    "problem": "Details of the badge system are missing (criteria, display, storage).",
+    "question": "What are the rules for earning badges, how are they presented to volunteers, and where are they stored?",
+    "sections": [
+     "Volunteering app"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q5",
+    "kind": "ambiguity",
+    "problem": "The security requirements are vague (e.g., authentication method, data protection standards).",
+    "question": "What security standards (e.g., GDPR, OWASP) and authentication mechanisms are required?",
+    "sections": [
+     "Volunteering app"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q6",
+    "kind": "gap",
+    "problem": "No information about user roles, permissions, or access control is provided.",
+    "question": "What specific roles (e.g., admin, coordinator, volunteer) exist and what permissions does each have?",
+    "sections": [
+     "Volunteering app"
+    ],
+    "answer": null
+   }
+  ]
+ },
+ "backlog": [
+  {
+   "id": "7d5d02a8-2877-4d6e-9fc5-de8df8235c53",
+   "key": "E1",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mission Catalog",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Volunteers can browse and view a list of available missions.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7250c8a0-8f51-4fcb-9b6a-f5abd767b400",
+   "key": "E2",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mission Participation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Volunteers can sign up for missions and cancel their participation up to the last minute.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002",
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9f05dda1-3927-4b79-acfe-065f5891ed5a",
+   "key": "E3",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mission Administration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Coordinators can create new missions and view the attendee list for each mission.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003",
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7b93ca8e-4d6d-48ce-bd5d-bce57958fc0d",
+   "key": "E4",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Communication",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "The system sends notifications about mission updates, sign‑ups, and cancellations to volunteers and coordinators.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "dbb0c98e-9acd-4402-8145-0bfcb79d751f",
+   "key": "E5",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Recognition",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "The system can award digital badges to volunteers as a form of recognition.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d6efb9c4-bff8-4cf8-800d-cb8d9b881b3a",
+   "key": "N1",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Security Framework",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Implement authentication, role‑based access control and data protection to satisfy security requirement.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fae18b23-4d33-4e6e-9847-63dd62a831ca",
+   "key": "N2",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Low‑Cost Architecture",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Design a cloud‑native, serverless architecture that minimizes hosting and operational expenses.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b8861bb9-27c9-4619-b274-399c7009d677",
+   "key": "N3",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Rapid Delivery CI/CD Pipeline",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Set up automated build, test and deployment pipelines to enable fast, reliable releases.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-010"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f588af19-9da3-4966-9727-ead1e70b10fa",
+   "key": "N4",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Notification Service Integration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Provide a flexible notification layer that can support email, push, SMS or in‑app messages as decided later.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a4f8e328-79a4-497c-abee-32cc34b65eb8",
+   "key": "N5",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Badge Management Platform",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Create a reusable component for badge definition, storage and presentation, supporting future rule changes.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6463c0d5-a049-4317-b54d-7aa4735a63b1",
+   "key": "K1",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Notification Channel Decision",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Which notification channels (email, push, SMS, in‑app) are required for each event and what providers should be used?",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "cf6db0cb-a257-4ac7-992f-3fbf770730b1",
+   "key": "K2",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Badge Rules and Presentation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "What are the criteria for earning badges, how are they displayed to volunteers, and where are badge assets stored?",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8a8b8455-b4f4-4589-a31c-d8b93643164d",
+   "key": "K3",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Security Standards and Authentication",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Which security standards (e.g., GDPR, OWASP) and authentication mechanisms (e.g., OAuth2, SSO) must be implemented?",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c214b5d7-dce3-4ae6-9331-6da35d9c25a8",
+   "key": "S1",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "browse the list of available missions",
+    "title": "Browse available missions",
+    "points": 2,
+    "benefit": "I can select a mission that matches my interests and availability",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "simple read‑only view with minimal business logic",
+    "priority_reason": "volunteers cannot select missions without a catalog",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system displays a list of all missions that are currently open for registration",
+      "when": "they navigate to the Mission Catalog page",
+      "given": "the volunteer is logged into the app",
+      "negative": false
+     },
+     {
+      "then": "each mission shows its title, date, location and a short description",
+      "when": "the volunteer scrolls through the list",
+      "given": "the mission list is displayed",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Volunteer, I want to browse the list of available missions so that I can select a mission that matches my interests and availability."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "db9963c9-9ffd-49e6-8124-7c666caee1d1",
+   "key": "S1.1",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create API endpoint to retrieve open missions",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "24b6e691-affc-45f1-a0f2-16029648842a",
+   "key": "S1.2",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement backend filter for mission status = open",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "4450232b-78cf-421c-8497-a8e12c1ff69d",
+   "key": "S1.3",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design UI component for mission list with title, date, location, description",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a099a24e-094f-42e3-8cc3-51d1c4400990",
+   "key": "S1.4",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate API with UI and handle loading states",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "07622038-8bf4-4995-8976-9e303c854dad",
+   "key": "S1.5",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit and UI tests for the mission list view",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a5c8930c-d096-43fb-987f-7bd63ae59680",
+   "key": "S2",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "sign up for a mission",
+    "title": "Volunteer signs up for a mission",
+    "points": 3,
+    "benefit": "I am sure my participation is recorded",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "simple CRUD with a duplicate‑check rule",
+    "priority_reason": "volunteers must be able to join missions",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system registers the volunteer as an attendee and shows a confirmation message",
+      "when": "the volunteer taps the 'Sign Up' button",
+      "given": "the volunteer is logged in and views an open mission",
+      "negative": false
+     },
+     {
+      "then": "the system displays an error that the volunteer is already registered and does not create a duplicate entry",
+      "when": "the volunteer taps the 'Sign Up' button again",
+      "given": "the volunteer has already signed up for the mission",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Volunteer, I want to sign up for a mission so that I am sure my participation is recorded."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "298c50cf-5028-405d-a81a-0fb87741cc14",
+   "key": "S2.1",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create API endpoint to add volunteer to mission attendees",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "4e77a24c-39e5-4204-9b25-6a28d15a48bc",
+   "key": "S2.2",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement UI button with single‑tap action",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d58eb784-7ccd-4d1c-99fc-4e222d08630b",
+   "key": "S2.3",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add server‑side check for existing registration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "be254b07-c7c0-4bda-8181-dd6ec1f71282",
+   "key": "S2.4",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Return success or error response to UI",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "49e44b8b-e063-46c3-a142-59f1873f20bd",
+   "key": "S2.5",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit and integration tests for sign‑up flow",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9521eb52-ce61-414b-8bc0-4ca18cb4320b",
+   "key": "S3",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "cancel my participation in a mission",
+    "title": "Volunteer cancels participation up to the last minute",
+    "points": 5,
+    "benefit": "I am sure the coordinator is informed and my spot is freed",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "includes time validation and real‑time notification logic",
+    "priority_reason": "cancellations affect mission planning and coordinator awareness",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the system removes the volunteer from the attendee list, sends an immediate notification to the coordinator, and shows a cancellation confirmation",
+      "when": "the volunteer selects 'Cancel Participation' before the mission start time",
+      "given": "the volunteer is logged in and has an upcoming mission registration",
+      "negative": false
+     },
+     {
+      "then": "the system displays an error that cancellation is no longer allowed and leaves the registration unchanged",
+      "when": "the volunteer attempts to cancel participation",
+      "given": "the mission start time has passed",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Volunteer, I want to cancel my participation in a mission so that I am sure the coordinator is informed and my spot is freed."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8085239c-3e3b-4b3c-b29d-973995a73910",
+   "key": "S3.1",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add cancel button to mission detail view",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a643ae50-056d-4856-9b4e-441190eaabe9",
+   "key": "S3.2",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create API to delete volunteer from mission attendees",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b13015a0-e526-4147-b635-1d06e2332895",
+   "key": "S3.3",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement time‑check to reject cancellations after start time",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1d028da9-a187-42e4-9ecf-d1ebe3b49527",
+   "key": "S3.4",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Trigger push/email notification to coordinator on successful cancellation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "dcaea564-4571-4c94-a740-f278b90c296f",
+   "key": "S3.5",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write tests for successful and rejected cancellation scenarios",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a1be9756-a24f-4d5a-a833-fff8bccfd4da",
+   "key": "S4",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "create a mission with title, description, date and location",
+    "title": "Create a new mission",
+    "points": 5,
+    "benefit": "I can organize volunteer activities",
+    "persona": "Coordinator",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "multiple validation rules and data persistence",
+    "priority_reason": "missions are core to the app functionality",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the new mission appears in the mission list with the entered details",
+      "when": "they fill in all required fields with valid data and press Save",
+      "given": "the coordinator is logged into the app and on the mission creation page",
+      "negative": false
+     },
+     {
+      "then": "an error message is shown and the mission is not created",
+      "when": "they leave a required field empty or enter an invalid date",
+      "given": "the coordinator is on the mission creation page",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Coordinator, I want to create a mission with title, description, date and location so that I can organize volunteer activities."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2182f984-689c-4555-8ef0-7f079c5d89d8",
+   "key": "S4.1",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Design the mission creation form UI",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2b7add49-22dc-4691-891c-545f43b9dc58",
+   "key": "S4.2",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement backend endpoint to store mission data",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8ef85807-43cd-4247-a9a3-5a1e86850398",
+   "key": "S4.3",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add validation for required fields and date format",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "db104e3c-b5fd-4740-875e-0c69ac07dc34",
+   "key": "S4.4",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Connect the form to the backend service",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "07ad1ac9-d3c2-41a3-9200-aca1ae9046f8",
+   "key": "S4.5",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit and integration tests for creation flow",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6fa07da0-a5c1-4cc1-b2e7-4d51a1c99c40",
+   "key": "S5",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "view the list of volunteers signed up for a mission",
+    "title": "View attendee list for a mission",
+    "points": 3,
+    "benefit": "I can track volunteer participation",
+    "persona": "Coordinator",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "simple data retrieval and display",
+    "priority_reason": "coordinators need to manage volunteers",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the attendee list shows the names and contact details of all volunteers who have signed up",
+      "when": "they open the mission details",
+      "given": "the coordinator is logged in and selects a mission from the mission list",
+      "negative": false
+     },
+     {
+      "then": "a message indicates that no volunteers have registered yet",
+      "when": "they open the attendee list",
+      "given": "the coordinator is viewing a mission with no sign‑ups",
+      "negative": false
+     }
+    ],
+    "sentence": "As a Coordinator, I want to view the list of volunteers signed up for a mission so that I can track volunteer participation."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "31edccc8-219d-4d58-ae8c-505b1f959718",
+   "key": "S5.1",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create UI component for attendee list",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "681ebf2a-56e1-4a91-be81-5d18bea47762",
+   "key": "S5.2",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement API to retrieve volunteers for a mission",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "65c2007a-061d-4edc-ba6b-a208af30d95a",
+   "key": "S5.3",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate the component with the mission details view",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8ece36cd-8377-4559-8699-ee2713ea4ac0",
+   "key": "S5.4",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Handle empty list display",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f19e9d45-6e27-49dc-916c-129a1c6a887e",
+   "key": "S5.5",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add tests for data retrieval and UI rendering",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0ce99bce-2aef-4039-b8b6-07610e708dd9",
+   "key": "S6",
+   "parent_key": "E4",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "receive a notification when a mission I am interested in is updated",
+    "title": "Volunteer receives mission update notifications",
+    "points": 3,
+    "benefit": "I stay informed about changes and can adjust my plans accordingly",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Straightforward event handling with a simple preference check",
+    "priority_reason": "Essential for keeping volunteers informed about mission changes",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the volunteer receives a push notification containing the updated information",
+      "when": "the coordinator updates the mission details",
+      "given": "a volunteer has opted in to receive notifications",
+      "negative": false
+     },
+     {
+      "then": "the volunteer does not receive any notification",
+      "when": "the coordinator updates the mission details",
+      "given": "a volunteer has opted out of notifications",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Volunteer, I want to receive a notification when a mission I am interested in is updated so that I stay informed about changes and can adjust my plans accordingly."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "32675ade-486e-4a69-9b3a-f623ce3ba6fc",
+   "key": "S6.1",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement notification preference setting for volunteers",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "afc6a94c-3a10-4e0c-9cef-94c172c1e546",
+   "key": "S6.2",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create event listener for mission update actions",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e6ed114a-a302-4b50-b9dc-5f86c7ec6728",
+   "key": "S6.3",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Integrate push notification service",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2f79c89c-933d-466a-95e0-3aa72e454215",
+   "key": "S6.4",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Map updated mission data to notification payload",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "b1849553-4e10-4dd6-bbba-4278cce59fee",
+   "key": "S6.5",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Write unit and integration tests for both opt‑in and opt‑out scenarios",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "4c8516c3-e34a-40ad-a740-c89c167d64c8",
+   "key": "S7",
+   "parent_key": "E4",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "be notified when a volunteer signs up for or cancels a mission",
+    "title": "Coordinator receives sign‑up and cancellation notifications",
+    "points": 3,
+    "benefit": "I can manage attendance and react quickly to changes",
+    "persona": "Coordinator",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Similar complexity to the volunteer notification flow, limited to email delivery",
+    "priority_reason": "Critical for coordinators to track attendance and handle last‑minute changes",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the coordinator receives an email summarising the new attendee",
+      "when": " a volunteer signs up for a mission",
+      "given": "a coordinator has enabled notifications for their missions",
+      "negative": false
+     },
+     {
+      "then": "the coordinator receives an email indicating the cancellation",
+      "when": " a volunteer cancels their participation",
+      "given": "a coordinator has enabled notifications for their missions",
+      "negative": false
+     },
+     {
+      "then": "the coordinator does not receive any email",
+      "when": " a volunteer signs up or cancels",
+      "given": "a coordinator has disabled notifications for their missions",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Coordinator, I want to be notified when a volunteer signs up for or cancels a mission so that I can manage attendance and react quickly to changes."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "3d1bf745-eda3-4074-837c-7d4fb307e613",
+   "key": "S7.1",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add notification toggle to coordinator mission settings",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "0fa2a713-b9fd-4d9e-a6e8-e1b21205035a",
+   "key": "S7.2",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create listeners for volunteer sign‑up and cancellation events",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "311a5953-dcb0-429c-90ea-f18a2e1af78e",
+   "key": "S7.3",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Generate email content for sign‑up and cancellation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e5de61ec-ea73-4cae-8add-38af96012966",
+   "key": "S7.4",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Send emails via the chosen mail service",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ffd4d20b-c8de-4213-b63d-47be8e50c788",
+   "key": "S7.5",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Test both enabled and disabled notification paths",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fb4e9f7c-dbbc-4db9-8b98-787516ea145c",
+   "key": "S8",
+   "parent_key": "E5",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "receive a digital badge for completing a mission",
+    "title": "Award digital badge after mission completion",
+    "points": 5,
+    "benefit": "I feel recognized for my contribution",
+    "persona": "Volunteer",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "en",
+    "priority": "must",
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "multiple business rules and UI updates are required",
+    "priority_reason": "recognition is a core feature of the app",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "the volunteer sees the new badge displayed in their profile",
+      "when": "the system processes the mission completion",
+      "given": "the volunteer has successfully completed a mission and meets the badge criteria",
+      "negative": false
+     },
+     {
+      "then": "no badge is added and the volunteer receives a message explaining why",
+      "when": "the system checks eligibility after mission completion",
+      "given": "the volunteer has not met the badge criteria",
+      "negative": true
+     }
+    ],
+    "sentence": "As a Volunteer, I want to receive a digital badge for completing a mission so that I feel recognized for my contribution."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9d27d516-eb36-4b1f-abbb-3009cf5c8d76",
+   "key": "S8.1",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implement badge eligibility rules based on mission data",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "89eb0c80-9ead-41f4-815a-0a5ca13bef32",
+   "key": "S8.2",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Create API endpoint to assign a badge to a volunteer",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "81da6168-2b5a-402a-b8f4-e0b33308962a",
+   "key": "S8.3",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Update volunteer profile UI to show earned badges",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "15c99c4c-4389-4418-856d-269ed3a69a84",
+   "key": "S8.4",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add notification message for successful badge award",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "da60e6fe-2894-4e7c-ab21-4d5a8467c2b1",
+   "key": "S8.5",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Add error handling for ineligible cases",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "Volunteering app"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  }
+ ]
+}

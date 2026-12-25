@@ -1,0 +1,24 @@
+[
+ {
+  "model": "openai/gpt-oss-20b",
+  "clear matches": 20,
+  "missed": [
+   "v1 02-event-tickets Q1",
+   "v2 02-event-tickets Q1",
+   "v2 03-cantine Q1",
+   "v1 04-field-service Q1",
+   "v2 04-field-service Q1"
+  ],
+  "invented": [],
+  "no valid answer": []
+ },
+ {
+  "model": "openai/gpt-oss-120b",
+  "clear matches": 20,
+  "missed": [
+   "v1 03-cantine Q5"
+  ],
+  "invented": [],
+  "no valid answer": []
+ }
+]

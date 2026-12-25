@@ -242,7 +242,7 @@ one, a Content-Security-Policy, secrets only in `.env`, ports open on the local 
 
 ### 4.10 Tests
 
-There are 81 automated tests. They use a scripted model and a simulated GitHub MCP server, with a real PostgreSQL and a real Redis. They are therefore
+There are 83 automated tests. They use a scripted model and a simulated GitHub MCP server, with a real PostgreSQL and a real Redis. They are therefore
 repeatable, free and fast, and each test file runs in its own container and database. Code style and types (mypy in strict
 mode) are checked too. GitHub Actions runs the same script on every pull request and on main. What these tests do *not* prove is the
 quality of the model's writing: this is the role of the evaluation.

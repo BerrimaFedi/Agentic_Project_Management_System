@@ -1,0 +1,2673 @@
+{
+ "specification": "03-cantine.docx",
+ "upload": {
+  "filename": "03-cantine.docx",
+  "status": "indexed",
+  "chunks": 10,
+  "language": "fr",
+  "sections": [
+   "Introduction",
+   "1 Contexte",
+   "2 Utilisateurs",
+   "3 Fonctions > 3.1 Réservations",
+   "3 Fonctions > 3.2 Régimes et allergies",
+   "3 Fonctions > 3.3 Pointage",
+   "3 Fonctions > 3.4 Menus",
+   "3 Fonctions > 3.5 Facturation",
+   "4 Tarifs",
+   "5 Exigences et contraintes"
+  ],
+  "warnings": []
+ },
+ "seconds": 441,
+ "calls": [
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 1,
+   "valid": false,
+   "error": "requirement 'Calcul du prix du repas': '600 €' is not in the specification. Do not invent it; ask a question about it if it matters; requirement 'Calcul du prix du repas': '1200 €' is not in the specification. Do not invent it; ask a question about it if it matters",
+   "input_tokens": 1333,
+   "output_tokens": 1650,
+   "latency_ms": 2575
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "ProfileOut",
+   "attempt": 2,
+   "valid": true,
+   "error": null,
+   "input_tokens": 2464,
+   "output_tokens": 1500,
+   "latency_ms": 1943
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1797,
+   "output_tokens": 606,
+   "latency_ms": 1182
+  },
+  {
+   "agent": "analyst",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "RefineOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1860,
+   "output_tokens": 452,
+   "latency_ms": 1408
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 1,
+   "valid": false,
+   "error": "Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'problems'",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 2,
+   "valid": false,
+   "error": "Generated JSON does not match the expected schema. Please adjust your prompt. See 'failed_generation' for more details. Error: jsonschema: '' does not validate with /required: missing properties: 'problems'",
+   "input_tokens": 0,
+   "output_tokens": 0,
+   "latency_ms": 0
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "CritiqueOut",
+   "attempt": 3,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1984,
+   "output_tokens": 507,
+   "latency_ms": 1150
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "PlanOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1449,
+   "output_tokens": 1238,
+   "latency_ms": 2023
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1332,
+   "output_tokens": 880,
+   "latency_ms": 1324
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1321,
+   "output_tokens": 928,
+   "latency_ms": 1474
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1325,
+   "output_tokens": 681,
+   "latency_ms": 1181
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1309,
+   "output_tokens": 522,
+   "latency_ms": 1036
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "StoriesOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1386,
+   "output_tokens": 1164,
+   "latency_ms": 2169
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 2201,
+   "output_tokens": 358,
+   "latency_ms": 693
+  },
+  {
+   "agent": "backlog",
+   "model": "openai/gpt-oss-120b",
+   "output_schema": "RewriteOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 1264,
+   "output_tokens": 653,
+   "latency_ms": 1419
+  },
+  {
+   "agent": "critic",
+   "model": "openai/gpt-oss-20b",
+   "output_schema": "ReviewOut",
+   "attempt": 1,
+   "valid": true,
+   "error": null,
+   "input_tokens": 918,
+   "output_tokens": 155,
+   "latency_ms": 426
+  }
+ ],
+ "analysis": {
+  "analysis": {
+   "summary": "Le projet vise à digitaliser la réservation des repas scolaires pour la commune de Valbrune, réduire le gaspillage alimentaire et fournir une gestion fluide des menus, des allergies, du pointage et de la facturation, tout en respectant les exigences de protection des données et d'accessibilité.",
+   "goals": [
+    "Digitaliser la réservation des repas pour les parents.",
+    "Réduire le gaspillage alimentaire (actuellement 12 % des repas préparés).",
+    "Assurer la traçabilité des allergies et des présences.",
+    "Automatiser la génération de factures mensuelles.",
+    "Respecter le RGPD et les exigences d'accessibilité."
+   ],
+   "personas": [
+    {
+     "name": "Parent",
+     "description": "Réserve et annule les repas de ses enfants, déclare les allergies et consulte les factures."
+    },
+    {
+     "name": "Agent de cantine",
+     "description": "Pointe les présences des enfants sur tablette, reçoit les alertes d’allergies et applique les majorations éventuelles."
+    },
+    {
+     "name": "Responsable",
+     "description": "Établit et publie les menus, suit les commandes et les facturations."
+    }
+   ],
+   "requirements": [
+    {
+     "id": "R-001",
+     "kind": "functional",
+     "title": "Réservation de repas",
+     "description": "Le parent peut réserver ou annuler un repas pour chaque enfant jusqu'à la veille à 10 h, et peut effectuer une réservation pour une semaine complète.",
+     "section": "3 Fonctions > 3.1 Réservations"
+    },
+    {
+     "id": "R-002",
+     "kind": "functional",
+     "title": "Déclaration des allergies",
+     "description": "Le parent déclare les allergies de son enfant ; l'agent de cantine voit une alerte lorsqu'un enfant allergique est servi.",
+     "section": "3 Fonctions > 3.2 Régimes et allergies"
+    },
+    {
+     "id": "R-003",
+     "kind": "functional",
+     "title": "Pointage des présences",
+     "description": "L'agent pointe les présences sur une tablette ; un enfant présent sans réservation reçoit un repas avec une majoration appliquée.",
+     "section": "3 Fonctions > 3.3 Pointage"
+    },
+    {
+     "id": "R-004",
+     "kind": "functional",
+     "title": "Publication des menus",
+     "description": "Le responsable publie les menus au moins 7 jours à l'avance.",
+     "section": "3 Fonctions > 3.4 Menus"
+    },
+    {
+     "id": "R-005",
+     "kind": "functional",
+     "title": "Facturation mensuelle",
+     "description": "Une facture est générée chaque mois pour chaque famille, en fonction du quotient familial et du nombre de repas consommés.",
+     "section": "3 Fonctions > 3.5 Facturation"
+    },
+    {
+     "id": "R-006",
+     "kind": "functional",
+     "title": "Tarification des repas",
+     "description": "Le prix du repas est déterminé selon le quotient familial : Moins de 600 → 1,20 EUR, De 600 à 1200 → 2,90 EUR, Plus de 1200 → 4,50 EUR.",
+     "section": "4 Tarifs"
+    },
+    {
+     "id": "R-007",
+     "kind": "non_functional",
+     "title": "Protection des données de santé",
+     "description": "Les données de santé des enfants sont protégées conformément au RGPD.",
+     "section": "5 Exigences et contraintes"
+    },
+    {
+     "id": "R-008",
+     "kind": "non_functional",
+     "title": "Accessibilité",
+     "description": "L'application doit être simple à utiliser et accessible aux personnes handicapées.",
+     "section": "5 Exigences et contraintes"
+    },
+    {
+     "id": "R-009",
+     "kind": "constraint",
+     "title": "Date de mise en service",
+     "description": "L'application doit être opérationnelle pour la rentrée de septembre.",
+     "section": "5 Exigences et contraintes"
+    },
+    {
+     "id": "R-010",
+     "kind": "out_of_scope",
+     "title": "Paiement en ligne hors périmètre",
+     "description": "Le paiement en ligne n'est pas prévu dans cette version.",
+     "section": "5 Exigences et contraintes"
+    }
+   ],
+   "issues": [
+    {
+     "key": "Q1",
+     "kind": "ambiguity",
+     "problem": "Le montant de la majoration appliquée lorsqu’un enfant présent sans réservation reçoit un repas n’est pas précisé.",
+     "question": "Quel est le pourcentage ou le montant fixe de la majoration à appliquer ?",
+     "sections": [
+      "3 Fonctions > 3.3 Pointage"
+     ]
+    },
+    {
+     "key": "Q2",
+     "kind": "ambiguity",
+     "problem": "L’expression « simple à utiliser » est vague et ne définit pas de critères mesurables.",
+     "question": "Quelles métriques (temps de tâche, nombre d’étapes, taux d’erreur) seront utilisées pour valider la simplicité d’utilisation ?",
+     "sections": [
+      "5 Exigences et contraintes"
+     ]
+    },
+    {
+     "key": "Q3",
+     "kind": "gap",
+     "problem": "Aucun scénario d’erreur n’est décrit pour les réservations (ex. dépassement du délai, conflit de créneau).",
+     "question": "Comment le système doit‑il réagir lorsqu’une réservation est tentée après 10 h la veille ou lorsqu’un parent essaie de réserver plus que le nombre de places disponibles ?",
+     "sections": [
+      "3 Fonctions > 3.1 Réservations"
+     ]
+    },
+    {
+     "key": "Q4",
+     "kind": "gap",
+     "problem": "Le calcul du quotient familial n’est pas détaillé (revenus, nombre de personnes, etc.).",
+     "question": "Quelles données sont nécessaires pour déterminer le quotient familial et comment seront‑elles collectées ?",
+     "sections": [
+      "4 Tarifs"
+     ]
+    },
+    {
+     "key": "Q5",
+     "kind": "ambiguity",
+     "problem": "Le niveau d’accessibilité requis (WCAG 2.1 niveau A, AA, etc.) n’est pas spécifié.",
+     "question": "Quel standard d’accessibilité doit être respecté pour déclarer l’application « accessible aux personnes handicapées » ?",
+     "sections": [
+      "5 Exigences et contraintes"
+     ]
+    },
+    {
+     "key": "Q6",
+     "kind": "gap",
+     "problem": "Aucun dispositif de sauvegarde ou de continuité de service n’est mentionné.",
+     "question": "Quelles exigences de disponibilité, de sauvegarde des données et de reprise après sinistre sont attendues ?",
+     "sections": [
+      "5 Exigences et contraintes"
+     ]
+    },
+    {
+     "key": "Q7",
+     "kind": "gap",
+     "problem": "Comportement du système lorsqu’une réservation est tentée après 10 h la veille.",
+     "question": "Le système doit‑il refuser la réservation avec un message d’erreur, proposer une alternative ou autoriser la réservation avec une majoration ?",
+     "sections": [
+      "3 Fonctions > 3.1 Réservations"
+     ]
+    },
+    {
+     "key": "Q8",
+     "kind": "gap",
+     "problem": "Exigences de disponibilité, de sauvegarde des données et de reprise après sinistre.",
+     "question": "Quel niveau de disponibilité (ex. 99,9 %), quelles stratégies de sauvegarde (fréquence, stockage) et quels objectifs de reprise (RTO/RPO) sont attendus pour l’application ?",
+     "sections": [
+      "5 Exigences et contraintes"
+     ]
+    },
+    {
+     "key": "Q9",
+     "kind": "gap",
+     "problem": "Données nécessaires pour déterminer le quotient familial et méthode de collecte.",
+     "question": "Quelles informations (revenus, nombre de parts, etc.) doivent être saisies, et comment seront‑elles vérifiées ou importées dans le système ?",
+     "sections": [
+      "4 Tarifs"
+     ]
+    }
+   ],
+   "guidelines": [
+    "Requirements analysis > Ambiguities (requirements-analysis.md)",
+    "Requirements analysis > Missing information (requirements-analysis.md)",
+    "Requirements analysis > Functional and non-functional requirements (requirements-analysis.md)",
+    "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+   ],
+   "checklist": [
+    {
+     "passed": true,
+     "comment": "Toutes les exigences de la spécification sont couvertes par des exigences dans l’analyse.",
+     "item": "coverage"
+    },
+    {
+     "passed": true,
+     "comment": "Aucune invention ni distorsion n’est détectée ; l’analyse reflète fidèlement le texte de la spécification.",
+     "item": "faithfulness"
+    },
+    {
+     "passed": true,
+     "comment": "Les exigences sont correctement classées en fonctionnelles, non fonctionnelles, contraintes et hors périmètre.",
+     "item": "classification"
+    },
+    {
+     "passed": true,
+     "comment": "Aucune exigence n’est doublée ni mélange deux besoins distincts.",
+     "item": "atomicity"
+    },
+    {
+     "passed": true,
+     "comment": "Aucune contradiction n’est identifiée entre les exigences.",
+     "item": "contradictions"
+    },
+    {
+     "passed": false,
+     "comment": "Plusieurs informations manquantes ou ambiguës nécessitent clarification.",
+     "item": "gaps"
+    }
+   ],
+   "iterations": 2
+  },
+  "clarifications": [
+   {
+    "key": "Q1",
+    "kind": "ambiguity",
+    "problem": "Le montant de la majoration appliquée lorsqu’un enfant présent sans réservation reçoit un repas n’est pas précisé.",
+    "question": "Quel est le pourcentage ou le montant fixe de la majoration à appliquer ?",
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q2",
+    "kind": "ambiguity",
+    "problem": "L’expression « simple à utiliser » est vague et ne définit pas de critères mesurables.",
+    "question": "Quelles métriques (temps de tâche, nombre d’étapes, taux d’erreur) seront utilisées pour valider la simplicité d’utilisation ?",
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q3",
+    "kind": "gap",
+    "problem": "Aucun scénario d’erreur n’est décrit pour les réservations (ex. dépassement du délai, conflit de créneau).",
+    "question": "Comment le système doit‑il réagir lorsqu’une réservation est tentée après 10 h la veille ou lorsqu’un parent essaie de réserver plus que le nombre de places disponibles ?",
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q4",
+    "kind": "gap",
+    "problem": "Le calcul du quotient familial n’est pas détaillé (revenus, nombre de personnes, etc.).",
+    "question": "Quelles données sont nécessaires pour déterminer le quotient familial et comment seront‑elles collectées ?",
+    "sections": [
+     "4 Tarifs"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q5",
+    "kind": "ambiguity",
+    "problem": "Le niveau d’accessibilité requis (WCAG 2.1 niveau A, AA, etc.) n’est pas spécifié.",
+    "question": "Quel standard d’accessibilité doit être respecté pour déclarer l’application « accessible aux personnes handicapées » ?",
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q6",
+    "kind": "gap",
+    "problem": "Aucun dispositif de sauvegarde ou de continuité de service n’est mentionné.",
+    "question": "Quelles exigences de disponibilité, de sauvegarde des données et de reprise après sinistre sont attendues ?",
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q7",
+    "kind": "gap",
+    "problem": "Comportement du système lorsqu’une réservation est tentée après 10 h la veille.",
+    "question": "Le système doit‑il refuser la réservation avec un message d’erreur, proposer une alternative ou autoriser la réservation avec une majoration ?",
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q8",
+    "kind": "gap",
+    "problem": "Exigences de disponibilité, de sauvegarde des données et de reprise après sinistre.",
+    "question": "Quel niveau de disponibilité (ex. 99,9 %), quelles stratégies de sauvegarde (fréquence, stockage) et quels objectifs de reprise (RTO/RPO) sont attendus pour l’application ?",
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "answer": null
+   },
+   {
+    "key": "Q9",
+    "kind": "gap",
+    "problem": "Données nécessaires pour déterminer le quotient familial et méthode de collecte.",
+    "question": "Quelles informations (revenus, nombre de parts, etc.) doivent être saisies, et comment seront‑elles vérifiées ou importées dans le système ?",
+    "sections": [
+     "4 Tarifs"
+    ],
+    "answer": null
+   }
+  ]
+ },
+ "backlog": [
+  {
+   "id": "a799e65e-4415-4eb6-b388-bd325b5d3e95",
+   "key": "E1",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Gestion des réservations de repas",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Permet aux parents de réserver ou d'annuler des repas pour leurs enfants, avec gestion des limites temporelles et du nombre de places disponibles.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ac7f7506-0468-4aa8-b4ac-1a5dce8d8465",
+   "key": "E2",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Gestion des allergies",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Collecte les déclarations d’allergies des enfants et alerte les agents de cantine lors du service.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7ae6f5e9-6f04-4b48-b3d7-2ebcfff6755d",
+   "key": "E3",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Gestion des présences et majoration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Pointage des présences par les agents, attribution d’une majoration lorsqu’un enfant présent n’a pas de réservation.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e3509cec-4f81-4365-bb15-df5bf197ecee",
+   "key": "E4",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Publication des menus",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Le responsable publie les menus au moins 7 jours à l’avance afin que les parents puissent planifier leurs réservations.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ff951da4-399e-43db-a4c8-4f9b8064ecb3",
+   "key": "E5",
+   "parent_key": null,
+   "type": "epic",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Facturation et tarification des repas",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.5 Facturation",
+     "4 Tarifs"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Epics (epics-enablers-spikes.md)"
+    ],
+    "description": "Génération mensuelle des factures selon le quotient familial et le nombre de repas consommés, avec grille tarifaire définie.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005",
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "07698191-9dfe-43ac-a4d5-f2f832c0fdd1",
+   "key": "N1",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Sécurité et protection des données de santé",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Mise en place d’une architecture conforme au RGPD pour protéger les données de santé des enfants.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-007"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d036b113-e03c-46b3-b1d7-d0f8b1ba442a",
+   "key": "N2",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Accessibilité de l’application",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Application conforme aux standards d’accessibilité (WCAG 2.1 AA) afin d’être utilisable par les personnes handicapées.",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "19849f37-d724-4447-83e2-ce5afff37f15",
+   "key": "N3",
+   "parent_key": null,
+   "type": "enabler",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Infrastructure de disponibilité et de reprise",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Enablers (epics-enablers-spikes.md)"
+    ],
+    "description": "Déploiement d’une infrastructure assurant une disponibilité cible (ex. 99,9 %), sauvegardes régulières et plan de reprise après sinistre (RTO/RPO).",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-009"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e4c8f4ed-97a1-4277-a002-c192e60c0f64",
+   "key": "K1",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Détermination du calcul de la majoration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Quel est le pourcentage ou le montant fixe de la majoration à appliquer lorsqu’un enfant présent n’a pas de réservation ?",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e514d874-5c70-43ea-b79b-2422a2cf08d4",
+   "key": "K2",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Critères de validation de l’accessibilité et de l’utilisabilité",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "5 Exigences et contraintes"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Quelles métriques (temps de tâche, nombre d’étapes, taux d’erreur) et quel standard d’accessibilité (ex. WCAG 2.1 AA) seront utilisés pour valider la simplicité d’utilisation et l’accessibilité ?",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-008"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2a4dbe58-222d-4696-96e4-4971d94a6513",
+   "key": "K3",
+   "parent_key": null,
+   "type": "spike",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Comportement de la réservation hors délai et gestion des capacités",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "en",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [
+     "Epics, enablers and spikes > Spikes (epics-enablers-spikes.md)"
+    ],
+    "description": "Comment le système doit‑il réagir lorsqu’une réservation est tentée après 10 h la veille ou lorsqu’il n’y a plus de places disponibles ? Doit‑il refuser, proposer une alternative ou autoriser avec majoration ?",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6e9d9971-29e5-4554-8ee7-0c0b99daa3f6",
+   "key": "S1",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "réserver un repas pour mon enfant",
+    "title": "Réserver un repas pour un enfant",
+    "points": 5,
+    "benefit": "je suis sûr que le repas sera comptabilisé et préparé",
+    "persona": "Parent",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Implémentation de la logique de disponibilité et de la contrainte horaire",
+    "priority_reason": "Sans réservation les parents ne peuvent pas garantir les repas",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "Le repas apparaît comme réservé dans le tableau de bord avec la date et le menu affichés",
+      "when": "Il choisit la date du repas avant 10 h la veille et clique sur « Réserver »",
+      "given": "Le parent est connecté et a sélectionné l'enfant dans l'application",
+      "negative": false
+     },
+     {
+      "then": "Un message d’erreur « Plus de places disponibles » s’affiche et aucune réservation n’est ajoutée",
+      "when": "Il tente de réserver un repas supplémentaire",
+      "given": "Le parent a déjà réservé le nombre maximal de places disponibles pour cette date",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant que Parent, je veux réserver un repas pour mon enfant, car ainsi je suis sûr que le repas sera comptabilisé et préparé."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "aa8d6e3f-b20f-4716-93e9-b2d38b6a1b9d",
+   "key": "S1.1",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Créer l’API de réservation avec vérification de la date limite",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "9a3a04af-94bb-4d3c-ac46-b309b07701ab",
+   "key": "S1.2",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implémenter la logique de contrôle du nombre de places disponibles",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "de70dd2b-6d92-4f66-8288-3cfdae202eed",
+   "key": "S1.3",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Développer l’interface mobile pour sélectionner la date et confirmer",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6f7b28ca-a565-4778-8f59-e1aa45f916d7",
+   "key": "S1.4",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Ajouter les messages d’erreur et les notifications de succès",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "04d4e33b-c510-47e4-bf97-6cc798ef2d53",
+   "key": "S1.5",
+   "parent_key": "S1",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Écrire les tests unitaires et d’intégration",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "86743fe8-f099-49a8-abed-d0ca98801d20",
+   "key": "S2",
+   "parent_key": "E1",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "annuler un repas réservé pour mon enfant",
+    "title": "Annuler un repas réservé",
+    "points": 3,
+    "benefit": "je suis sûr de ne pas être facturé pour un repas non consommé",
+    "persona": "Parent",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Logique simple de vérification de délai et mise à jour de la réservation",
+    "priority_reason": "L’annulation est indispensable pour éviter la facturation erronée",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "Le repas disparaît de la liste et un accusé de réception d’annulation est affiché",
+      "when": "Il sélectionne un repas dont la date est avant 10 h la veille et clique sur « Annuler »",
+      "given": "Le parent est connecté et voit la liste des repas réservés",
+      "negative": false
+     },
+     {
+      "then": "Un message d’erreur « Annulation impossible après 10 h la veille » s’affiche et la réservation reste inchangée",
+      "when": "Il clique sur « Annuler »",
+      "given": "Le parent tente d’annuler un repas après 10 h la veille",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant que Parent, je veux annuler un repas réservé pour mon enfant, car ainsi je suis sûr de ne pas être facturé pour un repas non consommé."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bc05a6ac-a600-4607-9eff-fe165eb611c4",
+   "key": "S2.1",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Ajouter le bouton d’annulation dans l’interface des réservations",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1d37ff40-cc53-45f1-bc2b-f87280896d1d",
+   "key": "S2.2",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Vérifier la règle de délai d’annulation (10 h la veille)",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1bf34772-3aed-4c03-be74-93bab1b52522",
+   "key": "S2.3",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mettre à jour la base de données pour supprimer la réservation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "f8385ae3-a99d-430d-a57e-61b5b7386858",
+   "key": "S2.4",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Notifier le parent de la réussite ou de l’échec de l’annulation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "677b2669-9159-4e61-aba1-7427fa81600c",
+   "key": "S2.5",
+   "parent_key": "S2",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Couvrir le scénario avec des tests automatisés",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.1 Réservations"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-001"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "1d06a80c-7465-4bb0-a35f-28a0d18ebb17",
+   "key": "S3",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "déclarer les allergies de mon enfant",
+    "title": "Déclaration des allergies par le parent",
+    "points": 3,
+    "benefit": "être sûr que les informations d’allergie sont prises en compte lors du service",
+    "persona": "Parent",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Logique simple de formulaire avec validation basique",
+    "priority_reason": "Sans déclaration d’allergies le service ne peut garantir la sécurité alimentaire",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "l’allergie est enregistrée et apparaît dans le profil de l’enfant avec la date du jour",
+      "when": "il saisit une allergie \"arachide\" et clique sur \"Enregistrer\"",
+      "given": "Le parent est connecté à son compte et a sélectionné son enfant",
+      "negative": false
+     },
+     {
+      "then": "un message d’erreur « Le champ allergie est obligatoire » s’affiche et aucune donnée n’est enregistrée",
+      "when": "il clique sur \"Enregistrer\"",
+      "given": "Le parent a laissé le champ allergie vide",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant que Parent, je veux déclarer les allergies de mon enfant afin d'être sûr que les informations d’allergie sont prises en compte lors du service."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bbbc56ae-202d-49a6-a947-3af70fc29f53",
+   "key": "S3.1",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Créer le formulaire de déclaration d’allergies",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "6090ec7d-510e-4b8f-a1a9-1cde9d7c8785",
+   "key": "S3.2",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Valider la saisie côté client",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c12607f5-7d7f-438a-84e2-7827f76a517f",
+   "key": "S3.3",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implémenter l’API d’enregistrement des allergies",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "36d9212e-1478-4a7a-92e5-9b33dd9ce7d4",
+   "key": "S3.4",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Enregistrer les données dans la base sécurisée",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "e07c5d1e-b7f7-48b3-9070-4bec25d3b1d4",
+   "key": "S3.5",
+   "parent_key": "S3",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Afficher le message de confirmation ou d’erreur",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fc5c082b-d8d5-444a-8543-f563ddcae9b3",
+   "key": "S4",
+   "parent_key": "E2",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "recevoir une alerte lorsqu’un enfant allergique est servi",
+    "title": "Alerte d’allergie pour l'agent de cantine",
+    "points": 5,
+    "benefit": "prévenir les incidents liés aux allergies alimentaires",
+    "persona": "Agent de cantine",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Nécessite la récupération sécurisée des données et la gestion d’une UI d’alerte",
+    "priority_reason": "L’alerte est essentielle pour éviter les risques sanitaires",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "une alerte rouge « Allergie : arachide » s’affiche en haut de la fiche",
+      "when": "l’agent de cantine ouvre la fiche de l’enfant",
+      "given": "Un enfant avec l’allergie \"arachide\" est sélectionné pour le service",
+      "negative": false
+     },
+     {
+      "then": "aucune alerte d’allergie n’est affichée",
+      "when": "l’agent de cantine ouvre la fiche de l’enfant",
+      "given": "Un enfant sans allergie enregistrée est sélectionné",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant qu'Agent de cantine, je veux recevoir une alerte lorsqu’un enfant allergique est servi afin de prévenir les incidents liés aux allergies alimentaires."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "276abfac-575b-4d86-8a05-43716499847f",
+   "key": "S4.1",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Créer le composant d’affichage d’alerte dans la fiche enfant",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "7621d44c-34f7-4573-b882-0c51463e3e71",
+   "key": "S4.2",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Récupérer les allergies depuis la base de données",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "3cd64fad-cc33-429a-94e4-258617dff5f6",
+   "key": "S4.3",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mettre en place la logique de déclenchement d’alerte",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8c344194-ced6-4888-87ad-87fd9f3414be",
+   "key": "S4.4",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Tester l’affichage pour les cas allergique et non allergique",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "42e3d5af-174e-4a01-bca3-c6692ec75a08",
+   "key": "S4.5",
+   "parent_key": "S4",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Déployer la mise à jour sur les terminaux de la cantine",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.2 Régimes et allergies"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-002"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ed5402cd-08de-4a59-b251-c5d9b56a7a19",
+   "key": "S5",
+   "parent_key": "E3",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "pointer les présences des enfants sur la tablette",
+    "title": "Pointage des présences avec majoration automatique",
+    "points": 5,
+    "benefit": "être sûr de la facturation correcte",
+    "persona": "Agent de cantine",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)"
+    ],
+    "description": "",
+    "points_reason": "Complexité moyenne avec logique métier et gestion d'erreurs",
+    "priority_reason": "Essentiel pour garantir une facturation correcte chaque jour",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "le système enregistre la présence, applique automatiquement la majoration et indique « Majoration appliquée » dans la ligne de l'enfant",
+      "when": "il sélectionne l'enfant \"Dupont\" comme présent alors qu'aucune réservation n'est enregistrée",
+      "given": "L'agent est connecté à l'application sur la tablette et la liste des enfants inscrits pour le jour est affichée",
+      "negative": false
+     },
+     {
+      "then": "le système affiche le message d'erreur « Présence déjà enregistrée » et ne crée aucune nouvelle entrée ni majoration",
+      "when": "il tente de pointer à nouveau la même présence",
+      "given": "L'agent a déjà pointé la présence d'un enfant avec majoration",
+      "negative": true
+     },
+     {
+      "then": "le système enregistre la présence sans appliquer de majoration et indique « Présence normale »",
+      "when": "il valide la présence",
+      "given": "L'agent pointe la présence d'un enfant qui a une réservation valide",
+      "negative": false
+     }
+    ],
+    "sentence": "En tant qu'Agent de cantine, je veux pointer les présences des enfants sur la tablette afin d'être sûr de la facturation correcte."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d44b15bd-6066-4155-8c5d-75477a990b59",
+   "key": "S5.1",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Créer l'interface de pointage avec la liste des enfants du jour",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "dae4fa4f-dfc4-4d99-a175-67f562dbd741",
+   "key": "S5.2",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implémenter la logique de détection d'absence de réservation",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "bbbab6fc-f622-4a2d-a400-68a0142a18dd",
+   "key": "S5.3",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Appliquer automatiquement la majoration lorsqu'aucune réservation n'est trouvée",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8bd5c125-e8a2-4a17-93b6-9c4d7e08e479",
+   "key": "S5.4",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Gérer le cas de double pointage avec affichage d'erreur",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a3d81355-e389-4cd3-a609-66b3be902020",
+   "key": "S5.5",
+   "parent_key": "S5",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Écrire les tests unitaires et d'intégration pour chaque scénario",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.3 Pointage"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-003"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "3b858ce6-e1d4-41b1-a132-f6e1c48a044e",
+   "key": "S6",
+   "parent_key": "E4",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "publier les menus au moins 7 jours à l'avance",
+    "title": "Publication anticipée des menus",
+    "points": 5,
+    "benefit": "les parents peuvent planifier leurs réservations",
+    "persona": "Responsable",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Implémentation d’une règle métier de délai et gestion des messages d’erreur",
+    "priority_reason": "Sans ce contrôle les parents ne peuvent pas planifier leurs réservations",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "le menu apparaît dans la section publique avec la date de publication affichée",
+      "when": "il clique sur le bouton « Publier »",
+      "given": "Le responsable a créé le menu pour la semaine prochaine",
+      "negative": false
+     },
+     {
+      "then": "un message d’erreur « Le menu doit être publié au moins 7 jours avant la date de service » s’affiche et le menu reste en mode brouillon",
+      "when": "il clique sur le bouton « Publier »",
+      "given": "Le responsable tente de publier un menu dont la date de début est dans moins de 7 jours",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant que Responsable, je veux publier les menus au moins 7 jours à l'avance, car ainsi les parents peuvent planifier leurs réservations."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "c3881a45-1891-4e31-bc47-f9c53688b35f",
+   "key": "S6.1",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Créer l’interface de saisie du menu avec champ date de début",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5f0b7ef9-79e7-4f9c-938b-3b8c3a9c8b1b",
+   "key": "S6.2",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implémenter la règle de validation de la différence de 7 jours",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8f59fc13-7091-4092-ad26-ba4300c73d0b",
+   "key": "S6.3",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Développer le bouton « Publier » et la logique de mise à jour du statut",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "5590f39c-abda-4525-97f4-740c46b40376",
+   "key": "S6.4",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Afficher le message d’erreur en cas de non‑respect du délai",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d16396a2-89e7-446b-9119-9c51d1c7b93e",
+   "key": "S6.5",
+   "parent_key": "S6",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Enregistrer le menu publié dans la base de données et le rendre visible aux parents",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.4 Menus"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-004"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "24bc0653-6676-4323-b550-66c18142ccfe",
+   "key": "S7",
+   "parent_key": "E5",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "générer les factures mensuelles pour chaque famille",
+    "title": "Génération mensuelle des factures",
+    "points": 5,
+    "benefit": "je peux vérifier que chaque foyer reçoit une facture exacte correspondant à son quotient familial et à sa consommation",
+    "persona": "Responsable",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "must",
+    "sections": [
+     "3 Fonctions > 3.5 Facturation"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "Implémentation du calcul, génération PDF et gestion des erreurs",
+    "priority_reason": "sans factures mensuelles le service de cantine ne peut être facturé",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "une facture PDF est créée pour chaque famille avec le montant total calculé et stockée dans le dossier de facturation",
+      "when": "le processus de facturation mensuelle est déclenché à la clôture du mois",
+      "given": "les données de quotient familial et le nombre de repas consommés sont enregistrées pour chaque famille du mois précédent",
+      "negative": false
+     },
+     {
+      "then": "aucune facture n'est générée, un avertissement est enregistré et le responsable est notifié par email",
+      "when": "le processus de facturation tente de créer sa facture",
+      "given": "une famille n'a pas de nombre de repas renseigné pour le mois",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant que Responsable, je veux générer les factures mensuelles pour chaque famille, car ainsi je peux vérifier que chaque foyer reçoit une facture exacte correspondant à son quotient familial et à sa consommation."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "ddc52200-ed94-4f75-a444-5ac4f24f39d6",
+   "key": "S7.1",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Implémenter le calcul du montant total à partir du quotient et du nombre de repas",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.5 Facturation"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "47afe40c-98bc-473f-bd93-0ea92190ea7d",
+   "key": "S7.2",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Créer le modèle de facture PDF avec les champs obligatoires",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.5 Facturation"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "8db44388-fb32-4205-91bf-15f4d8326c9a",
+   "key": "S7.3",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Développer le job batch qui s'exécute à la fin du mois",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.5 Facturation"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "edd693d0-b248-4007-b28c-0dcb176ec315",
+   "key": "S7.4",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Enregistrer les factures dans le stockage sécurisé",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.5 Facturation"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "a4ab5ccd-9e23-48d7-b301-9c37b9c210e6",
+   "key": "S7.5",
+   "parent_key": "S7",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Notifier le responsable en cas d'anomalie",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "3 Fonctions > 3.5 Facturation"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-005"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "2f8ed173-3b70-40d5-acf5-774d55e624cd",
+   "key": "S8",
+   "parent_key": "E5",
+   "type": "story",
+   "status": "draft",
+   "data": {
+    "goal": "appliquer le prix du repas en fonction du quotient familial",
+    "title": "Application de la grille tarifaire selon le quotient familial",
+    "points": 3,
+    "benefit": "je suis sûr que chaque repas est facturé au tarif correct",
+    "persona": "Agent de cantine",
+    "quality": {
+     "invest": {
+      "small": true,
+      "testable": true,
+      "valuable": true,
+      "estimable": true,
+      "negotiable": true,
+      "independent": true
+     },
+     "problems": []
+    },
+    "language": "fr",
+    "priority": "should",
+    "sections": [
+     "4 Tarifs"
+    ],
+    "guidelines": [
+     "User stories > Story format (user-stories.md)",
+     "Acceptance criteria > Given, When, Then (acceptance-criteria.md)",
+     "Acceptance criteria > Negative cases (acceptance-criteria.md)",
+     "Estimation > Reference sizes (estimation.md)",
+     "Prioritisation > MoSCoW (prioritisation.md)"
+    ],
+    "description": "",
+    "points_reason": "logique simple de correspondance et validation",
+    "priority_reason": "une tarification correcte évite les erreurs de facturation mais un correctif manuel est possible",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [
+     {
+      "then": "le prix du repas est fixé à 1,20 EUR",
+      "when": "un repas est enregistré pour cet élève",
+      "given": "un élève a un quotient familial inférieur à 600",
+      "negative": false
+     },
+     {
+      "then": "le prix du repas est fixé à 2,90 EUR",
+      "when": "un repas est enregistré pour cet élève",
+      "given": "un élève a un quotient familial compris entre 600 et 1200",
+      "negative": false
+     },
+     {
+      "then": "le prix du repas est fixé à 4,50 EUR",
+      "when": "un repas est enregistré pour cet élève",
+      "given": "un élève a un quotient familial supérieur à 1200",
+      "negative": false
+     },
+     {
+      "then": "le système refuse d'enregistrer le repas et affiche un message d'erreur, aucune facturation n'est créée",
+      "when": "un repas est enregistré",
+      "given": "le quotient familial d'un élève est absent ou invalide",
+      "negative": true
+     }
+    ],
+    "sentence": "En tant qu'Agent de cantine, je veux appliquer le prix du repas en fonction du quotient familial, car ainsi je suis sûr que chaque repas est facturé au tarif correct."
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "94087d15-6b68-48e3-863b-14e95513c786",
+   "key": "S8.1",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Définir la table de correspondance quotient ↔ tarif",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "4 Tarifs"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "75d7286e-2808-4898-b8fd-fd8f061606b5",
+   "key": "S8.2",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Intégrer la logique de tarification dans le service d'enregistrement des repas",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "4 Tarifs"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "caa2e8e6-e1cf-4a29-82de-6727da7f2a73",
+   "key": "S8.3",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Ajouter la validation du quotient familial avant l'enregistrement",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "4 Tarifs"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "d3361760-7bb1-4047-a1fd-eae541ad1862",
+   "key": "S8.4",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Mettre à jour l'interface de l'agent avec le prix affiché",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "4 Tarifs"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  },
+  {
+   "id": "fa830d10-970e-4b6e-bee4-15d690814773",
+   "key": "S8.5",
+   "parent_key": "S8",
+   "type": "subtask",
+   "status": "draft",
+   "data": {
+    "goal": "",
+    "title": "Écrire les tests unitaires pour chaque tranche de quotient",
+    "points": null,
+    "benefit": "",
+    "persona": "",
+    "quality": null,
+    "language": "fr",
+    "priority": null,
+    "sections": [
+     "4 Tarifs"
+    ],
+    "guidelines": [],
+    "description": "",
+    "points_reason": "",
+    "priority_reason": "",
+    "requirement_ids": [
+     "R-006"
+    ],
+    "acceptance_criteria": [],
+    "sentence": ""
+   },
+   "ticket_number": null,
+   "ticket_url": null,
+   "published_hash": null
+  }
+ ]
+}
